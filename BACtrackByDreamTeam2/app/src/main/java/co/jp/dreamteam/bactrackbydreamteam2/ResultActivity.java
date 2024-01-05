@@ -22,7 +22,8 @@ import io.realm.RealmResults;
 public class ResultActivity extends Activity {
 
     private Realm realm;
-    long transmission_id = 0;
+    private String send_flg = "0";
+    private long transmission_id = 0;
     public static final double ALCOHOL_REMOVAL_RATE = 0.015;
 
     SharedPreferences pref;
@@ -242,10 +243,18 @@ public class ResultActivity extends Activity {
                     public void onPostCompleted(String response) {
                         // 受信結果をUIに表示
                         if (response.startsWith(getString(R.string.HTTP_RESPONSE_OK))) {
+
+                            send_flg = "2";
+                            UpdateSendFlg();
+
                             textViewSendingMessage.setText(getString(R.string.TEXT_FINISH1));
                             textViewSendingMessage.setTextColor(Color.GREEN);
                             btnFinish.setVisibility(View.VISIBLE);
                         } else if (response.startsWith(getString(R.string.HTTP_RESPONSE_KEY_NG))) {
+
+                            send_flg = "1";
+                            UpdateSendFlg();
+
                             textViewSendingMessage.setText(getString(R.string.TEXT_FINISH_DUPLICATE));
                             textViewSendingMessage.setTextColor(Color.RED);
                             btnFinish.setVisibility(View.VISIBLE);
@@ -302,6 +311,7 @@ public class ResultActivity extends Activity {
         // タスクを開始
         task.execute();
     }
+
     public RealmLocalDataAlcoholResult readRecord() {
 
         long recordCount = realm.where(RealmLocalDataAlcoholResult.class)
@@ -316,8 +326,9 @@ public class ResultActivity extends Activity {
                     .findFirst();
         }
     }
-    private void SaveData() {
 
+    private void SaveData()
+    {
         realm.beginTransaction();
         RealmLocalDataAlcoholResult alcoholResult = readRecord();
         if (alcoholResult == null) {
@@ -392,7 +403,7 @@ public class ResultActivity extends Activity {
         {
             alcoholResult.setLocation_long("0");
         }
-        alcoholResult.setSend_flg("0");
+        alcoholResult.setSend_flg(send_flg);
 
         // 画像取得
         String strBitmap = pref.getString(getString(R.string.PREF_KEY_PHOTO), "");
@@ -422,6 +433,18 @@ public class ResultActivity extends Activity {
         realm.commitTransaction();
 
     }
+
+    private void UpdateSendFlg()
+    {
+        realm.beginTransaction();
+        RealmLocalDataAlcoholResult alcoholResult = readRecord();
+        if (alcoholResult != null) {
+            alcoholResult.setSend_flg(send_flg);
+            realm.insertOrUpdate(alcoholResult);
+            realm.commitTransaction();
+        }
+    }
+
     @Override
     protected void onDestroy() {
         super.onDestroy();

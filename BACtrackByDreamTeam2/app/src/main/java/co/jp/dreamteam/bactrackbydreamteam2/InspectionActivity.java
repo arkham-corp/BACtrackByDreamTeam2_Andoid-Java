@@ -37,7 +37,6 @@ import androidx.core.app.ActivityCompat;
 import java.io.ByteArrayOutputStream;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.text.Format;
 import java.text.SimpleDateFormat;
 import java.util.Collections;
 import java.util.Date;
@@ -47,10 +46,10 @@ import BACtrackAPI.API.BACtrackAPI;
 import BACtrackAPI.API.BACtrackAPICallbacks;
 import BACtrackAPI.Constants.BACTrackDeviceType;
 import BACtrackAPI.Constants.BACtrackUnit;
+import BACtrackAPI.Constants.Errors;
 import BACtrackAPI.Exceptions.BluetoothLENotSupportedException;
 import BACtrackAPI.Exceptions.BluetoothNotEnabledException;
 import BACtrackAPI.Exceptions.LocationServicesNotEnabledException;
-import BACtrackAPI.Constants.Errors;
 
 public class InspectionActivity extends Activity {
     SharedPreferences pref;
@@ -724,33 +723,18 @@ public class InspectionActivity extends Activity {
         @Override
         public void BACtrackStart() {
             setProgressValue(0);
-            progressBar.setVisibility(View.GONE);
+            runOnUiThread(() -> progressBar.setMax(100));
             setStatus(R.string.TEXT_BLOW_NOW);
         }
 
         @Override
-        public void BACtrackBlow(float v) {
+        public void BACtrackBlow(float breathVolumeRemaining) {
             SavePhoto();
-//20231211
-//            setStatus(R.string.TEXT_KEEP_BLOWING);
-            setProgressValue(0);
-            progressBar.setVisibility(View.GONE);
 
-            float i = ((v - 1)  * -1);
-            if(i>1) i=1;
-/*
-            if (progress_max == -1) {
-                progress_max = i;
-                progressBar.setMax(progress_max - 1);
-            }
-            setProgressValue(progress_max - i);
- */
-            float progrss = (float) (i*100.0);
-            int j = (int)progrss;
-            String str = String.format(Locale.JAPAN,"%s　%d ％" ,getString(R.string.TEXT_KEEP_BLOWING),j );
+            int progress = 100 - (int)(100.0 * breathVolumeRemaining);
+            String str = String.format(Locale.JAPAN,"%s　%d ％" ,getString(R.string.TEXT_KEEP_BLOWING), progress);
             setStatus(str);
-
-//20231211
+            setProgressValue(progress);
         }
 
         private void SavePhoto() {
@@ -806,7 +790,7 @@ public class InspectionActivity extends Activity {
         @Override
         public void BACtrackAnalyzing()
         {
-            setProgressValue(progress_max+1);
+            runOnUiThread(() -> progressBar.setVisibility(View.INVISIBLE));
             setStatus(R.string.TEXT_ANALYZING);
         }
 

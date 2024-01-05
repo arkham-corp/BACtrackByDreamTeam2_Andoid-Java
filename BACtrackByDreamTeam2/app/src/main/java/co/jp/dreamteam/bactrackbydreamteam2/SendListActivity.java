@@ -32,7 +32,7 @@ public class SendListActivity extends Activity {
         RealmResults<RealmLocalDataAlcoholResult> alcoholResult = realm.where(RealmLocalDataAlcoholResult.class)
                 .equalTo("company_code", pref.getString(getString(R.string.PREF_KEY_COMPANY), ""))
                 .findAll()
-                .sort("inspection_time", Sort.ASCENDING);
+                .sort("inspection_time", Sort.DESCENDING);
 
         // クリック時の画面移動
         SendListAdapter adapter = new SendListAdapter(this, alcoholResult
