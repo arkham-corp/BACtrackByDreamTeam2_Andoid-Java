@@ -1,16 +1,20 @@
 package co.jp.dreamteam.bactrackbydreamteam2;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.SharedPreferences;
+import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
+
+import androidx.appcompat.app.AlertDialog;
 
 import com.google.android.gms.tasks.Task;
 import com.google.android.play.core.appupdate.AppUpdateInfo;
@@ -70,6 +74,7 @@ public class MainActivity extends Activity {
             // 表示
             builder.create().show();
         }
+
     }
 
     public void UpdateCheck() {
@@ -130,4 +135,6 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
     }
+
+
 }
