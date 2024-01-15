@@ -28,8 +28,9 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
+import androidx.appcompat.app.AppCompatActivity;
 
-public class ReminderActivity extends FragmentActivity {
+public class ReminderActivity extends AppCompatActivity  {
     private static final int PERMISSION_REQUEST_CODE = 1001;
 
     EditText remainder_txtStartYmd;
@@ -63,9 +64,10 @@ public class ReminderActivity extends FragmentActivity {
         //実行権限判断
         checkNotificationPermissions();
 
+//        AlarmService.enqueueWork(this, new Intent());
+
         Button buttonStart = this.findViewById(R.id.remainder_btnDecision);
         buttonStart.setOnClickListener(v -> {
-
             String[] ymd = String.valueOf(remainder_txtStartYmd.getText()).split("/");
             String[] hm = String.valueOf(remainder_txtStartHm.getText()).split(":");
             TimeZone timeZone = TimeZone.getTimeZone("Asia/Tokyo");
@@ -102,8 +104,8 @@ public class ReminderActivity extends FragmentActivity {
                 Toast.makeText(getApplicationContext(),getString(R.string.TEXT_REMAINDER_FINISH), Toast.LENGTH_SHORT).show();
                 finish();
             }
-
         });
+
     }
     View.OnClickListener txtStartYmdClicked = v -> showDatePickerDialogStartYmd(
             "StartYmd", String.valueOf(remainder_txtStartYmd.getText()));

@@ -415,7 +415,6 @@ public class ResultActivity extends Activity {
 
         // 過去データ削除
         RealmResults<RealmLocalDataAlcoholResult> resultList = realm.where(RealmLocalDataAlcoholResult.class)
-                .equalTo("company_code", pref.getString(getString(R.string.PREF_KEY_COMPANY), ""))
                 .findAll();
 
         Calendar cal = Calendar.getInstance();

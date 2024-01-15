@@ -28,13 +28,13 @@ public class AlarmNotification extends BroadcastReceiver {
         PendingIntent pendingIntent =
                 PendingIntent.getActivity(context, requestCode, intent,PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-        String channelId = "default";
+        String channelId = "AlarmNotificationChannel";
         String title = context.getString(R.string.app_name);
 
         long currentTime = System.currentTimeMillis();
         SimpleDateFormat dataFormat = new SimpleDateFormat("HH:mm:ss", Locale.JAPAN);
         String cTime = dataFormat.format(currentTime);
-        String message = "時間になりました。 " + cTime;
+        String message = "" + cTime;
 
         // Notification　Channel 設定
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -46,7 +46,7 @@ public class AlarmNotification extends BroadcastReceiver {
         NotificationCompat.Builder builder =
                 new NotificationCompat.Builder(context, channelId)
                         .setSmallIcon(R.drawable.ic_launcher)
-                        .setContentTitle("アルコール測定リマインダー")
+                        .setContentTitle("アルコール測定時間です")
                         .setContentText(message)
                         .setPriority(NotificationCompat.PRIORITY_HIGH)
                         .setContentIntent(pendingIntent)
