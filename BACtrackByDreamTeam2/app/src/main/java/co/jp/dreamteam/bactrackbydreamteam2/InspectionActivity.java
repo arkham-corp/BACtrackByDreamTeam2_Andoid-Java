@@ -129,8 +129,9 @@ public class InspectionActivity extends Activity {
 
                     alertDialog.setCancelable(false);
                     alertDialog.setTitle(getString(R.string.ALERT_TITLE_INFO));
-                    alertDialog.setMessage("アルコールマネージャー業務用アプリ 写真撮影版がBluetoothの使用を求めています。\n" +
-                            "アルコールチェック機器に接続するために使用されます。");
+                    alertDialog.setMessage("アルコールマネージャー業務用アプリがBluetoothの使用を求めています。\n" +
+                            "アルコールチェック機器に接続するために使用されます。\n" +
+                            "OKを押下、もしくは設定画面より許可してください。 ");
 
                     alertDialog.setPositiveButton(android.R.string.ok, (dialog, which) -> ActivityCompat.requestPermissions(InspectionActivity.this,
                             new String[]{Manifest.permission.BLUETOOTH, Manifest.permission.BLUETOOTH_ADMIN},
@@ -145,8 +146,9 @@ public class InspectionActivity extends Activity {
 
                     alertDialog.setCancelable(false);
                     alertDialog.setTitle(getString(R.string.ALERT_TITLE_INFO));
-                    alertDialog.setMessage("アルコールマネージャー業務用アプリ 写真撮影版がBluetoothの使用を求めています。\n" +
-                            "アルコールチェック機器に接続するために使用されます。");
+                    alertDialog.setMessage("アルコールマネージャー業務用アプリがBluetoothの使用を求めています。\n" +
+                            "アルコールチェック機器に接続するために使用されます。\n" +
+                            "OKを押下、もしくは設定画面より許可してください。 ");
 
                     alertDialog.setPositiveButton(android.R.string.ok, (dialog, which) -> ActivityCompat.requestPermissions(InspectionActivity.this,
                             new String[]{Manifest.permission.BLUETOOTH, Manifest.permission.BLUETOOTH_ADMIN},
@@ -171,8 +173,9 @@ public class InspectionActivity extends Activity {
 
                     alertDialog.setCancelable(false);
                     alertDialog.setTitle(getString(R.string.ALERT_TITLE_INFO));
-                    alertDialog.setMessage("アルコールマネージャー業務用アプリ 写真撮影版がBluetoothの使用を求めています。\n" +
-                            "アルコールチェック機器に接続するために使用されます。");
+                    alertDialog.setMessage("アルコールマネージャー業務用アプリがBluetoothの使用を求めています。\n" +
+                            "アルコールチェック機器に接続するために使用されます。\n" +
+                            "OKを押下、もしくは設定画面より許可してください。 ");
 
                     alertDialog.setPositiveButton(android.R.string.ok, (dialog, which) -> ActivityCompat.requestPermissions(InspectionActivity.this,
                             new String[]{Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN},
@@ -187,9 +190,9 @@ public class InspectionActivity extends Activity {
 
                     alertDialog.setCancelable(false);
                     alertDialog.setTitle(getString(R.string.ALERT_TITLE_INFO));
-                    alertDialog.setMessage("アルコールマネージャー業務用アプリ 写真撮影版がBluetoothの使用を求めています。\n" +
+                    alertDialog.setMessage("アルコールマネージャー業務用アプリがBluetoothの使用を求めています。\n" +
                             "アルコールチェック機器に接続するために使用されます。\n" +
-                            "設定画面より許可してください。");
+                            "OKを押下、もしくは設定画面より許可してください。 ");
 
                     alertDialog.setPositiveButton(android.R.string.ok, (dialog, which) -> requestPermissions(new String[]{Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN},
                             MY_PERMISSIONS_REQUEST_BLUETOOTH));
