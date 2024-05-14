@@ -12,6 +12,7 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
@@ -51,15 +52,35 @@ public class DrivingReportEditActivity extends FragmentActivity {
     EditText driving_report_edit_txtRefuelingStatus;
     EditText driving_report_edit_txtAbnormalReport;
     EditText driving_report_edit_txtInstruction;
-
-//20231211
     TextView driving_report_edit_lblFreeTitle1;
     TextView driving_report_edit_lblFreeTitle2;
     TextView driving_report_edit_lblFreeTitle3;
+//202404 start
+    TextView driving_report_edit_lblFreeTitle4;
+    TextView driving_report_edit_lblFreeTitle5;
+    TextView driving_report_edit_lblFreeTitle6;
+    TextView driving_report_edit_lblFreeTitle7;
+    TextView driving_report_edit_lblFreeTitle8;
+//202404 finish
     EditText driving_report_edit_txtFreeFld1;
     EditText driving_report_edit_txtFreeFld2;
     EditText driving_report_edit_txtFreeFld3;
-//20231211
+//202404 start
+    EditText driving_report_edit_txtFreeFld4;
+    EditText driving_report_edit_txtFreeFld5;
+    EditText driving_report_edit_txtFreeFld6;
+    EditText driving_report_edit_txtFreeFld7;
+    EditText driving_report_edit_txtFreeFld8;
+    CheckBox driving_report_edit_chkFreeFld1;
+    CheckBox driving_report_edit_chkFreeFld2;
+    CheckBox driving_report_edit_chkFreeFld3;
+    CheckBox driving_report_edit_chkFreeFld4;
+    CheckBox driving_report_edit_chkFreeFld5;
+    CheckBox driving_report_edit_chkFreeFld6;
+    CheckBox driving_report_edit_chkFreeFld7;
+    CheckBox driving_report_edit_chkFreeFld8;
+//202404 finish
+
     ImageButton driving_report_edit_btnDrivingStartYmd;
     ImageButton driving_report_edit_btnDrivingStartHm;
     ImageButton driving_report_edit_btnDrivingEndYmd;
@@ -115,19 +136,36 @@ public class DrivingReportEditActivity extends FragmentActivity {
 
         // 連絡事項
         driving_report_edit_txtInstruction = this.findViewById(R.id.driving_report_edit_txtInstruction);
-//20231211
         driving_report_edit_lblFreeTitle1 = this.findViewById(R.id.driving_report_edit_lblFreeTitle1);
-
         driving_report_edit_lblFreeTitle2 = this.findViewById(R.id.driving_report_edit_lblFreeTitle2);
-
         driving_report_edit_lblFreeTitle3 = this.findViewById(R.id.driving_report_edit_lblFreeTitle3);
-
+//202404 start
+        driving_report_edit_lblFreeTitle4 = this.findViewById(R.id.driving_report_edit_lblFreeTitle4);
+        driving_report_edit_lblFreeTitle5 = this.findViewById(R.id.driving_report_edit_lblFreeTitle5);
+        driving_report_edit_lblFreeTitle6 = this.findViewById(R.id.driving_report_edit_lblFreeTitle6);
+        driving_report_edit_lblFreeTitle7 = this.findViewById(R.id.driving_report_edit_lblFreeTitle7);
+        driving_report_edit_lblFreeTitle8 = this.findViewById(R.id.driving_report_edit_lblFreeTitle8);
+//202404 finish
         driving_report_edit_txtFreeFld1 = this.findViewById(R.id.driving_report_edit_txtFreeFld1);
-
         driving_report_edit_txtFreeFld2 = this.findViewById(R.id.driving_report_edit_txtFreeFld2);
-
         driving_report_edit_txtFreeFld3 = this.findViewById(R.id.driving_report_edit_txtFreeFld3);
-//20231211
+//202404 start
+        driving_report_edit_txtFreeFld4 = this.findViewById(R.id.driving_report_edit_txtFreeFld4);
+        driving_report_edit_txtFreeFld5 = this.findViewById(R.id.driving_report_edit_txtFreeFld5);
+        driving_report_edit_txtFreeFld6 = this.findViewById(R.id.driving_report_edit_txtFreeFld6);
+        driving_report_edit_txtFreeFld7 = this.findViewById(R.id.driving_report_edit_txtFreeFld7);
+        driving_report_edit_txtFreeFld8 = this.findViewById(R.id.driving_report_edit_txtFreeFld8);
+
+        driving_report_edit_chkFreeFld1 = this.findViewById(R.id.driving_report_edit_chkFreeFld1);
+        driving_report_edit_chkFreeFld2 = this.findViewById(R.id.driving_report_edit_chkFreeFld2);
+        driving_report_edit_chkFreeFld3 = this.findViewById(R.id.driving_report_edit_chkFreeFld3);
+        driving_report_edit_chkFreeFld4 = this.findViewById(R.id.driving_report_edit_chkFreeFld4);
+        driving_report_edit_chkFreeFld5 = this.findViewById(R.id.driving_report_edit_chkFreeFld5);
+        driving_report_edit_chkFreeFld6 = this.findViewById(R.id.driving_report_edit_chkFreeFld6);
+        driving_report_edit_chkFreeFld7 = this.findViewById(R.id.driving_report_edit_chkFreeFld7);
+        driving_report_edit_chkFreeFld8 = this.findViewById(R.id.driving_report_edit_chkFreeFld8);
+//202404 finish
+
         // クリアボタン
         driving_report_edit_btnDrivingStartYmd = this.findViewById(R.id.driving_report_edit_btnDrivingStartYmd);
 
@@ -157,7 +195,6 @@ public class DrivingReportEditActivity extends FragmentActivity {
         RealmLocalDataDrivingReport drivingReport = readRecord();
 
         if (drivingReport == null) {
-//20231211
             // 設定ファイル取得
             pref = getSharedPreferences(getString(R.string.PREF_GLOBAL), Activity.MODE_PRIVATE);
             driving_report_edit_txtDriverCode.setText(pref.getString(getString(R.string.PREF_KEY_DRIVER), ""));
@@ -165,7 +202,62 @@ public class DrivingReportEditActivity extends FragmentActivity {
             driving_report_edit_lblFreeTitle1.setText(pref.getString(getString(R.string.PREF_KEY_FREE_TITLE1), ""));
             driving_report_edit_lblFreeTitle2.setText(pref.getString(getString(R.string.PREF_KEY_FREE_TITLE2), ""));
             driving_report_edit_lblFreeTitle3.setText(pref.getString(getString(R.string.PREF_KEY_FREE_TITLE3), ""));
-//20231211
+//202404 start
+            driving_report_edit_lblFreeTitle4.setText(pref.getString(getString(R.string.PREF_KEY_FREE_TITLE4), ""));
+            driving_report_edit_lblFreeTitle5.setText(pref.getString(getString(R.string.PREF_KEY_FREE_TITLE5), ""));
+            driving_report_edit_lblFreeTitle6.setText(pref.getString(getString(R.string.PREF_KEY_FREE_TITLE6), ""));
+            driving_report_edit_lblFreeTitle7.setText(pref.getString(getString(R.string.PREF_KEY_FREE_TITLE7), ""));
+            driving_report_edit_lblFreeTitle8.setText(pref.getString(getString(R.string.PREF_KEY_FREE_TITLE8), ""));
+
+            String division = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION1), "0");
+            if (division.equals("0")) {
+                driving_report_edit_chkFreeFld1.setVisibility(View.INVISIBLE);
+            } else {
+                driving_report_edit_txtFreeFld1.setVisibility(View.INVISIBLE);
+            }
+            division = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION2), "0");
+            if (division.equals("0")) {
+                driving_report_edit_chkFreeFld2.setVisibility(View.INVISIBLE);
+            } else {
+                driving_report_edit_txtFreeFld2.setVisibility(View.INVISIBLE);
+            }
+            division = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION3), "0");
+            if (division.equals("0")) {
+                driving_report_edit_chkFreeFld3.setVisibility(View.INVISIBLE);
+            } else {
+                driving_report_edit_txtFreeFld3.setVisibility(View.INVISIBLE);
+            }
+            division = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION4), "0");
+            if (division.equals("0")) {
+                driving_report_edit_chkFreeFld4.setVisibility(View.INVISIBLE);
+            } else {
+                driving_report_edit_txtFreeFld4.setVisibility(View.INVISIBLE);
+            }
+            division = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION5), "0");
+            if (division.equals("0")) {
+                driving_report_edit_chkFreeFld5.setVisibility(View.INVISIBLE);
+            } else {
+                driving_report_edit_txtFreeFld5.setVisibility(View.INVISIBLE);
+            }
+            division = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION6), "0");
+            if (division.equals("0")) {
+                driving_report_edit_chkFreeFld6.setVisibility(View.INVISIBLE);
+            } else {
+                driving_report_edit_txtFreeFld6.setVisibility(View.INVISIBLE);
+            }
+            division = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION7), "0");
+            if (division.equals("0")) {
+                driving_report_edit_chkFreeFld7.setVisibility(View.INVISIBLE);
+            } else {
+                driving_report_edit_txtFreeFld7.setVisibility(View.INVISIBLE);
+            }
+            division = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION8), "0");
+            if (division.equals("0")) {
+                driving_report_edit_chkFreeFld8.setVisibility(View.INVISIBLE);
+            } else {
+                driving_report_edit_txtFreeFld8.setVisibility(View.INVISIBLE);
+            }
+//202404 finish
             // ピッカーイベントセット
             driving_report_edit_txtDrivingStartYmd.setOnClickListener(txtDrivingStartYmdClicked);
             driving_report_edit_txtDrivingStartHm.setOnClickListener(txtDrivingStartHmClicked);
@@ -178,6 +270,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
             driving_report_edit_btnDrivingEndHm.setOnClickListener(btnDrivingEndHmClearClicked);
 
             driving_report_edit_btnDelete.setEnabled(false);
+
         } else {
             // 値セット
             driving_report_edit_txtDriverCode.setText(drivingReport.getDriver_code());
@@ -209,14 +302,114 @@ public class DrivingReportEditActivity extends FragmentActivity {
             driving_report_edit_txtRefuelingStatus.setText(drivingReport.getRefueling_status());
             driving_report_edit_txtAbnormalReport.setText(drivingReport.getAbnormal_report());
             driving_report_edit_txtInstruction.setText(drivingReport.getInstruction());
-//20231211
+
             driving_report_edit_lblFreeTitle1.setText(drivingReport.getFree_title1());
             driving_report_edit_lblFreeTitle2.setText(drivingReport.getFree_title2());
             driving_report_edit_lblFreeTitle3.setText(drivingReport.getFree_title3());
-            driving_report_edit_txtFreeFld1.setText(drivingReport.getFree_fld1());
-            driving_report_edit_txtFreeFld2.setText(drivingReport.getFree_fld2());
-            driving_report_edit_txtFreeFld3.setText(drivingReport.getFree_fld3());
-//23231211
+//202404 start
+            driving_report_edit_lblFreeTitle4.setText(drivingReport.getFree_title4());
+            driving_report_edit_lblFreeTitle5.setText(drivingReport.getFree_title5());
+            driving_report_edit_lblFreeTitle6.setText(drivingReport.getFree_title6());
+            driving_report_edit_lblFreeTitle7.setText(drivingReport.getFree_title7());
+            driving_report_edit_lblFreeTitle8.setText(drivingReport.getFree_title8());
+
+            String division = drivingReport.getFree_div1();
+            if(division.equals("0")) {
+                driving_report_edit_txtFreeFld1.setText(drivingReport.getFree_fld1());
+                driving_report_edit_chkFreeFld1.setVisibility(View.INVISIBLE);
+            } else {
+                if(drivingReport.getFree_fld1().equals("1")) {
+                    driving_report_edit_chkFreeFld1.setChecked(true);
+                } else {
+                    driving_report_edit_chkFreeFld1.setChecked(false);
+                }
+                driving_report_edit_txtFreeFld1.setVisibility(View.INVISIBLE);
+            }
+            division = drivingReport.getFree_div2();
+            if(division.equals("0")) {
+                driving_report_edit_txtFreeFld2.setText(drivingReport.getFree_fld2());
+                driving_report_edit_chkFreeFld2.setVisibility(View.INVISIBLE);
+            } else {
+                if(drivingReport.getFree_fld2().equals("1")) {
+                    driving_report_edit_chkFreeFld2.setChecked(true);
+                } else {
+                    driving_report_edit_chkFreeFld2.setChecked(false);
+                }
+                driving_report_edit_txtFreeFld2.setVisibility(View.INVISIBLE);
+            }
+            division = drivingReport.getFree_div3();
+            if(division.equals("0")) {
+                driving_report_edit_txtFreeFld3.setText(drivingReport.getFree_fld3());
+                driving_report_edit_chkFreeFld3.setVisibility(View.INVISIBLE);
+            } else {
+                if(drivingReport.getFree_fld3().equals("1")) {
+                    driving_report_edit_chkFreeFld3.setChecked(true);
+                } else {
+                    driving_report_edit_chkFreeFld3.setChecked(false);
+                }
+                driving_report_edit_txtFreeFld3.setVisibility(View.INVISIBLE);
+            }
+            division = drivingReport.getFree_div4();
+            if(division.equals("0")) {
+                driving_report_edit_txtFreeFld4.setText(drivingReport.getFree_fld4());
+                driving_report_edit_chkFreeFld4.setVisibility(View.INVISIBLE);
+            } else {
+                if(drivingReport.getFree_fld4().equals("1")) {
+                    driving_report_edit_chkFreeFld4.setChecked(true);
+                } else {
+                    driving_report_edit_chkFreeFld4.setChecked(false);
+                }
+                driving_report_edit_txtFreeFld4.setVisibility(View.INVISIBLE);
+            }
+            division = drivingReport.getFree_div5();
+            if(division.equals("0")) {
+                driving_report_edit_txtFreeFld5.setText(drivingReport.getFree_fld5());
+                driving_report_edit_chkFreeFld5.setVisibility(View.INVISIBLE);
+            } else {
+                if(drivingReport.getFree_fld5().equals("1")) {
+                    driving_report_edit_chkFreeFld5.setChecked(true);
+                } else {
+                    driving_report_edit_chkFreeFld5.setChecked(false);
+                }
+                driving_report_edit_txtFreeFld5.setVisibility(View.INVISIBLE);
+            }
+            division = drivingReport.getFree_div6();
+            if(division.equals("0")) {
+                driving_report_edit_txtFreeFld6.setText(drivingReport.getFree_fld6());
+                driving_report_edit_chkFreeFld6.setVisibility(View.INVISIBLE);
+            } else {
+                if(drivingReport.getFree_fld6().equals("1")) {
+                    driving_report_edit_chkFreeFld6.setChecked(true);
+                } else {
+                    driving_report_edit_chkFreeFld6.setChecked(false);
+                }
+                driving_report_edit_txtFreeFld6.setVisibility(View.INVISIBLE);
+            }
+            division = drivingReport.getFree_div7();
+            if(division.equals("0")) {
+                driving_report_edit_txtFreeFld7.setText(drivingReport.getFree_fld7());
+                driving_report_edit_chkFreeFld7.setVisibility(View.INVISIBLE);
+            } else {
+                if(drivingReport.getFree_fld7().equals("1")) {
+                    driving_report_edit_chkFreeFld7.setChecked(true);
+                } else {
+                    driving_report_edit_chkFreeFld7.setChecked(false);
+                }
+                driving_report_edit_txtFreeFld7.setVisibility(View.INVISIBLE);
+            }
+            division = drivingReport.getFree_div8();
+            if(division.equals("0")) {
+                driving_report_edit_txtFreeFld8.setText(drivingReport.getFree_fld8());
+                driving_report_edit_chkFreeFld8.setVisibility(View.INVISIBLE);
+            } else {
+                if(drivingReport.getFree_fld8().equals("1")) {
+                    driving_report_edit_chkFreeFld8.setChecked(true);
+                } else {
+                    driving_report_edit_chkFreeFld8.setChecked(false);
+                }
+                driving_report_edit_txtFreeFld8.setVisibility(View.INVISIBLE);
+            }
+//202404 finish
             if (String.valueOf(drivingReport.getSendFlg()).equals("1")) {
                 SetReadOnly(driving_report_edit_txtDriverCode);
                 SetReadOnly(driving_report_edit_txtCarNumber);
@@ -229,11 +422,26 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 SetReadOnly(driving_report_edit_txtRefuelingStatus);
                 SetReadOnly(driving_report_edit_txtAbnormalReport);
                 SetReadOnly(driving_report_edit_txtInstruction);
-//20231211
                 SetReadOnly(driving_report_edit_txtFreeFld1);
                 SetReadOnly(driving_report_edit_txtFreeFld2);
                 SetReadOnly(driving_report_edit_txtFreeFld3);
-//20231211
+//202404 start
+                SetReadOnly(driving_report_edit_txtFreeFld4);
+                SetReadOnly(driving_report_edit_txtFreeFld5);
+                SetReadOnly(driving_report_edit_txtFreeFld6);
+                SetReadOnly(driving_report_edit_txtFreeFld7);
+                SetReadOnly(driving_report_edit_txtFreeFld8);
+//202404 finish
+                SetReadOnly(driving_report_edit_chkFreeFld1);
+                SetReadOnly(driving_report_edit_chkFreeFld2);
+                SetReadOnly(driving_report_edit_chkFreeFld3);
+//202404 start
+                SetReadOnly(driving_report_edit_chkFreeFld4);
+                SetReadOnly(driving_report_edit_chkFreeFld5);
+                SetReadOnly(driving_report_edit_chkFreeFld6);
+                SetReadOnly(driving_report_edit_chkFreeFld7);
+                SetReadOnly(driving_report_edit_chkFreeFld8);
+//202404 finish
                 driving_report_edit_btnDrivingStartYmd.setEnabled(false);
                 driving_report_edit_btnDrivingStartHm.setEnabled(false);
                 driving_report_edit_btnDrivingEndYmd.setEnabled(false);
@@ -241,9 +449,8 @@ public class DrivingReportEditActivity extends FragmentActivity {
 
                 driving_report_edit_btnSave.setEnabled(false);
                 driving_report_edit_btnSend.setEnabled(false);
-//20231211
                 driving_report_edit_btnDelete.setEnabled(false);
-//20231211
+
             } else {
                 // ピッカーイベントセット
                 driving_report_edit_txtDrivingStartYmd.setOnClickListener(txtDrivingStartYmdClicked);
@@ -257,23 +464,57 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 driving_report_edit_btnDrivingEndHm.setOnClickListener(btnDrivingEndHmClearClicked);
             }
         }
-//20231211
+//202404 start
         if(driving_report_edit_lblFreeTitle1.getText().equals("")) {
             driving_report_edit_lblFreeTitle1.setVisibility(View.GONE);
             driving_report_edit_txtFreeFld1.setVisibility(View.GONE);
+            driving_report_edit_chkFreeFld1.setVisibility(View.GONE);
         }
         if(driving_report_edit_lblFreeTitle2.getText().equals("")) {
             driving_report_edit_lblFreeTitle2.setVisibility(View.GONE);
             driving_report_edit_txtFreeFld2.setVisibility(View.GONE);
+            driving_report_edit_chkFreeFld2.setVisibility(View.GONE);
         }
         if(driving_report_edit_lblFreeTitle3.getText().equals("")) {
             driving_report_edit_lblFreeTitle3.setVisibility(View.GONE);
             driving_report_edit_txtFreeFld3.setVisibility(View.GONE);
+            driving_report_edit_chkFreeFld3.setVisibility(View.GONE);
         }
-//20231211
+        if(driving_report_edit_lblFreeTitle4.getText().equals("")) {
+            driving_report_edit_lblFreeTitle4.setVisibility(View.GONE);
+            driving_report_edit_txtFreeFld4.setVisibility(View.GONE);
+            driving_report_edit_chkFreeFld4.setVisibility(View.GONE);
+        }
+        if(driving_report_edit_lblFreeTitle5.getText().equals("")) {
+            driving_report_edit_lblFreeTitle5.setVisibility(View.GONE);
+            driving_report_edit_txtFreeFld5.setVisibility(View.GONE);
+            driving_report_edit_chkFreeFld5.setVisibility(View.GONE);
+        }
+        if(driving_report_edit_lblFreeTitle6.getText().equals("")) {
+            driving_report_edit_lblFreeTitle6.setVisibility(View.GONE);
+            driving_report_edit_txtFreeFld6.setVisibility(View.GONE);
+            driving_report_edit_chkFreeFld6.setVisibility(View.GONE);
+        }
+        if(driving_report_edit_lblFreeTitle7.getText().equals("")) {
+            driving_report_edit_lblFreeTitle7.setVisibility(View.GONE);
+            driving_report_edit_txtFreeFld7.setVisibility(View.GONE);
+            driving_report_edit_chkFreeFld7.setVisibility(View.GONE);
+        }
+        if(driving_report_edit_lblFreeTitle8.getText().equals("")) {
+            driving_report_edit_lblFreeTitle8.setVisibility(View.GONE);
+            driving_report_edit_txtFreeFld8.setVisibility(View.GONE);
+            driving_report_edit_chkFreeFld8.setVisibility(View.GONE);
+        }
+//202404 finish
+
     }
 
     private void SetReadOnly(EditText control) {
+        control.setFocusable(false);
+        control.setFocusableInTouchMode(false);
+        control.setInputType(TYPE_NULL);
+    }
+    private void SetReadOnly(CheckBox control) {
         control.setFocusable(false);
         control.setFocusableInTouchMode(false);
         control.setInputType(TYPE_NULL);
@@ -318,9 +559,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
 
     public void showTimePickerDialogStartHm(String tag, String defaultValue) {
         TimePickerDialog.OnTimeSetListener listener = (view, hourOfDay, minute) -> {
-//20231211
             String hm = String.format(Locale.JAPAN, "%02d", hourOfDay) + ":" + String.format(Locale.JAPAN, "%02d", minute);
-//20231211
             driving_report_edit_txtDrivingStartHm.setText(hm);
         };
         TimePickerFragment newFragment = new TimePickerFragment(listener);
@@ -347,9 +586,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
 
     public void showTimePickerDialogEndHm(String tag, String defaultValue) {
         TimePickerDialog.OnTimeSetListener listener = (view, hourOfDay, minute) -> {
-//20231211
             String hm = String.format(Locale.JAPAN, "%02d", hourOfDay) + ":" + String.format(Locale.JAPAN, "%02d", minute);
-//20231211
             driving_report_edit_txtDrivingEndHm.setText(hm);
         };
         DialogFragment newFragment = new TimePickerFragment(listener);
@@ -571,15 +808,44 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 headerJson.put("refueling_status", drivingReport.getRefueling_status());
                 headerJson.put("abnormal_report", drivingReport.getAbnormal_report());
                 headerJson.put("instruction", drivingReport.getInstruction());
-
-//20231211
                 headerJson.put("free_title1", drivingReport.getFree_title1());
-                headerJson.put("free_fld1", drivingReport.getFree_fld1());
                 headerJson.put("free_title2", drivingReport.getFree_title2());
-                headerJson.put("free_fld2", drivingReport.getFree_fld2());
                 headerJson.put("free_title3", drivingReport.getFree_title3());
+//202404 start
+                headerJson.put("free_title4", drivingReport.getFree_title4());
+                headerJson.put("free_title5", drivingReport.getFree_title5());
+                headerJson.put("free_title6", drivingReport.getFree_title6());
+                headerJson.put("free_title7", drivingReport.getFree_title7());
+                headerJson.put("free_title8", drivingReport.getFree_title8());
+//202404 finish
+                headerJson.put("free_fld1", drivingReport.getFree_fld1());
+                headerJson.put("free_fld2", drivingReport.getFree_fld2());
                 headerJson.put("free_fld3", drivingReport.getFree_fld3());
-//20231211
+//202404 start
+                headerJson.put("free_fld4", drivingReport.getFree_fld4());
+                headerJson.put("free_fld5", drivingReport.getFree_fld5());
+                headerJson.put("free_fld6", drivingReport.getFree_fld6());
+                headerJson.put("free_fld7", drivingReport.getFree_fld7());
+                headerJson.put("free_fld8", drivingReport.getFree_fld8());
+
+                headerJson.put("free_div1", drivingReport.getFree_div1());
+                headerJson.put("free_div2", drivingReport.getFree_div2());
+                headerJson.put("free_div3", drivingReport.getFree_div3());
+                headerJson.put("free_div4", drivingReport.getFree_div4());
+                headerJson.put("free_div5", drivingReport.getFree_div5());
+                headerJson.put("free_div6", drivingReport.getFree_div6());
+                headerJson.put("free_div7", drivingReport.getFree_div7());
+                headerJson.put("free_div8", drivingReport.getFree_div8());
+
+                headerJson.put("free_req1", drivingReport.getFree_req1());
+                headerJson.put("free_req2", drivingReport.getFree_req2());
+                headerJson.put("free_req3", drivingReport.getFree_req3());
+                headerJson.put("free_req4", drivingReport.getFree_req4());
+                headerJson.put("free_req5", drivingReport.getFree_req5());
+                headerJson.put("free_req6", drivingReport.getFree_req6());
+                headerJson.put("free_req7", drivingReport.getFree_req7());
+                headerJson.put("free_req8", drivingReport.getFree_req8());
+//202404 finish
                 headerJson.put("send_flg", drivingReport.getSendFlg());
 
                 RealmResults<RealmLocalDataDrivingReportDetail> drivingReportDetailList = readDetail(drivingReport.getId());
@@ -677,7 +943,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
         }
     }
 
-    private boolean CheckData()
+    private boolean CheckData(RealmLocalDataDrivingReport drivingReport)
     {
         String errorMessage = "";
 
@@ -717,7 +983,6 @@ public class DrivingReportEditActivity extends FragmentActivity {
         {
             errorMessage = getString(R.string.TEXT_ERROR_INSTRUCTION_MAX_LENGTH);
         }
-//23231211
         else if (getByteCount(String.valueOf(driving_report_edit_txtFreeFld1.getText())) > 255)
         {
             errorMessage = getString(R.string.TEXT_ERROR_FREETEXT1_MAX_LENGTH);
@@ -730,6 +995,29 @@ public class DrivingReportEditActivity extends FragmentActivity {
         {
             errorMessage = getString(R.string.TEXT_ERROR_FREETEXT3_MAX_LENGTH);
         }
+//202404 start
+        else if (getByteCount(String.valueOf(driving_report_edit_txtFreeFld4.getText())) > 255)
+        {
+            errorMessage = getString(R.string.TEXT_ERROR_FREETEXT4_MAX_LENGTH);
+        }
+        else if (getByteCount(String.valueOf(driving_report_edit_txtFreeFld5.getText())) > 255)
+
+        {
+            errorMessage = getString(R.string.TEXT_ERROR_FREETEXT5_MAX_LENGTH);
+        }
+        else if (getByteCount(String.valueOf(driving_report_edit_txtFreeFld6.getText())) > 255)
+        {
+            errorMessage = getString(R.string.TEXT_ERROR_FREETEXT6_MAX_LENGTH);
+        }
+        else if (getByteCount(String.valueOf(driving_report_edit_txtFreeFld7.getText())) > 255)
+        {
+            errorMessage = getString(R.string.TEXT_ERROR_FREETEXT7_MAX_LENGTH);
+        }
+        else if (getByteCount(String.valueOf(driving_report_edit_txtFreeFld8.getText())) > 255)
+        {
+            errorMessage = getString(R.string.TEXT_ERROR_FREETEXT8_MAX_LENGTH);
+        }
+//202404 finish
         else if (getByteCount(String.valueOf(driving_report_edit_txtDrivingStartKm.getText())) > 8)
         {
             errorMessage = getString(R.string.TEXT_ERROR_START_KM_MAX_LENGTH);
@@ -738,7 +1026,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
         {
             errorMessage = getString(R.string.TEXT_ERROR_END_KM_MAX_LENGTH);
         }
-//20231211
+
         if (errorMessage.equals(""))
         {
             if (!String.valueOf(driving_report_edit_txtDrivingStartYmd.getText()).equals(""))
@@ -805,7 +1093,6 @@ public class DrivingReportEditActivity extends FragmentActivity {
             }
         }
 
-//20231211
         String st = String.valueOf(driving_report_edit_txtDrivingStartYmd.getText());
         String ed = String.valueOf(driving_report_edit_txtDrivingEndYmd.getText());
         if(!st.equals("") && !ed.equals("")) {
@@ -849,7 +1136,139 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 }
             }
         }
-//20231211
+//2020404 start
+        String title = "";
+        String req = "";
+        String div = "";
+        if(drivingReport == null) {
+            title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE1),"");
+            req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE1),"0");
+            div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION1),"0");
+        } else {
+            title = drivingReport.getFree_title1();
+            req = drivingReport.getFree_req1();
+            div = drivingReport.getFree_div1();
+        }
+        if (errorMessage.equals("")) {
+            if (!title.equals("") && div.equals("0")) {
+                if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld1.getText())) == 0) {
+                    errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE1), "") + "を入力してください";
+                }
+            }
+        }
+        if (errorMessage.equals("")) {
+            if(drivingReport == null) {
+                title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE2),"");
+                req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE2),"0");
+                div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION2),"0");
+            } else {
+                title = drivingReport.getFree_title2();
+                req = drivingReport.getFree_req2();
+                div = drivingReport.getFree_div2();
+            }
+            if(!title.equals("") && div.equals("0")) {
+                if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld2.getText())) == 0) {
+                    errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE2), "") + "を入力してください";
+                }
+            }
+        }
+        if (errorMessage.equals("")) {
+            if(drivingReport == null) {
+                title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE3),"");
+                req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE3),"0");
+                div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION3),"0");
+            } else {
+                title = drivingReport.getFree_title3();
+                req = drivingReport.getFree_req3();
+                div = drivingReport.getFree_div3();
+            }
+            if(!title.equals("") && div.equals("0")) {
+                if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld3.getText())) == 0) {
+                    errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE3), "") + "を入力してください";
+                }
+            }
+        }
+        if (errorMessage.equals("")) {
+            if(drivingReport == null) {
+                title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE4),"");
+                req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE4),"0");
+                div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION4),"0");
+            } else {
+                title = drivingReport.getFree_title4();
+                req = drivingReport.getFree_req4();
+                div = drivingReport.getFree_div4();
+            }
+            if(!title.equals("") && div.equals("0")) {
+                if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld4.getText())) == 0) {
+                    errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE4), "") + "を入力してください";
+                }
+            }
+        }
+        if (errorMessage.equals("")) {
+            if(drivingReport == null) {
+                title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE5),"");
+                req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE5),"0");
+                div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION5),"0");
+            } else {
+                title = drivingReport.getFree_title5();
+                req = drivingReport.getFree_req5();
+                div = drivingReport.getFree_div5();
+            }
+            if(!title.equals("") && div.equals("0")) {
+                if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld5.getText())) == 0) {
+                    errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE5), "") + "を入力してください";
+                }
+            }
+        }
+        if (errorMessage.equals("")) {
+            if(drivingReport == null) {
+                title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE6),"");
+                req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE6),"0");
+                div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION6),"0");
+            } else {
+                title = drivingReport.getFree_title6();
+                req = drivingReport.getFree_req6();
+                div = drivingReport.getFree_div6();
+            }
+            if(!title.equals("") && div.equals("0")) {
+                if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld6.getText())) == 0) {
+                    errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE6), "") + "を入力してください";
+                }
+            }
+        }
+        if (errorMessage.equals("")) {
+            if(drivingReport == null) {
+                title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE7),"");
+                req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE7),"0");
+                div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION7),"0");
+            } else {
+                title = drivingReport.getFree_title7();
+                req = drivingReport.getFree_req7();
+                div = drivingReport.getFree_div7();
+            }
+            if(!title.equals("") && div.equals("0")) {
+                if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld7.getText())) == 0) {
+                    errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE7), "") + "を入力してください";
+                }
+            }
+        }
+        if (errorMessage.equals("")) {
+            if(drivingReport == null) {
+                title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE8),"");
+                req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE8),"0");
+                div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION8),"0");
+            } else {
+                title = drivingReport.getFree_title8();
+                req = drivingReport.getFree_req8();
+                div = drivingReport.getFree_div8();
+            }
+            if(!title.equals("") && div.equals("0")) {
+                if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld8.getText())) == 0) {
+                    errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE8), "") + "を入力してください";
+                }
+            }
+        }
+//2020404 finish
 
         if (!errorMessage.equals("")) {
             AlertDialog.Builder alertDialog = new AlertDialog.Builder(DrivingReportEditActivity.this);
@@ -874,16 +1293,17 @@ public class DrivingReportEditActivity extends FragmentActivity {
 
     private boolean SaveData() {
 
-        if (!CheckData())
+        RealmLocalDataDrivingReport drivingReport = readRecord();
+        if (!CheckData(drivingReport))
         {
             return  false;
         }
 
         realm.beginTransaction();
-        RealmLocalDataDrivingReport drivingReport = readRecord();
-
+        boolean newrecord = false; //新規フラグ
         if (drivingReport == null) {
             // 初期化
+            newrecord = true;
             int nextId = 1;
             // userIdの最大値を取得
             Number maxId = realm.where(RealmLocalDataDrivingReport.class).max("id");
@@ -891,18 +1311,13 @@ public class DrivingReportEditActivity extends FragmentActivity {
             if (maxId != null) {
                 nextId = maxId.intValue() + 1;
             }
-//20231211
             driving_report_id = nextId;
-//20231211
             drivingReport = realm.createObject(RealmLocalDataDrivingReport.class, driving_report_id);
-
         }
 
         // 値セット
-//20231211
         pref = getSharedPreferences(getString(R.string.PREF_GLOBAL), Activity.MODE_PRIVATE);
         drivingReport.setCompany_code(pref.getString(getString(R.string.PREF_KEY_COMPANY), ""));
-//20231211
         drivingReport.setDriver_code(String.valueOf(driving_report_edit_txtDriverCode.getText()));
         drivingReport.setCar_number(String.valueOf(driving_report_edit_txtCarNumber.getText()));
         String strDrivingStartYmd = String.valueOf(driving_report_edit_txtDrivingStartYmd.getText()).replaceAll("/", "");
@@ -929,14 +1344,154 @@ public class DrivingReportEditActivity extends FragmentActivity {
         drivingReport.setAbnormal_report(String.valueOf(driving_report_edit_txtAbnormalReport.getText()));
         drivingReport.setInstruction(String.valueOf(driving_report_edit_txtInstruction.getText()));
         drivingReport.setSendFlg("0");
-//20231211
         drivingReport.setFree_title1(String.valueOf(driving_report_edit_lblFreeTitle1.getText()));
         drivingReport.setFree_title2(String.valueOf(driving_report_edit_lblFreeTitle2.getText()));
         drivingReport.setFree_title3(String.valueOf(driving_report_edit_lblFreeTitle3.getText()));
-        drivingReport.setFree_fld1(String.valueOf(driving_report_edit_txtFreeFld1.getText()));
-        drivingReport.setFree_fld2(String.valueOf(driving_report_edit_txtFreeFld2.getText()));
-        drivingReport.setFree_fld3(String.valueOf(driving_report_edit_txtFreeFld3.getText()));
-//20231211
+
+//202404 start
+        drivingReport.setFree_title4(String.valueOf(driving_report_edit_lblFreeTitle4.getText()));
+        drivingReport.setFree_title5(String.valueOf(driving_report_edit_lblFreeTitle5.getText()));
+        drivingReport.setFree_title6(String.valueOf(driving_report_edit_lblFreeTitle6.getText()));
+        drivingReport.setFree_title7(String.valueOf(driving_report_edit_lblFreeTitle7.getText()));
+        drivingReport.setFree_title8(String.valueOf(driving_report_edit_lblFreeTitle8.getText()));
+
+        String div = "";
+        if(newrecord) {
+            div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION1),"0");
+        } else {
+            div = drivingReport.getFree_div1();
+        }
+        if(div.equals("0")) {
+            drivingReport.setFree_fld1(String.valueOf(driving_report_edit_txtFreeFld1.getText()));
+        } else {
+            if(driving_report_edit_chkFreeFld1.isChecked()) {
+                drivingReport.setFree_fld1("1");
+            } else {
+                drivingReport.setFree_fld1("0");
+            }
+        }
+        if(newrecord) {
+            div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION2),"0");
+        } else {
+            div = drivingReport.getFree_div2();
+        }
+        if(div.equals("0")) {
+            drivingReport.setFree_fld2(String.valueOf(driving_report_edit_txtFreeFld2.getText()));
+        } else {
+            if(driving_report_edit_chkFreeFld2.isChecked()) {
+                drivingReport.setFree_fld2("1");
+            } else {
+                drivingReport.setFree_fld2("0");
+            }
+        }
+        if(newrecord) {
+            div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION3),"0");
+        } else {
+            div = drivingReport.getFree_div3();
+        }
+        if(div.equals("0")) {
+            drivingReport.setFree_fld3(String.valueOf(driving_report_edit_txtFreeFld3.getText()));
+        } else {
+            if(driving_report_edit_chkFreeFld3.isChecked()) {
+                drivingReport.setFree_fld3("1");
+            } else {
+                drivingReport.setFree_fld3("0");
+            }
+        }
+        if(newrecord) {
+            div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION4),"0");
+        } else {
+            div = drivingReport.getFree_div4();
+        }
+        if(div.equals("0")) {
+            drivingReport.setFree_fld4(String.valueOf(driving_report_edit_txtFreeFld4.getText()));
+        } else {
+            if(driving_report_edit_chkFreeFld4.isChecked()) {
+                drivingReport.setFree_fld4("1");
+            } else {
+                drivingReport.setFree_fld4("0");
+            }
+        }
+        if(newrecord) {
+            div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION5),"0");
+        } else {
+            div = drivingReport.getFree_div5();
+        }
+        if(div.equals("0")) {
+            drivingReport.setFree_fld5(String.valueOf(driving_report_edit_txtFreeFld5.getText()));
+        } else {
+            if(driving_report_edit_chkFreeFld5.isChecked()) {
+                drivingReport.setFree_fld5("1");
+            } else {
+                drivingReport.setFree_fld5("0");
+            }
+        }
+        if(newrecord) {
+            div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION6),"0");
+        } else {
+            div = drivingReport.getFree_div6();
+        }
+        if(div.equals("0")) {
+            drivingReport.setFree_fld6(String.valueOf(driving_report_edit_txtFreeFld6.getText()));
+        } else {
+            if(driving_report_edit_chkFreeFld6.isChecked()) {
+                drivingReport.setFree_fld6("1");
+            } else {
+                drivingReport.setFree_fld6("0");
+            }
+        }
+        if(newrecord) {
+            div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION7),"0");
+        } else {
+            div = drivingReport.getFree_div7();
+        }
+        if(div.equals("0")) {
+            drivingReport.setFree_fld7(String.valueOf(driving_report_edit_txtFreeFld7.getText()));
+        } else {
+            if(driving_report_edit_chkFreeFld7.isChecked()) {
+                drivingReport.setFree_fld7("1");
+            } else {
+                drivingReport.setFree_fld7("0");
+            }
+        }
+        if(newrecord) {
+            div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION8),"0");
+        } else {
+            div = drivingReport.getFree_div8();
+        }
+        if(div.equals("0")) {
+            drivingReport.setFree_fld8(String.valueOf(driving_report_edit_txtFreeFld8.getText()));
+        } else {
+            if(driving_report_edit_chkFreeFld8.isChecked()) {
+                drivingReport.setFree_fld8("1");
+            } else {
+                drivingReport.setFree_fld8("0");
+            }
+        }
+
+        if(newrecord) {
+            pref = getSharedPreferences(getString(R.string.PREF_GLOBAL), Activity.MODE_PRIVATE);
+            drivingReport.setFree_div1(pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION1), "0"));
+            drivingReport.setFree_div2(pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION2), "0"));
+            drivingReport.setFree_div3(pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION3), "0"));
+            drivingReport.setFree_div4(pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION4), "0"));
+            drivingReport.setFree_div5(pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION5), "0"));
+            drivingReport.setFree_div6(pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION6), "0"));
+            drivingReport.setFree_div7(pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION7), "0"));
+            drivingReport.setFree_div8(pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION8), "0"));
+
+            drivingReport.setFree_req1(pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE1), "0"));
+            drivingReport.setFree_req2(pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE2), "0"));
+            drivingReport.setFree_req3(pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE3), "0"));
+            drivingReport.setFree_req4(pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE4), "0"));
+            drivingReport.setFree_req5(pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE5), "0"));
+            drivingReport.setFree_req6(pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE6), "0"));
+            drivingReport.setFree_req7(pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE7), "0"));
+            drivingReport.setFree_req8(pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE8), "0"));
+        } else {
+
+        }
+//202404 finish
 
         realm.insertOrUpdate(drivingReport);
 

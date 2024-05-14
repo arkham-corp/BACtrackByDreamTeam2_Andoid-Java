@@ -96,9 +96,9 @@ public class MenuActivity extends Activity {
     View.OnClickListener btnDrivingReportClicked = new View.OnClickListener() {
         @Override
         public void onClick(View v) {
-//23231211
+
             exec_post25();
-//20231211
+
         }
     };
 
@@ -119,7 +119,7 @@ public class MenuActivity extends Activity {
             startActivity(intent);
         }
     };
-//20231211
+
     /**
      * HTTPコネクションエラー
      */
@@ -194,20 +194,92 @@ public class MenuActivity extends Activity {
                                 String data_list = json.getString("data");
                                 String[] values = data_list.split(",");
 
-                                String title1 = "";
-                                String title2 = "";
-                                String title3 = "";
-
-                                if (values.length == 3) {
-                                    title1 = values[0].trim(); // 1つ目の値
-                                    title2 = values[1].trim(); // 2つ目の値
-                                    title3 = values[2].trim(); // 3つ目の値
-                                }
-
+                                String[] title = {"","","","","","","",""};
+                                String[] division = {"","","","","","","",""};
+                                String[] require = {"","","","","","","",""};
                                 SharedPreferences.Editor editor = pref.edit();
-                                editor.putString(getString(R.string.PREF_KEY_FREE_TITLE1), title1);
-                                editor.putString(getString(R.string.PREF_KEY_FREE_TITLE2), title2);
-                                editor.putString(getString(R.string.PREF_KEY_FREE_TITLE3), title3);
+                                if (values.length == 24) {
+                                    title[0] = values[0].trim(); // 1つ目の値
+                                    title[1] = values[1].trim(); // 2つ目の値
+                                    title[2] = values[2].trim(); // 3つ目の値
+//202404 start
+                                    title[3] = values[3].trim();
+                                    title[4] = values[4].trim();
+                                    title[5] = values[5].trim();
+                                    title[6] = values[6].trim();
+                                    title[7] = values[7].trim();
+
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE1), title[0]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE2), title[1]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE3), title[2]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE4), title[3]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE5), title[4]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE6), title[5]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE7), title[6]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE8), title[7]);
+
+                                    division[0] = values[8].trim();
+                                    division[1] = values[9].trim();
+                                    division[2] = values[10].trim();
+                                    division[3] = values[11].trim();
+                                    division[4] = values[12].trim();
+                                    division[5] = values[13].trim();
+                                    division[6] = values[14].trim();
+                                    division[7] = values[15].trim();
+
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION1), division[0]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION2), division[1]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION3), division[2]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION4), division[3]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION5), division[4]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION6), division[5]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION7), division[6]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION8), division[7]);
+
+                                    require[0] = values[16].trim();
+                                    require[1] = values[17].trim();
+                                    require[2] = values[18].trim();
+                                    require[3] = values[19].trim();
+                                    require[4] = values[20].trim();
+                                    require[5] = values[21].trim();
+                                    require[6] = values[22].trim();
+                                    require[7] = values[23].trim();
+
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE1), require[0]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE2), require[1]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE3), require[2]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE4), require[3]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE5), require[4]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE6), require[5]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE7), require[6]);
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE8), require[7]);
+                                } else {
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE1), "");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE2), "");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE3), "");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE4), "");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE5), "");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE6), "");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE7), "");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_TITLE8), "");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION1), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION2), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION3), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION4), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION5), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION6), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION7), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_DIVISION8), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE1), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE2), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE3), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE4), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE5), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE6), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE7), "0");
+                                    editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE8), "0");
+                                }
+//202404 finish
                                 editor.commit();
 
                                 menu_btnDrivingReport.setEnabled(false);
@@ -237,5 +309,5 @@ public class MenuActivity extends Activity {
         // タスクを開始
         task.execute();
     }
-//20231211
+
 }

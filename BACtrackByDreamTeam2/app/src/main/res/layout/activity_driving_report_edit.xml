@@ -357,6 +357,14 @@
                     android:textSize="30sp"
                     tools:ignore="SpeakableTextPresentCheck" />
 
+                <CheckBox
+                    android:id="@+id/driving_report_edit_chkFreeFld1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_lblFreeTitle1"
+                    android:textSize="30sp"
+                    android:text="" />
+
                 <TextView
                     android:id="@+id/driving_report_edit_lblFreeTitle2"
                     android:layout_width="wrap_content"
@@ -378,6 +386,14 @@
                     android:textSize="30sp"
                     tools:ignore="SpeakableTextPresentCheck" />
 
+                <CheckBox
+                    android:id="@+id/driving_report_edit_chkFreeFld2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_lblFreeTitle2"
+                    android:textSize="30sp"
+                    android:text="" />
+
                 <TextView
                     android:id="@+id/driving_report_edit_lblFreeTitle3"
                     android:layout_width="wrap_content"
@@ -398,6 +414,159 @@
                     android:singleLine="true"
                     android:textSize="30sp"
                     tools:ignore="SpeakableTextPresentCheck" />
+
+                <CheckBox
+                    android:id="@+id/driving_report_edit_chkFreeFld3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_lblFreeTitle3"
+                    android:textSize="30sp"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/driving_report_edit_lblFreeTitle4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_txtFreeFld3"
+                    android:text='                                         '
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:textSize="@dimen/label_size_middle" />
+
+                <EditText
+                    android:id="@+id/driving_report_edit_txtFreeFld4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_lblFreeTitle4"
+                    android:autofillHints=""
+                    android:ems="10"
+                    android:labelFor="@+id/driving_report_edit_lblFreeTitle4"
+                    android:singleLine="true"
+                    android:textSize="30sp"
+                    tools:ignore="SpeakableTextPresentCheck" />
+
+                <CheckBox
+                    android:id="@+id/driving_report_edit_chkFreeFld4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_lblFreeTitle4"
+                    android:textSize="30sp"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/driving_report_edit_lblFreeTitle5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_txtFreeFld4"
+                    android:text='                                         '
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:textSize="@dimen/label_size_middle" />
+
+                <EditText
+                    android:id="@+id/driving_report_edit_txtFreeFld5"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_lblFreeTitle5"
+                    android:autofillHints=""
+                    android:ems="10"
+                    android:labelFor="@+id/driving_report_edit_lblFreeTitle5"
+                    android:singleLine="true"
+                    android:textSize="30sp"
+                    tools:ignore="SpeakableTextPresentCheck" />
+
+                <CheckBox
+                    android:id="@+id/driving_report_edit_chkFreeFld5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_lblFreeTitle5"
+                    android:textSize="30sp"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/driving_report_edit_lblFreeTitle6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_txtFreeFld5"
+                    android:text='                                         '
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:textSize="@dimen/label_size_middle" />
+
+                <EditText
+                    android:id="@+id/driving_report_edit_txtFreeFld6"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_lblFreeTitle6"
+                    android:autofillHints=""
+                    android:ems="10"
+                    android:labelFor="@+id/driving_report_edit_lblFreeTitle6"
+                    android:singleLine="true"
+                    android:textSize="30sp"
+                    tools:ignore="SpeakableTextPresentCheck" />
+
+                <CheckBox
+                    android:id="@+id/driving_report_edit_chkFreeFld6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_lblFreeTitle6"
+                    android:textSize="30sp"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/driving_report_edit_lblFreeTitle7"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_txtFreeFld6"
+                    android:text='                                         '
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:textSize="@dimen/label_size_middle" />
+
+                <EditText
+                    android:id="@+id/driving_report_edit_txtFreeFld7"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_lblFreeTitle7"
+                    android:autofillHints=""
+                    android:ems="10"
+                    android:labelFor="@+id/driving_report_edit_lblFreeTitle7"
+                    android:singleLine="true"
+                    android:textSize="30sp"
+                    tools:ignore="SpeakableTextPresentCheck" />
+
+                <CheckBox
+                    android:id="@+id/driving_report_edit_chkFreeFld7"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_lblFreeTitle7"
+                    android:textSize="30sp"
+                    android:text="" />
+
+                <TextView
+                    android:id="@+id/driving_report_edit_lblFreeTitle8"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_txtFreeFld7"
+                    android:text='                                         '
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:textSize="@dimen/label_size_middle" />
+
+                <EditText
+                    android:id="@+id/driving_report_edit_txtFreeFld8"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_lblFreeTitle8"
+                    android:autofillHints=""
+                    android:ems="10"
+                    android:labelFor="@+id/driving_report_edit_lblFreeTitle8"
+                    android:singleLine="true"
+                    android:textSize="30sp"
+                    tools:ignore="SpeakableTextPresentCheck" />
+
+                <CheckBox
+                    android:id="@+id/driving_report_edit_chkFreeFld8"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/driving_report_edit_lblFreeTitle8"
+                    android:textSize="30sp"
+                    android:text="" />
 
             </RelativeLayout>
         </ScrollView>
