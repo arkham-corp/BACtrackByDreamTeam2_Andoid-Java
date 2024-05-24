@@ -89,6 +89,7 @@ public class CompanyActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
+        company_btnDecision.setEnabled(true);
     }
 
     /**
