@@ -959,7 +959,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
         }
     }
 
-    private boolean CheckData(Boolean fullcheck,RealmLocalDataDrivingReport drivingReport)
+    private boolean CheckData(Boolean CheckControl, RealmLocalDataDrivingReport drivingReport)
     {
         String errorMessage = "";
 
@@ -980,7 +980,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
             errorMessage = getString(R.string.TEXT_ERROR_START_HM);
         }
 
-        if(fullcheck) {
+        if(CheckControl) {
             if (getByteCount(String.valueOf(driving_report_edit_txtDriverCode.getText())) > 50) {
                 errorMessage = getString(R.string.TEXT_ERROR_DRIVER_CODE_MAX_LENGTH);
             } else if (getByteCount(String.valueOf(driving_report_edit_txtCarNumber.getText())) > 50) {
@@ -1120,8 +1120,10 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 div = drivingReport.getFree_div1();
             }
             if (errorMessage.equals("")) {
-                if (!title.equals("") && div.equals("0")) {
-                    if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld1.getText())) == 0) {
+                if (!title.equals("") && req.equals("1") ) {
+                    if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld1.getText())) == 0) ||
+                        (div.equals("1") && !driving_report_edit_chkFreeFld1.isChecked()))
+                    {
                         errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE1), "") + "を入力してください";
                     }
                 }
@@ -1136,8 +1138,10 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     req = drivingReport.getFree_req2();
                     div = drivingReport.getFree_div2();
                 }
-                if (!title.equals("") && div.equals("0")) {
-                    if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld2.getText())) == 0) {
+                if (!title.equals("") && req.equals("1")) {
+                    if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld2.getText())) == 0) ||
+                            (div.equals("1") && !driving_report_edit_chkFreeFld2.isChecked()))
+                    {
                         errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE2), "") + "を入力してください";
                     }
                 }
@@ -1152,8 +1156,10 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     req = drivingReport.getFree_req3();
                     div = drivingReport.getFree_div3();
                 }
-                if (!title.equals("") && div.equals("0")) {
-                    if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld3.getText())) == 0) {
+                if (!title.equals("") && req.equals("1")) {
+                    if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld3.getText())) == 0) ||
+                            (div.equals("1") && !driving_report_edit_chkFreeFld3.isChecked()))
+                    {
                         errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE3), "") + "を入力してください";
                     }
                 }
@@ -1168,8 +1174,10 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     req = drivingReport.getFree_req4();
                     div = drivingReport.getFree_div4();
                 }
-                if (!title.equals("") && div.equals("0")) {
-                    if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld4.getText())) == 0) {
+                if (!title.equals("") && req.equals("1")) {
+                    if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld4.getText())) == 0) ||
+                            (div.equals("1") && !driving_report_edit_chkFreeFld4.isChecked()))
+                    {
                         errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE4), "") + "を入力してください";
                     }
                 }
@@ -1184,8 +1192,10 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     req = drivingReport.getFree_req5();
                     div = drivingReport.getFree_div5();
                 }
-                if (!title.equals("") && div.equals("0")) {
-                    if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld5.getText())) == 0) {
+                if (!title.equals("") && req.equals("1")) {
+                    if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld5.getText())) == 0) ||
+                            (div.equals("1") && !driving_report_edit_chkFreeFld5.isChecked()))
+                    {
                         errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE5), "") + "を入力してください";
                     }
                 }
@@ -1200,8 +1210,10 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     req = drivingReport.getFree_req6();
                     div = drivingReport.getFree_div6();
                 }
-                if (!title.equals("") && div.equals("0")) {
-                    if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld6.getText())) == 0) {
+                if (!title.equals("") && req.equals("1")) {
+                    if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld6.getText())) == 0) ||
+                            (div.equals("1") && !driving_report_edit_chkFreeFld6.isChecked()))
+                    {
                         errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE6), "") + "を入力してください";
                     }
                 }
@@ -1216,8 +1228,10 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     req = drivingReport.getFree_req7();
                     div = drivingReport.getFree_div7();
                 }
-                if (!title.equals("") && div.equals("0")) {
-                    if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld7.getText())) == 0) {
+                if (!title.equals("") && req.equals("1")) {
+                    if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld7.getText())) == 0) ||
+                            (div.equals("1") && !driving_report_edit_chkFreeFld7.isChecked()))
+                    {
                         errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE7), "") + "を入力してください";
                     }
                 }
@@ -1232,8 +1246,10 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     req = drivingReport.getFree_req8();
                     div = drivingReport.getFree_div8();
                 }
-                if (!title.equals("") && div.equals("0")) {
-                    if (req.equals("1") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld8.getText())) == 0) {
+                if (!title.equals("") && req.equals("1")) {
+                    if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld8.getText())) == 0) ||
+                            (div.equals("1") && !driving_report_edit_chkFreeFld8.isChecked()))
+                    {
                         errorMessage = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE8), "") + "を入力してください";
                     }
                 }
@@ -1272,6 +1288,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
         }
 
         realm.beginTransaction();
+        try {
 
             boolean newrecord = false; //新規フラグ
             if (drivingReport == null) {
@@ -1465,8 +1482,11 @@ public class DrivingReportEditActivity extends FragmentActivity {
 
             }
 //202404 finish
-        realm.insertOrUpdate(drivingReport);
-        realm.commitTransaction();
+            realm.insertOrUpdate(drivingReport);
+            realm.commitTransaction();
+        } catch(Exception exc) {
+            realm.cancelTransaction();
+        }
         return true;
     }
 
