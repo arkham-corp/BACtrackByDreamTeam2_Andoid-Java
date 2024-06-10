@@ -668,21 +668,29 @@ public class InspectionActivity extends Activity {
 
         @Override
         public void BACtrackConnected(BACTrackDeviceType bacTrackDeviceType) {
-            setStatus(R.string.TEXT_CONNECTED);
 
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
+            String firstConnection = pref.getString(getString(R.string.PREF_KEY_FIRST_CONNECTION), "");
+
+            if (firstConnection.equals("1")) {
+                editor = pref.edit();
+                editor.putString(getString(R.string.PREF_KEY_FIRST_CONNECTION), "2");
+                editor.commit();
+
+                setStatus(R.string.TEXT_CONNECTED);
+
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+
+                runOnUiThread(() -> {
+                    // シリアル取得
+                    mAPI.getSerialNumber();
+                    mAPI.getBreathalyzerBatteryVoltage();
+                    mAPI.startCountdown();
+                });
             }
-
-            runOnUiThread(() -> {
-                // シリアル取得
-                mAPI.getSerialNumber();
-                mAPI.getBreathalyzerBatteryVoltage();
-                mAPI.startCountdown();
-            });
-
         }
 
         @Override
