@@ -89,6 +89,11 @@ public class InspectionActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_inspection);
 
+        pref = getSharedPreferences(getString(R.string.PREF_GLOBAL), Activity.MODE_PRIVATE);
+        editor = pref.edit();
+        editor.putString(getString(R.string.PREF_KEY_FIRST_CONNECTION), "");
+        editor.commit();
+
         mTextureView = findViewById(R.id.textureView);
         mTextureView.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
             @Override
@@ -493,6 +498,8 @@ public class InspectionActivity extends Activity {
 
     private void startMain() {
 
+        Log.d(TAG, "startMain");
+
         // 設定情報表示
         pref = getSharedPreferences(getString(R.string.PREF_GLOBAL), Activity.MODE_PRIVATE);
 
@@ -668,7 +675,7 @@ public class InspectionActivity extends Activity {
 
         @Override
         public void BACtrackConnected(BACTrackDeviceType bacTrackDeviceType) {
-
+            Log.d(TAG, "BACtrackConnected");
             String firstConnection = pref.getString(getString(R.string.PREF_KEY_FIRST_CONNECTION), "");
 
             if (firstConnection.equals("1")) {
@@ -695,6 +702,7 @@ public class InspectionActivity extends Activity {
 
         @Override
         public void BACtrackDidConnect(String s) {
+            Log.d(TAG, "BACtrackDidConnect");
             setStatus(R.string.TEXT_DISCOVERING_SERVICES);
 
             blnFind = true;
@@ -709,6 +717,7 @@ public class InspectionActivity extends Activity {
 
         @Override
         public void BACtrackConnectionTimeout() {
+            Log.d(TAG, "BACtrackConnectionTimeout");
             setStatus(R.string.TEXT_ERR_CONNECTION_TIMEOUT);
         }
 
@@ -719,8 +728,7 @@ public class InspectionActivity extends Activity {
 
         @Override
         public void BACtrackCountdown(int currentCountdownCount) {
-            //setStatus(getString(R.string.TEXT_COUNTDOWN) + " " + currentCountdownCount);
-
+            Log.d(TAG, "BACtrackCountdown");
             if (progress_max == -1) {
                 progress_max = currentCountdownCount;
                 progressBar.setMax(progress_max - 1);
@@ -733,6 +741,7 @@ public class InspectionActivity extends Activity {
 
         @Override
         public void BACtrackStart() {
+            Log.d(TAG, "BACtrackStart");
             setProgressValue(0);
             runOnUiThread(() -> progressBar.setMax(100));
             setStatus(R.string.TEXT_BLOW_NOW);
@@ -740,6 +749,7 @@ public class InspectionActivity extends Activity {
 
         @Override
         public void BACtrackBlow(float breathVolumeRemaining) {
+
             SavePhoto();
 
             int progress = 100 - (int)(100.0 * breathVolumeRemaining);
@@ -801,12 +811,15 @@ public class InspectionActivity extends Activity {
         @Override
         public void BACtrackAnalyzing()
         {
+            Log.d(TAG, "BACtrackAnalyzing");
+
             runOnUiThread(() -> progressBar.setVisibility(View.INVISIBLE));
             setStatus(R.string.TEXT_ANALYZING);
         }
 
         @Override
         public void BACtrackResults(float measuredBac) {
+            Log.d(TAG, "BACtrackResults");
             //setStatus(getString(R.string.TEXT_FINISHED) + " " + measuredBac);
 
             moveResult(measuredBac);
@@ -820,6 +833,8 @@ public class InspectionActivity extends Activity {
 
         @Override
         public void BACtrackSerial(String serialHex) {
+            Log.d(TAG, "BACtrackSerial");
+
             SharedPreferences pref = getSharedPreferences(getString(R.string.PREF_GLOBAL), Activity.MODE_PRIVATE);
             SharedPreferences.Editor editor = pref.edit();
             editor.putString(getString(R.string.PREF_KEY_BACTRACK_ID), serialHex);
@@ -828,6 +843,7 @@ public class InspectionActivity extends Activity {
 
         @Override
         public void BACtrackUseCount(int useCount) {
+            Log.d(TAG, "BACtrackUseCount");
             SharedPreferences pref = getSharedPreferences(getString(R.string.PREF_GLOBAL), Activity.MODE_PRIVATE);
             SharedPreferences.Editor editor = pref.edit();
             editor.putString(getString(R.string.PREF_KEY_BACTRACK_USE_COUNT), String.valueOf(useCount));
@@ -836,6 +852,7 @@ public class InspectionActivity extends Activity {
 
         @Override
         public void BACtrackBatteryVoltage(float voltage) {
+            Log.d(TAG, "BACtrackBatteryVoltage");
             Log.d(TAG, "BatteryVoltage: " + voltage);
         }
 
@@ -888,7 +905,7 @@ public class InspectionActivity extends Activity {
 
         @Override
         public void BACtrackUnits(BACtrackUnit baCtrackUnit) {
-
+            Log.d(TAG, "BACtrackUnits");
         }
     };
 }
