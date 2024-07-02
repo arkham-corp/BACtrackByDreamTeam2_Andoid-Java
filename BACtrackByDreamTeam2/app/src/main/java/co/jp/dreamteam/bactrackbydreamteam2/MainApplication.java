@@ -18,11 +18,11 @@ public class MainApplication extends Application {
 
         // 整合性チェック
         try {
-            // マイグレーション
             RealmConfiguration config = new RealmConfiguration.Builder()
-                    .schemaVersion(realmSchemaVersion) // スキーマのバージョンを指定
-                    .migration(new RealmLoacalMigration()) // マイグレーションクラスを指定
+                    .schemaVersion(realmSchemaVersion) // 新しいスキーマバージョン番号
+                    .migration(new RealmLocalMigration()) // Migrationクラスのインスタンス
                     .build();
+            Realm.setDefaultConfiguration(config);
             // チェック
             Realm.getDefaultInstance();
         }

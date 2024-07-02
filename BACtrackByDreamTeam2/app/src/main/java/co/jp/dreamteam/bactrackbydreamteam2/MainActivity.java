@@ -1,18 +1,19 @@
 package co.jp.dreamteam.bactrackbydreamteam2;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.Context;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.SharedPreferences;
-import android.net.ConnectivityManager;
-import android.net.NetworkCapabilities;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
 
@@ -22,6 +23,8 @@ import com.google.android.play.core.appupdate.AppUpdateManager;
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
 import com.google.android.play.core.install.model.AppUpdateType;
 import com.google.android.play.core.install.model.UpdateAvailability;
+
+import io.realm.Realm;
 
 public class MainActivity extends Activity {
 
@@ -36,10 +39,19 @@ public class MainActivity extends Activity {
     /**
      * 初期処理
      */
+    @SuppressLint("SetTextI18n")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        Realm realm = Realm.getDefaultInstance();
+
+        TextView textViewAppVer = this.findViewById(R.id.main_textViewAppVer);
+        textViewAppVer.setText("appVer：" + getVersionName(this));
+
+        TextView textViewSchemaVer = this.findViewById(R.id.main_textViewSchemaVer);
+        textViewSchemaVer.setText("schemaVer：" + realm.getVersion());
 
         pref = getSharedPreferences(getString(R.string.PREF_GLOBAL), Activity.MODE_PRIVATE);
 
@@ -75,6 +87,29 @@ public class MainActivity extends Activity {
             builder.create().show();
         }
 
+    }
+
+    public String getVersionName(Activity activity) {
+
+        try {
+            // Java パッケージ名を取得
+            // android.content.Context#getPackageName
+            String name = activity.getPackageName();
+
+            // インストールされているアプリケーションパッケージの
+            // 情報を取得するためのオブジェクトを取得
+            // android.content.Context#getPackageManager
+            PackageManager pm = activity.getPackageManager();
+
+            // アプリケーションパッケージの情報を取得
+            PackageInfo info = pm.getPackageInfo(name, PackageManager.GET_META_DATA);
+
+            // バージョン番号の文字列を返す
+            return info.versionName;
+
+        } catch (PackageManager.NameNotFoundException e) {
+            return "";
+        }
     }
 
     public void UpdateCheck() {
