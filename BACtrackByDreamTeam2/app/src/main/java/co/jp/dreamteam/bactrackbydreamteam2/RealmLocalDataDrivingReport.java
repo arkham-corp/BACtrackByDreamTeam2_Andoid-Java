@@ -208,6 +208,10 @@ public class RealmLocalDataDrivingReport extends RealmObject {
         return free_fld4;
     }
 
+    public void setFree_fld4(String free_fld4) {
+        this.free_fld4 = free_fld4;
+    }
+
     public String getFree_fld5() {
         return free_fld5;
     }
@@ -406,10 +410,6 @@ public class RealmLocalDataDrivingReport extends RealmObject {
 
     public void setFree_req8(String free_req8) {
         this.free_req8 = free_req8;
-    }
-
-    public void setFree_fld4(String free_fld4) {
-        this.free_fld4 = free_fld4;
     }
 
     public String getSendFlg() {
