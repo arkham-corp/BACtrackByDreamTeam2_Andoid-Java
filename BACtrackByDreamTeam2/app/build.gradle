@@ -4,15 +4,15 @@ plugins {
 }
 
 android {
-    namespace 'co.jp.dreamteam.bactrackbydreamteam2'
-    compileSdk 34
+    namespace = "co.jp.dreamteam.bactrackbydreamteam2"
 
     defaultConfig {
         applicationId "co.jp.dreamteam.bactrackbydreamteam2"
+        compileSdkVersion 36
         minSdk 28
-        targetSdk 34
-        versionCode 10
-        versionName "2.3.0"
+        targetSdk 36
+        versionCode 11
+        versionName "2.4.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -21,28 +21,28 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.debug
+            signingConfig = signingConfigs.debug
         }
         debug {
             debuggable true
         }
     }
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+
+    buildFeatures {
+        buildConfig = true
     }
 }
 
 dependencies {
     implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.0"))
-    implementation 'androidx.recyclerview:recyclerview:1.3.2'
-    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation("androidx.appcompat:appcompat:1.7.1")
     implementation 'com.google.android.play:app-update:2.1.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation 'androidx.room:room-runtime:2.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+    implementation 'androidx.room:room-runtime:2.7.2'
     testImplementation 'junit:junit:4.13.2'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
     implementation "com.github.BACtrack:breathalyzer-sdk:2.1.1"
-    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+    annotationProcessor 'androidx.room:room-compiler:2.7.2'
 }
