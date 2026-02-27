@@ -645,6 +645,7 @@ public class InspectionActivity extends Activity {
             String inspectionTime = format.format(dateObj);
 
             BigDecimal bi = new BigDecimal(String.valueOf(resultValue));
+
             double value = bi.setScale(3, RoundingMode.HALF_UP).doubleValue();
 
             // 値保存

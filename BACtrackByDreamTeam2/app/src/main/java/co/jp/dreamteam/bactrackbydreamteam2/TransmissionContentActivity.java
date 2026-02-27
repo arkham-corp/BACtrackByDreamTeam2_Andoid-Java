@@ -147,7 +147,25 @@ public class TransmissionContentActivity extends FragmentActivity {
             } else  {
                 transmission_content_lblDrivingDiv.setText(getString(R.string.TEXT_DRIVING_DIV_1));
             }
-            transmission_content_lblAlcoholValue.setText(alcoholResult.getAlcohol_value());
+
+            // 表示区分取得
+            String strAlcoholValueDiv = pref.getString(getString(R.string.PREF_KEY_ALCOHOL_VALUE_DIV), "");
+
+            if (strAlcoholValueDiv.equals("1")) {
+                // 呼気
+                transmission_content_lblAlcoholValue.setText(String.format("%smg/L",alcoholResult.getBreath_alcohol_value()));
+            } else if (strAlcoholValueDiv.equals("2")) {
+                // 呼気
+                transmission_content_lblAlcoholValue.setText(String.format("%smg/L",alcoholResult.getBreath_alcohol_value()));
+            } else {
+                // 血中
+                transmission_content_lblAlcoholValue.setText(alcoholResult.getBlood_alcohol_value());
+                transmission_content_lblAlcoholValue.setText(String.format("%s%%",alcoholResult.getBlood_alcohol_value()));
+            }
+
+            /*transmission_content_lblAlcoholValue.setText(alcoholResult.getAlcohol_value());*/
+            /*transmission_content_lblAlcoholValue.setText(alcoholResult.getBlood_alcohol_value());*/
+            /*transmission_content_lblAlcoholValue.setText(alcoholResult.getBreath_alcohol_value());*/
 
             transmission_content_lblBackTrackId.setText(alcoholResult.getBacktrack_id());
             transmission_content_lblUseNumber.setText(alcoholResult.getUse_number());
