@@ -116,7 +116,7 @@
         </LinearLayout>
 
         <TextView
-            android:id="@+id/meas_battery_message_text_view_id1"
+            android:id="@+id/message_text_view_id"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="bottom|center"
