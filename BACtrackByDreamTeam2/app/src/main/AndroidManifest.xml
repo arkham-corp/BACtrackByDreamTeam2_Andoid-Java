@@ -106,10 +106,6 @@
             android:name=".TransmissionContentActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-        <activity
-            android:name=".FaceReconditionActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
         <receiver
             android:name=".AlarmNotification"
             android:process=":remote" >
