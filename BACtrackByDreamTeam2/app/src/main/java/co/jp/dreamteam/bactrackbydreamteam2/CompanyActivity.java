@@ -38,17 +38,15 @@ public class CompanyActivity extends Activity {
         editor = pref.edit();
         editor.putString(getString(R.string.PREF_KEY_HTTP_URL), "");
         editor.putString(getString(R.string.PREF_KEY_VERIFY_HOSTNAME), "");
-        //editor.putString(getString(R.string.PREF_KEY_STATUS), "0");
         editor.commit();
 
         this.editTextCompany = this.findViewById(R.id.company_editTextCompany);
+        editTextCompany.setText(pref.getString(getString(R.string.PREF_KEY_COMPANY), ""));
 
         company_btnDecision = this.findViewById(R.id.company_btnDecision);
         company_btnDecision.setOnClickListener(btnDecisionClicked);
         company_btnDecision.setEnabled(false);
 
-        pref = getSharedPreferences(getString(R.string.PREF_GLOBAL), Activity.MODE_PRIVATE);
-        editTextCompany.setText(pref.getString(getString(R.string.PREF_KEY_COMPANY), ""));
 
 
         //インターネット接毒出来ない場合の測定継続判断
@@ -145,13 +143,13 @@ public class CompanyActivity extends Activity {
 
             if (test_flg.equals("1")) {
                 host_name = getString(R.string.HTTP_TEST_HOST_NAME1);
-                http_url = "http://" + getString(R.string.HTTP_TEST_HOST_NAME1) + getString(R.string.HTTP_GET_API_URL);
+                http_url = "http://" + getString(R.string.HTTP_TEST_HOST_NAME1) + getString(R.string.HTTP_GET_MANAGER_SYSTEM_VALUE);
             } else if (test_flg.equals("2")) {
                 host_name = getString(R.string.HTTP_TEST_HOST_NAME2);
-                http_url = "http://" + getString(R.string.HTTP_TEST_HOST_NAME2) + "/com" + getString(R.string.HTTP_GET_API_URL);
+                http_url = "http://" + getString(R.string.HTTP_TEST_HOST_NAME2) + "/com" + getString(R.string.HTTP_GET_MANAGER_SYSTEM_VALUE);
             } else {
                 host_name = getString(R.string.HTTP_HOST_NAME);
-                http_url = "https://" + getString(R.string.HTTP_HOST_NAME) + getString(R.string.HTTP_GET_API_URL);
+                http_url = "https://" + getString(R.string.HTTP_HOST_NAME) + getString(R.string.HTTP_GET_MANAGER_SYSTEM_VALUE);
             }
 
             // 非同期タスクを定義
@@ -167,22 +165,50 @@ public class CompanyActivity extends Activity {
                             try {
                                 JSONObject json = new JSONObject(response);
 
-                                // 受信結果をUIに表示
                                 if (json.getString("status").equals("true")) {
-                                    // 値保存
-                                    String str_url = json.getString("data");
-                                    URL url = new URL(str_url);
-                                    String host_name = url.getHost();
 
+                                    String data_list = json.getString("data");
+                                    String[] values = data_list.split(",");
+
+                                    String app_driving_report_enabled = "0";
+                                    String app_send_list_enabled = "0";
+                                    String app_reminder_enabled = "0";
+                                    String app_recognition_enabled = "0";
+
+                                    String str_url = "";
+                                    String host_name = "";
+                                    String api_url = "";
+
+                                    if (values.length == 6) {
+                                        str_url = values[0].trim();
+                                        URL url = new URL(str_url);
+                                        host_name = url.getHost();
+                                        api_url = values[1].trim();
+                                        app_driving_report_enabled = values[2].trim();
+                                        app_send_list_enabled = values[3].trim();
+                                        app_reminder_enabled = values[4].trim();
+                                        app_recognition_enabled = values[5].trim();
+                                    }
+
+                                    // 値保存
                                     editor = pref.edit();
                                     editor.putString(getString(R.string.PREF_KEY_HTTP_URL), str_url);
                                     editor.putString(getString(R.string.PREF_KEY_VERIFY_HOSTNAME), host_name);
+                                    editor.putString(getString(R.string.PREF_KEY_API_URL), api_url);
+
+                                    editor.putString(getString(R.string.PREF_KEY_MENU_DRIVING_REPORT_ENABLED), app_driving_report_enabled);
+                                    editor.putString(getString(R.string.PREF_KEY_MENU_SEND_LIST_ENABLED), app_send_list_enabled);
+                                    editor.putString(getString(R.string.PREF_KEY_MENU_REMINDER_ENABLED), app_reminder_enabled);
+                                    editor.putString(getString(R.string.PREF_KEY_FACE_RECOGNITION_ENABLED), app_recognition_enabled);
                                     editor.commit();
 
                                     exec_post2();
+
+
                                 } else {
                                     errorCompanyNotFound();
                                 }
+
                             } catch (JSONException | MalformedURLException e) {
                                 errorHttp();
                             }
@@ -203,7 +229,7 @@ public class CompanyActivity extends Activity {
             task.execute();
 
         } else {
-            if(editTextCompany.getText().toString().equals(""))
+            if(editTextCompany.getText().toString().isEmpty())
             {
                 AlertDialog.Builder alertDialog = new AlertDialog.Builder(CompanyActivity.this);
                 alertDialog.setMessage(getString(R.string.TEXT_ERROR_COMPANY_CODE));
@@ -218,6 +244,10 @@ public class CompanyActivity extends Activity {
                 editor.putString(getString(R.string.PREF_KEY_MENU_DRIVING_REPORT_ENABLED), "0");
                 editor.putString(getString(R.string.PREF_KEY_MENU_SEND_LIST_ENABLED), "0");
                 editor.putString(getString(R.string.PREF_KEY_MENU_REMINDER_ENABLED), "0");
+                editor.putString(getString(R.string.PREF_KEY_RECOGNITION_SIMILARITY), "95.0");
+                editor.putString(getString(R.string.PREF_KEY_DRIVER_RECOGNITION), "0");
+                editor.putString(getString(R.string.HTTP_GET_SYSTEM_VALUE), "");
+                editor.putString(getString(R.string.PREF_KEY_API_URL), "");
                 editor.commit();
 
                 // GPS画面移動
@@ -232,65 +262,13 @@ public class CompanyActivity extends Activity {
         // 接続先
         String strHttpUrl = pref.getString(getString(R.string.PREF_KEY_HTTP_URL), "");
         String strVerifyHostname = pref.getString(getString(R.string.PREF_KEY_VERIFY_HOSTNAME), "");
-        // 非同期タスクを定義
-        @SuppressLint("HandlerLeak") HttpPostTask task = new HttpPostTask(
-                this,
-                strHttpUrl + getString(R.string.HTTP_COMPANY_CHECK),
-
-                // タスク完了時に呼ばれるUIのハンドラ
-                new HttpPostHandler() {
-
-                    @Override
-                    public void onPostCompleted(String response) {
-                        // 受信結果をUIに表示
-                        if (!response.equals("")) {
-                            // 値保存
-                            editor = pref.edit();
-                            editor.putString(getString(R.string.PREF_KEY_ALCOHOL_VALUE_DIV), response);
-                            editor.putString(getString(R.string.PREF_KEY_COMPANY), editTextCompany.getText().toString());
-                            editor.commit();
-                            exec_post3();
-                        } else {
-                            errorCompanyNotFound();
-                        }
-                    }
-
-                    @Override
-                    public void onPostFailed(String response) {
-                        errorHttp();
-                    }
-                }
-        );
-
-        // パラメータセット
-        task.setVerify_hostname(strVerifyHostname);
-        task.addPostParam(getString(R.string.HTTP_PARAM_COMPANY_CODE), editTextCompany.getText().toString());
-
-        // タスクを開始
-        task.execute();
-    }
-
-    private void exec_post3() {
-
-        String test_flg = getString(R.string.TEST_FLG);
-        String host_name;
-        String http_url;
-
-        if (test_flg.equals("1")) {
-            host_name = getString(R.string.HTTP_TEST_HOST_NAME1);
-            http_url = "http://" + getString(R.string.HTTP_TEST_HOST_NAME1) + getString(R.string.HTTP_GET_MENU_CONTROL);
-        } else if (test_flg.equals("2")) {
-            host_name = getString(R.string.HTTP_TEST_HOST_NAME2);
-            http_url = "http://" + getString(R.string.HTTP_TEST_HOST_NAME2) + "/com" + getString(R.string.HTTP_GET_MENU_CONTROL);
-        } else {
-            host_name = getString(R.string.HTTP_HOST_NAME);
-            http_url = "https://" + getString(R.string.HTTP_HOST_NAME) + getString(R.string.HTTP_GET_MENU_CONTROL);
-        }
+        String misname = getString(R.string.HTTP_GET_SYSTEM_VALUE);
+        String post_url = strHttpUrl + misname;
 
         // 非同期タスクを定義
         @SuppressLint("HandlerLeak") HttpPostTask task = new HttpPostTask(
                 this,
-                http_url,
+                post_url,
 
                 // タスク完了時に呼ばれるUIのハンドラ
                 new HttpPostHandler() {
@@ -306,27 +284,26 @@ public class CompanyActivity extends Activity {
                                 String data_list = json.getString("data");
                                 String[] values = data_list.split(",");
 
-                                String app_driving_report_enabled = "0";
-                                String app_send_list_enabled = "0";
-                                String app_reminder_enabled = "0";
+                                String alcohol_value_div = "0";
+                                String face_sim = "95.0";
 
-                                if (values.length == 3) {
-                                    app_driving_report_enabled = values[0].trim(); // 1つ目の値
-                                    app_send_list_enabled = values[1].trim(); // 2つ目の値
-                                    app_reminder_enabled = values[2].trim(); // 3つ目の値
+                                if (values.length == 2) {
+                                    alcohol_value_div = values[0].trim();
+                                    face_sim = values[1].trim();
                                 }
 
                                 editor = pref.edit();
-                                editor.putString(getString(R.string.PREF_KEY_MENU_DRIVING_REPORT_ENABLED), app_driving_report_enabled);
-                                editor.putString(getString(R.string.PREF_KEY_MENU_SEND_LIST_ENABLED), app_send_list_enabled);
-                                editor.putString(getString(R.string.PREF_KEY_MENU_REMINDER_ENABLED), app_reminder_enabled);
+                                editor.putString(getString(R.string.PREF_KEY_ALCOHOL_VALUE_DIV), alcohol_value_div);
+                                editor.putString(getString(R.string.PREF_KEY_COMPANY), editTextCompany.getText().toString());
+                                editor.putString(getString(R.string.PREF_KEY_RECOGNITION_SIMILARITY), face_sim);
                                 editor.commit();
 
+                                String a =pref.getString(getString(R.string.PREF_KEY_MENU_DRIVING_REPORT_ENABLED), "0");
+                                String b =pref.getString(getString(R.string.PREF_KEY_MENU_SEND_LIST_ENABLED), "0");
+                                String c =pref.getString(getString(R.string.PREF_KEY_MENU_REMINDER_ENABLED), "0");
+
                                 Intent intent;
-                                if (app_driving_report_enabled.equals("1") ||
-                                        app_send_list_enabled.equals("1") ||
-                                        app_reminder_enabled.equals("1")
-                                )
+                                if (a.equals("1") ||  b.equals("1") || c.equals("1") )
                                 {
                                     // メニュー画面移動
                                     intent = new Intent(getApplication(), MenuActivity.class);
@@ -352,7 +329,7 @@ public class CompanyActivity extends Activity {
         );
 
         // パラメータセット
-        task.setVerify_hostname(host_name);
+        task.setVerify_hostname(strVerifyHostname);
         task.addPostParam(getString(R.string.HTTP_PARAM_COMPANY_CODE), editTextCompany.getText().toString());
 
         // タスクを開始

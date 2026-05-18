@@ -38,7 +38,7 @@ public class DrivingDivActivity extends Activity {
         @Override
         public void onClick(View v) {
             // ラジオグループのオブジェクトを取得
-            RadioGroup rg = (RadioGroup) findViewById(R.id.driving_div_radioGroupDrivingDiv);
+            RadioGroup rg = findViewById(R.id.driving_div_radioGroupDrivingDiv);
             // チェックされているラジオボタンの ID を取得
             int selected_id = rg.getCheckedRadioButtonId();
             // チェックされているラジオボタンオブジェクトを取得
@@ -58,6 +58,13 @@ public class DrivingDivActivity extends Activity {
 
             // 画面移動
             Intent intent = new Intent(getApplication(), DriverActivity.class);
+            String face_enabled = pref.getString(getString(R.string.PREF_KEY_FACE_RECOGNITION_ENABLED), "");
+            if(face_enabled.equals("1")) {
+                //顔認証へ
+                intent = new Intent(getApplication(), FaceReconditionActivity.class);
+            }
+
+//            Intent intent = new Intent(getApplication(), DriverActivity.class);
             startActivity(intent);
         }
     };

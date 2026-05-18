@@ -4,41 +4,25 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.bluetooth.BluetoothAdapter;
-import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.graphics.Matrix;
-import android.graphics.PointF;
-import android.graphics.RectF;
 import android.graphics.SurfaceTexture;
-import android.hardware.camera2.CameraAccessException;
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CameraCharacteristics;
-import android.hardware.camera2.CameraDevice;
-import android.hardware.camera2.CameraManager;
-import android.hardware.camera2.CaptureRequest;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Base64;
 import android.util.Log;
-import android.view.KeyEvent;
-import android.view.Surface;
+
 import android.view.TextureView;
 import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 
-import java.io.ByteArrayOutputStream;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.SimpleDateFormat;
-import java.util.Collections;
 import java.util.Date;
 import java.util.Locale;
 
@@ -67,22 +51,11 @@ public class InspectionActivity extends Activity {
 
     boolean blnFind = false;
 
-    //表示するテクスチャー
-    private TextureView mTextureView = null;
-    //カメラデバイス
-    private CameraDevice mCameraDevice = null;
-    //CameraCaptureSession用変数
-    CameraCaptureSession mCaptureSession = null;
-    //CaptureRequest用変数
-    CaptureRequest mPreviewRequest = null;
-    CaptureRequest.Builder mPreviewRequestBuilder = null;
-
     final int MY_PERMISSIONS_REQUEST_CAMERA = 1;
     final int MY_PERMISSIONS_REQUEST_BLUETOOTH = 2;
-
     final String apiKey = "e10582efcaf64f7d90d947c2899b43";
-
     BluetoothAdapter mBtAdapter;
+    private CameraHelper cameraHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -94,12 +67,37 @@ public class InspectionActivity extends Activity {
         editor.putString(getString(R.string.PREF_KEY_FIRST_CONNECTION), "");
         editor.commit();
 
-        mTextureView = findViewById(R.id.textureView);
+        //表示するテクスチャー
+        TextureView mTextureView = findViewById(R.id.textureView);
+
+        cameraHelper = new CameraHelper(
+                this,
+                mTextureView,
+                new CameraHelper.CameraCallback() {
+                    @Override
+                    public void onCameraReady() {
+                        checkBluetooth();
+                    }
+                    @Override
+                    public void onPhotoSaved(String base64Image) {
+                        // 写真保存後 → 顔認証を開始
+
+                    }
+                    @Override
+                    public void onPermissionDenied() { finish(); }
+                    @Override
+                    public void onError(String message) {
+                        Log.e(TAG, "カメラエラー: " + message);
+                    }
+                },
+                MY_PERMISSIONS_REQUEST_CAMERA
+        );
+
         mTextureView.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
             @Override
             public void onSurfaceTextureAvailable(@NonNull SurfaceTexture surface, int width, int height) {
                 // 先ほどのカメラを開く部分をメソッド化した
-                openCamera();
+                cameraHelper.openCamera();
             }
 
             @Override
@@ -120,6 +118,8 @@ public class InspectionActivity extends Activity {
 
         // BluetoothAdapterのインスタンス取得
         mBtAdapter = BluetoothAdapter.getDefaultAdapter();
+
+
     }
 
     private void checkBluetooth() {
@@ -127,41 +127,19 @@ public class InspectionActivity extends Activity {
             if (checkSelfPermission(Manifest.permission.BLUETOOTH) != PackageManager.PERMISSION_GRANTED ||
                     checkSelfPermission(Manifest.permission.BLUETOOTH_ADMIN) != PackageManager.PERMISSION_GRANTED) {
                 // permissionが許可されていません
-                if (shouldShowRequestPermissionRationale(Manifest.permission.BLUETOOTH_CONNECT) &&
-                        shouldShowRequestPermissionRationale(Manifest.permission.BLUETOOTH_SCAN)) {
-                    // 権限チェックした結果、持っていない場合はダイアログを出す
-                    AlertDialog.Builder alertDialog = new AlertDialog.Builder(this);
-
-                    alertDialog.setCancelable(false);
-                    alertDialog.setTitle(getString(R.string.ALERT_TITLE_INFO));
-                    alertDialog.setMessage("アルコールマネージャー業務用アプリ 写真撮影版がBluetoothの使用を求めています。\n" +
-                            "アルコールチェック機器に接続するために使用されます。");
-
-                    alertDialog.setPositiveButton(android.R.string.ok, (dialog, which) -> ActivityCompat.requestPermissions(InspectionActivity.this,
-                            new String[]{Manifest.permission.BLUETOOTH, Manifest.permission.BLUETOOTH_ADMIN},
-                            MY_PERMISSIONS_REQUEST_BLUETOOTH));
-                    alertDialog.setOnDismissListener(dialog -> ActivityCompat.requestPermissions(InspectionActivity.this,
-                            new String[]{Manifest.permission.BLUETOOTH, Manifest.permission.BLUETOOTH_ADMIN},
-                            MY_PERMISSIONS_REQUEST_BLUETOOTH));
-                    alertDialog.create();
-                    alertDialog.show();
-                } else {
-                    AlertDialog.Builder alertDialog = new AlertDialog.Builder(this);
-
-                    alertDialog.setCancelable(false);
-                    alertDialog.setTitle(getString(R.string.ALERT_TITLE_INFO));
-                    alertDialog.setMessage("アルコールマネージャー業務用アプリ 写真撮影版がBluetoothの使用を求めています。\n" +
-                            "アルコールチェック機器に接続するために使用されます。");
-
-                    alertDialog.setPositiveButton(android.R.string.ok, (dialog, which) -> ActivityCompat.requestPermissions(InspectionActivity.this,
-                            new String[]{Manifest.permission.BLUETOOTH, Manifest.permission.BLUETOOTH_ADMIN},
-                            MY_PERMISSIONS_REQUEST_BLUETOOTH));
-                    alertDialog.setOnDismissListener(dialog -> ActivityCompat.requestPermissions(InspectionActivity.this,
-                            new String[]{Manifest.permission.BLUETOOTH, Manifest.permission.BLUETOOTH_ADMIN},
-                            MY_PERMISSIONS_REQUEST_BLUETOOTH));
-                    alertDialog.create();
-                    alertDialog.show();
-                }
+                AlertDialog.Builder alertDialog = new AlertDialog.Builder(this);
+                alertDialog.setCancelable(false);
+                alertDialog.setTitle(getString(R.string.ALERT_TITLE_INFO));
+                alertDialog.setMessage("アルコールマネージャー業務用アプリ 写真撮影版がBluetoothの使用を求めています。\n" +
+                        "アルコールチェック機器に接続するために使用されます。");
+                alertDialog.setPositiveButton(android.R.string.ok, (dialog, which) -> ActivityCompat.requestPermissions(InspectionActivity.this,
+                        new String[]{Manifest.permission.BLUETOOTH, Manifest.permission.BLUETOOTH_ADMIN},
+                        MY_PERMISSIONS_REQUEST_BLUETOOTH));
+                alertDialog.setOnDismissListener(dialog -> ActivityCompat.requestPermissions(InspectionActivity.this,
+                        new String[]{Manifest.permission.BLUETOOTH, Manifest.permission.BLUETOOTH_ADMIN},
+                        MY_PERMISSIONS_REQUEST_BLUETOOTH));
+                alertDialog.create();
+                alertDialog.show();
             } else {
                 finishBluetoothCheck();
             }
@@ -254,6 +232,30 @@ public class InspectionActivity extends Activity {
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+
+        // カメラ権限 → CameraHelperに丸投げ
+        if (!cameraHelper.handlePermissionResult(requestCode, grantResults)) {
+
+            // Bluetooth権限 → Activityが引き続き処理
+            if (requestCode == MY_PERMISSIONS_REQUEST_BLUETOOTH) {
+                if (grantResults.length != 0) {
+                    if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                        finishBluetoothCheck();
+                    } else {
+                        // Bluetooth拒否ダイアログ（元のコードのまま）
+                        new AlertDialog.Builder(this)
+                                .setCancelable(false)
+                                .setTitle(getString(R.string.ALERT_TITLE_ERROR))
+                                .setMessage("Bluetoothの使用が許可されていないため続行できません")
+                                .setPositiveButton(getString(R.string.ALERT_BTN_OK),
+                                        (d, w) -> finish())
+                                .setOnDismissListener(d -> finish())
+                                .show();
+                    }
+                }
+            }
+        }
+        /*
         if (requestCode == MY_PERMISSIONS_REQUEST_CAMERA) {
             if (grantResults.length != 0) {
                 if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
@@ -315,9 +317,13 @@ public class InspectionActivity extends Activity {
                 }
             }
         }
-    }
 
+*/
+    }
+/*
     private void openCamera() {
+
+
 
         //CameraManagerの取得
         Context context = getApplicationContext();
@@ -392,13 +398,15 @@ public class InspectionActivity extends Activity {
         } catch (CameraAccessException e) {
             e.printStackTrace();
         }
+
+
     }
 
     private final CameraDevice.StateCallback mStateCallback = new CameraDevice.StateCallback() {
         @Override
         public void onOpened(@NonNull CameraDevice cameraDevice) {
             mCameraDevice = cameraDevice;
-            createCameraPreviewSession();
+            //createCameraPreviewSession();
             checkBluetooth();
         }
 
@@ -495,7 +503,7 @@ public class InspectionActivity extends Activity {
             e.printStackTrace();
         }
     }
-
+*/
     private void startMain() {
 
         Log.d(TAG, "startMain");
@@ -513,7 +521,7 @@ public class InspectionActivity extends Activity {
 
         // 測定
         this.statusMessageTextView = this.findViewById(R.id.meas_status_message_text_view_id);
-        this.batteryMessageTextView1 = this.findViewById(R.id.meas_battery_message_text_view_id1);
+        this.batteryMessageTextView1 = this.findViewById(R.id.message_text_view_id);
         this.batteryMessageTextView2 = this.findViewById(R.id.meas_battery_message_text_view_id2);
         this.progressBar = this.findViewById(R.id.meas_progressBar);
 
@@ -526,7 +534,7 @@ public class InspectionActivity extends Activity {
         try {
             mAPI = new BACtrackAPI(this, mCallbacks, apiKey);
             this.setStatus(R.string.TEXT_CONNECTING);
-            if (firstConnection.equals("")) {
+            if (firstConnection.isEmpty()) {
                 Thread.sleep(3000);
                 editor = pref.edit();
                 editor.putString(getString(R.string.PREF_KEY_FIRST_CONNECTION), "1");
@@ -540,22 +548,10 @@ public class InspectionActivity extends Activity {
         } catch (LocationServicesNotEnabledException e) {
             this.setStatus(R.string.TEXT_ERR_LOCATION_NOT_ENABLED);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            Log.e(TAG, "InterruptedException ", e);
+            Thread.currentThread().interrupt(); // 割り込みフラグを復元
         }
 
-    }
-
-    /**
-     * 戻るボタンの操作を無効化する
-     */
-    @Override
-    public boolean dispatchKeyEvent(KeyEvent event) {
-        if (event.getAction() == KeyEvent.ACTION_DOWN) {
-            if (event.getKeyCode() == KeyEvent.KEYCODE_BACK) {//return true;
-                disConnect();
-            }
-        }
-        return super.dispatchKeyEvent(event);
     }
 
     /**
@@ -689,7 +685,8 @@ public class InspectionActivity extends Activity {
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
-                    e.printStackTrace();
+                    Log.e(TAG, "スリープ中に割り込みが発生しました", e);
+                    Thread.currentThread().interrupt(); // 割り込みフラグを復元
                 }
 
                 runOnUiThread(() -> {
@@ -751,14 +748,18 @@ public class InspectionActivity extends Activity {
         @Override
         public void BACtrackBlow(float breathVolumeRemaining) {
 
-            SavePhoto();
+            cameraHelper.savePhoto(
+                    getString(R.string.PREF_GLOBAL),
+                    getString(R.string.PREF_KEY_PHOTO)
+            );
+            //SavePhoto();
 
             int progress = 100 - (int)(100.0 * breathVolumeRemaining);
             String str = String.format(Locale.JAPAN,"%s　%d ％" ,getString(R.string.TEXT_KEEP_BLOWING), progress);
             setStatus(str);
             setProgressValue(progress);
         }
-
+/*
         private void SavePhoto() {
             try {
                 //カメラプレビューを中断させる
@@ -785,7 +786,6 @@ public class InspectionActivity extends Activity {
                 e.printStackTrace();
             }
         }
-
         private Bitmap resize(Bitmap image, int maxWidth, int maxHeight) {
             if (maxHeight > 0 && maxWidth > 0) {
                 int width = image.getWidth();
@@ -808,7 +808,7 @@ public class InspectionActivity extends Activity {
             }
             return image;
         }
-
+*/
         @Override
         public void BACtrackAnalyzing()
         {

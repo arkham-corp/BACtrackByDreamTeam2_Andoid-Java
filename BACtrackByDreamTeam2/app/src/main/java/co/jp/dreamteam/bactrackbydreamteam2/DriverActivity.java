@@ -10,10 +10,12 @@ import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.EditText;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 public class DriverActivity extends Activity {
     SharedPreferences pref;
     SharedPreferences.Editor editor;
-
     String company_code;
     EditText editTextDriver;
     Button driver_btnDecision;
@@ -98,28 +100,34 @@ public class DriverActivity extends Activity {
             // 非同期タスクを定義
             @SuppressLint("HandlerLeak") HttpPostTask task = new HttpPostTask(
                     this,
-                    strHttpUrl + getString(R.string.HTTP_DRIVER_CHECK),
+                    strHttpUrl + getString(R.string.HTTP_GET_DRIVER),
 
                     // タスク完了時に呼ばれるUIのハンドラ
                     new HttpPostHandler() {
 
                         @Override
                         public void onPostCompleted(String response) {
-                            // 受信結果をUIに表示
-                            if (response.startsWith(getString(R.string.HTTP_RESPONSE_OK))) {
-                                // 値保存
-                                editor = pref.edit();
-                                editor.putString(getString(R.string.PREF_KEY_DRIVER), editTextDriver.getText().toString());
-                                editor.commit();
+                            try {
+                                JSONObject json = new JSONObject(response);
 
-                                // 画面移動
-                                Intent intent = new Intent(getApplication(), CarNoActivity.class);
-                                startActivity(intent);
-                            } else {
-                                errorDriverNotFound();
+                                // 受信結果をUIに表示
+                                if (json.getString("status").equals("true")) {
+
+                                    editor = pref.edit();
+                                    editor.putString(getString(R.string.PREF_KEY_DRIVER), editTextDriver.getText().toString());
+                                    editor.commit();
+
+                                    Intent intent = new Intent(getApplication(), CarNoActivity.class);
+                                    startActivity(intent);
+
+                                } else {
+                                    errorDriverNotFound();
+                                }
+
+                            } catch (JSONException e) {
+                                errorHttp();
                             }
                         }
-
                         @Override
                         public void onPostFailed(String response) {
                             errorHttp();
@@ -136,7 +144,7 @@ public class DriverActivity extends Activity {
             task.execute();
 
         } else {
-            if(editTextDriver.getText().toString().equals(""))
+            if(editTextDriver.getText().toString().isEmpty())
             {
                 AlertDialog.Builder alertDialog = new AlertDialog.Builder(DriverActivity.this);
                 alertDialog.setTitle(getString(R.string.ALERT_TITLE_ERROR));
