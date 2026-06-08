@@ -11,23 +11,18 @@ import android.util.Base64;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
-
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Locale;
-
 import io.realm.Realm;
 import io.realm.RealmResults;
 
 public class ResultActivity extends Activity {
-
     private Realm realm;
     private String send_flg = "0";
     private long transmission_id = 0;
     public static final double ALCOHOL_REMOVAL_RATE = 0.015;
-
     SharedPreferences pref;
-
     Button btnFinish;
     TextView textViewSendingMessage;
     TextView textViewMessage;
@@ -35,7 +30,6 @@ public class ResultActivity extends Activity {
     TextView textViewDrivingDiv;
     TextView textViewResultValue;
     TextView textViewResultRemainValue;
-
     int errorCount = 0;
 
     @Override
@@ -121,10 +115,18 @@ public class ResultActivity extends Activity {
     }
 
     View.OnClickListener btnFinishClicked = v -> {
+        finishAffinity();
+        String a = pref.getString(getString(R.string.PREF_KEY_MENU_DRIVING_REPORT_ENABLED), "0");
+        String b = pref.getString(getString(R.string.PREF_KEY_MENU_SEND_LIST_ENABLED), "0");
+        String c = pref.getString(getString(R.string.PREF_KEY_MENU_REMINDER_ENABLED), "0");
+
         Intent intent = new Intent(this, MainActivity.class);
+        if (a.equals("1") ||  b.equals("1") || c.equals("1") )
+        {
+            intent = new Intent(getApplication(), MenuActivity.class);
+        }
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         startActivity(intent);
-        moveTaskToBack(true);
     };
 
     /**
@@ -286,7 +288,7 @@ public class ResultActivity extends Activity {
         // 画像取得
         byte[] photoByte = null;
         String strBitmap = pref.getString(getString(R.string.PREF_KEY_PHOTO), "");
-        if (!strBitmap.equals("")) {
+        if (!strBitmap.isEmpty()) {
             photoByte = Base64.decode(strBitmap, Base64.DEFAULT);
         }
 
@@ -394,12 +396,12 @@ public class ResultActivity extends Activity {
         }
         alcoholResult.setLocation_name(pref.getString(getString(R.string.PREF_KEY_ADDRESS), ""));
         alcoholResult.setLocation_lat(pref.getString(getString(R.string.PREF_KEY_LAT), "0"));
-        if(alcoholResult.getLocation_lat().equals(""))
+        if(alcoholResult.getLocation_lat().isEmpty())
         {
             alcoholResult.setLocation_lat("0");
         }
         alcoholResult.setLocation_long(pref.getString(getString(R.string.PREF_KEY_LON), "0"));
-        if(alcoholResult.getLocation_long().equals(""))
+        if(alcoholResult.getLocation_long().isEmpty())
         {
             alcoholResult.setLocation_long("0");
         }

@@ -26,19 +26,13 @@ public class CameraHelper {
 
     private static final String TAG = "CameraHelper";
 
-    // ── コールバック（呼び出し元が実装） ──────────────────────────────
     public interface CameraCallback {
-        /** カメラのプレビューが開始できた */
         void onCameraReady();
-        /** 写真の保存が完了した（Base64文字列を渡す） */
         void onPhotoSaved(String base64Image);
-        /** パーミッション拒否 */
         void onPermissionDenied();
-        /** エラー発生 */
         void onError(String message);
     }
 
-    // ── フィールド ────────────────────────────────────────────────────
     private final Activity activity;
     private final TextureView textureView;
     private final CameraCallback callback;
@@ -49,7 +43,9 @@ public class CameraHelper {
     private CaptureRequest mPreviewRequest;
     private CaptureRequest.Builder mPreviewRequestBuilder;
 
-    // ── コンストラクタ ────────────────────────────────────────────────
+    // ★ 権限取得後に実行するアクションを保持
+    private Runnable pendingAction = null;
+
     public CameraHelper(Activity activity,
                         TextureView textureView,
                         CameraCallback callback,
@@ -61,6 +57,27 @@ public class CameraHelper {
     }
 
     // ── 公開メソッド ──────────────────────────────────────────────────
+
+    /**
+     * ★ 権限を確認してからアクションを実行する
+     * - 権限あり  → action をそのまま実行
+     * - 権限なし  → ダイアログ表示後、許可されたら action を実行
+     *
+     * 使用例：
+     *   cameraHelper.checkPermissionThenRun(() -> startDriverAuthentication());
+     *   cameraHelper.checkPermissionThenRun(() -> openCamera());
+     */
+    public void checkPermissionThenRun(Runnable action) {
+        if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.CAMERA)
+                == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            // 権限あり → そのまま実行
+            action.run();
+        } else {
+            // 権限なし → アクションを保持してダイアログ表示
+            pendingAction = action;
+            showPermissionRationaleDialog();
+        }
+    }
 
     /** カメラを開く（権限チェック込み） */
     public void openCamera() {
@@ -80,10 +97,7 @@ public class CameraHelper {
         }
     }
 
-    /**
-     * 写真を撮影して SharedPreferences に保存する
-     * 完了後に onPhotoSaved() を呼ぶ
-     */
+    /** 写真を撮影して SharedPreferences に保存する */
     public void savePhoto(String prefGlobalKey, String prefPhotoKey) {
         try {
             if (mCaptureSession != null) {
@@ -125,16 +139,39 @@ public class CameraHelper {
         }
     }
 
+    /** カメラを解放する */
+    public void closeCamera() {
+        if (mCaptureSession != null) {
+            mCaptureSession.close();
+            mCaptureSession = null;
+        }
+        if (mCameraDevice != null) {
+            mCameraDevice.close();
+            mCameraDevice = null;
+        }
+    }
+
     /**
-     * onRequestPermissionsResult から委譲して呼ぶ
-     * @return このヘルパーのリクエストコードと一致すれば true
+     * ★ onRequestPermissionsResult から委譲して呼ぶ
+     * - 許可 → pendingAction があれば実行、なければ openCamera()
+     * - 拒否 → 拒否ダイアログを表示
      */
     public boolean handlePermissionResult(int requestCode, int[] grantResults) {
         if (requestCode != permissionRequestCode) return false;
+
         if (grantResults.length > 0
                 && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            openCamera();
+            // ★ 権限許可 → 保持していたアクションを実行
+            if (pendingAction != null) {
+                Runnable action = pendingAction;
+                pendingAction = null;
+                action.run();
+            } else {
+                openCamera();
+            }
         } else {
+            // 権限拒否
+            pendingAction = null;
             showPermissionDeniedDialog();
         }
         return true;
@@ -154,7 +191,7 @@ public class CameraHelper {
         return null;
     }
 
-    /** true = 権限あり、false = リクエスト中（処理を中断してOK） */
+    /** true = 権限あり、false = リクエスト中 */
     private boolean checkAndRequestPermission() {
         if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.CAMERA)
                 == android.content.pm.PackageManager.PERMISSION_GRANTED) {
@@ -171,12 +208,15 @@ public class CameraHelper {
                 .setMessage("カメラの使用を求めています。\n"
                         + "アルコールチェック時に写真撮影を行い、サーバーに送信されます。")
                 .setPositiveButton(android.R.string.ok,
-                        (d, w) -> ActivityCompat.requestPermissions(activity,
+                        (d, w) -> ActivityCompat.requestPermissions(
+                                activity,
                                 new String[]{Manifest.permission.CAMERA},
                                 permissionRequestCode))
-                .setOnDismissListener(d -> ActivityCompat.requestPermissions(activity,
-                        new String[]{Manifest.permission.CAMERA},
-                        permissionRequestCode))
+                // ★ キャンセル時はアクションをクリアして拒否扱い
+                .setNegativeButton(android.R.string.cancel, (d, w) -> {
+                    pendingAction = null;
+                    callback.onPermissionDenied();
+                })
                 .show();
     }
 
@@ -253,7 +293,7 @@ public class CameraHelper {
     private void configureTransform(int previewWidth, int previewHeight) {
         int rotation = activity.getWindowManager().getDefaultDisplay().getRotation();
         Matrix matrix = new Matrix();
-        RectF viewRect  = new RectF(0, 0, textureView.getWidth(), textureView.getHeight());
+        RectF viewRect   = new RectF(0, 0, textureView.getWidth(), textureView.getHeight());
         RectF bufferRect = new RectF(0, 0, previewWidth, previewHeight);
         PointF center = new PointF(viewRect.centerX(), viewRect.centerY());
 
@@ -273,7 +313,6 @@ public class CameraHelper {
         textureView.setTransform(matrix);
     }
 
-    /** アスペクト比を維持してリサイズ */
     public static Bitmap resize(Bitmap image, int maxWidth, int maxHeight) {
         int w = image.getWidth(), h = image.getHeight();
         if (w <= maxWidth && h <= maxHeight) return image;

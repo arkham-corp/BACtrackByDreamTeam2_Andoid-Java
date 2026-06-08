@@ -37,6 +37,7 @@ public class DrivingDivActivity extends Activity {
         @SuppressLint("NonConstantResourceId")
         @Override
         public void onClick(View v) {
+            driving_div_btnDecision.setEnabled(false);
             // ラジオグループのオブジェクトを取得
             RadioGroup rg = findViewById(R.id.driving_div_radioGroupDrivingDiv);
             // チェックされているラジオボタンの ID を取得
@@ -56,15 +57,16 @@ public class DrivingDivActivity extends Activity {
             editor.putString(getString(R.string.PREF_KEY_DRIVING_DIV), DrivingDiv);
             editor.commit();
 
-            // 画面移動
             Intent intent = new Intent(getApplication(), DriverActivity.class);
-            String face_enabled = pref.getString(getString(R.string.PREF_KEY_FACE_RECOGNITION_ENABLED), "");
-            if(face_enabled.equals("1")) {
-                //顔認証へ
-                intent = new Intent(getApplication(), FaceReconditionActivity.class);
+            String status = pref.getString(getString(R.string.PREF_KEY_STATUS), "0");
+            if (status.equals("1")) {
+                // 画面移動
+                String face_enabled = pref.getString(getString(R.string.PREF_KEY_FACE_RECOGNITION_ENABLED), "");
+                if(face_enabled.equals("1")) {
+                    //顔認証へ
+                    intent = new Intent(getApplication(), FaceReconditionActivity.class);
+                }
             }
-
-//            Intent intent = new Intent(getApplication(), DriverActivity.class);
             startActivity(intent);
         }
     };

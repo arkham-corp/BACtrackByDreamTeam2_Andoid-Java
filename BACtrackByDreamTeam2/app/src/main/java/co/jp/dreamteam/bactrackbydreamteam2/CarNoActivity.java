@@ -36,6 +36,7 @@ public class CarNoActivity extends Activity {
 
         company_code = pref.getString(getString(R.string.PREF_KEY_COMPANY), "");
         driver_code = pref.getString(getString(R.string.PREF_KEY_DRIVER), "");
+        car_no_btnDecision.setEnabled(true);
     }
 
     OnClickListener btnDecisionClicked = v -> exec_post();
@@ -86,63 +87,68 @@ public class CarNoActivity extends Activity {
 
     // POST通信を実行（AsyncTaskによる非同期処理を使うバージョン）
     private void exec_post() {
-        car_no_btnDecision.setEnabled(false);
 
-        pref = getSharedPreferences(getString(R.string.PREF_GLOBAL), Activity.MODE_PRIVATE);
-        String status = pref.getString(getString(R.string.PREF_KEY_STATUS), "0");
-        if (status.equals("1")) {
-
-            // 接続先
-            String strHttpUrl = pref.getString(getString(R.string.PREF_KEY_HTTP_URL), "");
-            String strVerifyHostname = pref.getString(getString(R.string.PREF_KEY_VERIFY_HOSTNAME), "");
-            // 非同期タスクを定義
-            @SuppressLint("HandlerLeak") HttpPostTask task = new HttpPostTask(
-                    this,
-                    strHttpUrl + getString(R.string.HTTP_CAR_NO_CHECK),
-
-                    // タスク完了時に呼ばれるUIのハンドラ
-                    new HttpPostHandler() {
-
-                        @Override
-                        public void onPostCompleted(String response) {
-                            // 受信結果をUIに表示
-                            if (response.startsWith(getString(R.string.HTTP_RESPONSE_OK))) {
-                                // 値保存
-                                editor = pref.edit();
-                                editor.putString(getString(R.string.PREF_KEY_CAR_NO), editTextCarNo.getText().toString());
-                                editor.commit();
-
-                                // 画面移動
-                                Intent intent = new Intent(getApplication(), InspectionActivity.class);
-                                startActivity(intent);
-                            } else {
-                                errorDriverNotFound();
-                            }
-                        }
-
-                        @Override
-                        public void onPostFailed(String response) {
-                            errorHttp();
-                        }
-                    }
-            );
-
-            // パラメータセット
-            task.setVerify_hostname(strVerifyHostname);
-            task.addPostParam(getString(R.string.HTTP_PARAM_COMPANY_CODE), company_code);
-            task.addPostParam(getString(R.string.HTTP_PARAM_DRIVER_CODE), driver_code);
-            task.addPostParam(getString(R.string.HTTP_PARAM_CAR_NO), editTextCarNo.getText().toString());
-
-            // タスクを開始
-            task.execute();
+        if(editTextCarNo.getText().toString().isEmpty())
+        {
+            AlertDialog.Builder alertDialog = new AlertDialog.Builder(CarNoActivity.this);
+            alertDialog.setMessage(getString(R.string.TEXT_ERROR_CAR_NUMBER));
+            alertDialog.setPositiveButton(getString(R.string.ALERT_BTN_OK), (dialog, which) -> car_no_btnDecision.setEnabled(false));
+            alertDialog.show();
+            car_no_btnDecision.setEnabled(true);
 
         } else {
-            if(editTextCarNo.getText().toString().equals(""))
-            {
-                AlertDialog.Builder alertDialog = new AlertDialog.Builder(CarNoActivity.this);
-                alertDialog.setMessage(getString(R.string.TEXT_ERROR_CAR_NUMBER));
-                alertDialog.setPositiveButton(getString(R.string.ALERT_BTN_OK), (dialog, which) -> car_no_btnDecision.setEnabled(false));
-                alertDialog.show();
+
+            car_no_btnDecision.setEnabled(false);
+
+            pref = getSharedPreferences(getString(R.string.PREF_GLOBAL), Activity.MODE_PRIVATE);
+            String status = pref.getString(getString(R.string.PREF_KEY_STATUS), "0");
+            if (status.equals("1")) {
+
+                // 接続先
+                String strHttpUrl = pref.getString(getString(R.string.PREF_KEY_HTTP_URL), "");
+                String strVerifyHostname = pref.getString(getString(R.string.PREF_KEY_VERIFY_HOSTNAME), "");
+                // 非同期タスクを定義
+                @SuppressLint("HandlerLeak") HttpPostTask task = new HttpPostTask(
+                        this,
+                        strHttpUrl + getString(R.string.HTTP_CAR_NO_CHECK),
+
+                        // タスク完了時に呼ばれるUIのハンドラ
+                        new HttpPostHandler() {
+
+                            @Override
+                            public void onPostCompleted(String response) {
+                                // 受信結果をUIに表示
+                                if (response.startsWith(getString(R.string.HTTP_RESPONSE_OK))) {
+                                    // 値保存
+                                    editor = pref.edit();
+                                    editor.putString(getString(R.string.PREF_KEY_CAR_NO), editTextCarNo.getText().toString());
+                                    editor.commit();
+
+                                    // 画面移動
+                                    Intent intent = new Intent(getApplication(), InspectionActivity.class);
+                                    startActivity(intent);
+                                } else {
+                                    errorDriverNotFound();
+                                }
+                                car_no_btnDecision.setEnabled(true);
+                            }
+
+                            @Override
+                            public void onPostFailed(String response) {
+                                errorHttp();
+                            }
+                        }
+                );
+
+                // パラメータセット
+                task.setVerify_hostname(strVerifyHostname);
+                task.addPostParam(getString(R.string.HTTP_PARAM_COMPANY_CODE), company_code);
+                task.addPostParam(getString(R.string.HTTP_PARAM_DRIVER_CODE), driver_code);
+                task.addPostParam(getString(R.string.HTTP_PARAM_CAR_NO), editTextCarNo.getText().toString());
+
+                // タスクを開始
+                task.execute();
+
             } else {
                 editor = pref.edit();
                 editor.putString(getString(R.string.PREF_KEY_CAR_NO), editTextCarNo.getText().toString());

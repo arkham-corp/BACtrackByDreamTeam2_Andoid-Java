@@ -1,31 +1,24 @@
 package co.jp.dreamteam.bactrackbydreamteam2;
 
-import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.bluetooth.BluetoothAdapter;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.SurfaceTexture;
-import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
-
 import android.view.TextureView;
 import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
-import androidx.core.app.ActivityCompat;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
-
 import BreathalyzerSDK.API.BACtrackAPI;
 import BreathalyzerSDK.API.BACtrackAPICallbacks;
 import BreathalyzerSDK.Constants.BACTrackDeviceType;
@@ -38,21 +31,15 @@ import BreathalyzerSDK.Exceptions.LocationServicesNotEnabledException;
 public class InspectionActivity extends Activity {
     SharedPreferences pref;
     SharedPreferences.Editor editor;
-
     private static final String TAG = "InspectionActivity";
-
     private TextView statusMessageTextView;
     private TextView batteryMessageTextView1;
     private TextView batteryMessageTextView2;
     private ProgressBar progressBar;
     private int progress_max;
-
     private BACtrackAPI mAPI;
-
     boolean blnFind = false;
-
     final int MY_PERMISSIONS_REQUEST_CAMERA = 1;
-    final int MY_PERMISSIONS_REQUEST_BLUETOOTH = 2;
     final String apiKey = "e10582efcaf64f7d90d947c2899b43";
     BluetoothAdapter mBtAdapter;
     private CameraHelper cameraHelper;
@@ -76,12 +63,11 @@ public class InspectionActivity extends Activity {
                 new CameraHelper.CameraCallback() {
                     @Override
                     public void onCameraReady() {
-                        checkBluetooth();
+                        finishBluetoothCheck();
                     }
                     @Override
                     public void onPhotoSaved(String base64Image) {
                         // 写真保存後 → 顔認証を開始
-
                     }
                     @Override
                     public void onPermissionDenied() { finish(); }
@@ -119,74 +105,7 @@ public class InspectionActivity extends Activity {
         // BluetoothAdapterのインスタンス取得
         mBtAdapter = BluetoothAdapter.getDefaultAdapter();
 
-
     }
-
-    private void checkBluetooth() {
-        if (Build.VERSION.SDK_INT <= 30) {
-            if (checkSelfPermission(Manifest.permission.BLUETOOTH) != PackageManager.PERMISSION_GRANTED ||
-                    checkSelfPermission(Manifest.permission.BLUETOOTH_ADMIN) != PackageManager.PERMISSION_GRANTED) {
-                // permissionが許可されていません
-                AlertDialog.Builder alertDialog = new AlertDialog.Builder(this);
-                alertDialog.setCancelable(false);
-                alertDialog.setTitle(getString(R.string.ALERT_TITLE_INFO));
-                alertDialog.setMessage("アルコールマネージャー業務用アプリ 写真撮影版がBluetoothの使用を求めています。\n" +
-                        "アルコールチェック機器に接続するために使用されます。");
-                alertDialog.setPositiveButton(android.R.string.ok, (dialog, which) -> ActivityCompat.requestPermissions(InspectionActivity.this,
-                        new String[]{Manifest.permission.BLUETOOTH, Manifest.permission.BLUETOOTH_ADMIN},
-                        MY_PERMISSIONS_REQUEST_BLUETOOTH));
-                alertDialog.setOnDismissListener(dialog -> ActivityCompat.requestPermissions(InspectionActivity.this,
-                        new String[]{Manifest.permission.BLUETOOTH, Manifest.permission.BLUETOOTH_ADMIN},
-                        MY_PERMISSIONS_REQUEST_BLUETOOTH));
-                alertDialog.create();
-                alertDialog.show();
-            } else {
-                finishBluetoothCheck();
-            }
-        } else {
-            if (checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED ||
-                    checkSelfPermission(Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED) {
-                // permissionが許可されていません
-                if (shouldShowRequestPermissionRationale(Manifest.permission.BLUETOOTH_CONNECT) &&
-                        shouldShowRequestPermissionRationale(Manifest.permission.BLUETOOTH_SCAN)) {
-                    // 権限チェックした結果、持っていない場合はダイアログを出す
-                    AlertDialog.Builder alertDialog = new AlertDialog.Builder(this);
-
-                    alertDialog.setCancelable(false);
-                    alertDialog.setTitle(getString(R.string.ALERT_TITLE_INFO));
-                    alertDialog.setMessage("アルコールマネージャー業務用アプリ 写真撮影版がBluetoothの使用を求めています。\n" +
-                            "アルコールチェック機器に接続するために使用されます。");
-
-                    alertDialog.setPositiveButton(android.R.string.ok, (dialog, which) -> ActivityCompat.requestPermissions(InspectionActivity.this,
-                            new String[]{Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN},
-                            MY_PERMISSIONS_REQUEST_BLUETOOTH));
-                    alertDialog.setOnDismissListener(dialog -> ActivityCompat.requestPermissions(InspectionActivity.this,
-                            new String[]{Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN},
-                            MY_PERMISSIONS_REQUEST_BLUETOOTH));
-                    alertDialog.create();
-                    alertDialog.show();
-                } else {
-                    AlertDialog.Builder alertDialog = new AlertDialog.Builder(this);
-
-                    alertDialog.setCancelable(false);
-                    alertDialog.setTitle(getString(R.string.ALERT_TITLE_INFO));
-                    alertDialog.setMessage("アルコールマネージャー業務用アプリ 写真撮影版がBluetoothの使用を求めています。\n" +
-                            "アルコールチェック機器に接続するために使用されます。\n" +
-                            "設定画面より許可してください。");
-
-                    alertDialog.setPositiveButton(android.R.string.ok, (dialog, which) -> requestPermissions(new String[]{Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN},
-                            MY_PERMISSIONS_REQUEST_BLUETOOTH));
-                    alertDialog.setOnDismissListener(dialog -> requestPermissions(new String[]{Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN},
-                            MY_PERMISSIONS_REQUEST_BLUETOOTH));
-                    alertDialog.create();
-                    alertDialog.show();
-                }
-            } else {
-                finishBluetoothCheck();
-            }
-        }
-    }
-
     private void finishBluetoothCheck() {
         // Bluetooth判定
         if (mBtAdapter == null) {
@@ -228,282 +147,6 @@ public class InspectionActivity extends Activity {
         // 処理開始
         startMain();
     }
-
-
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-
-        // カメラ権限 → CameraHelperに丸投げ
-        if (!cameraHelper.handlePermissionResult(requestCode, grantResults)) {
-
-            // Bluetooth権限 → Activityが引き続き処理
-            if (requestCode == MY_PERMISSIONS_REQUEST_BLUETOOTH) {
-                if (grantResults.length != 0) {
-                    if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                        finishBluetoothCheck();
-                    } else {
-                        // Bluetooth拒否ダイアログ（元のコードのまま）
-                        new AlertDialog.Builder(this)
-                                .setCancelable(false)
-                                .setTitle(getString(R.string.ALERT_TITLE_ERROR))
-                                .setMessage("Bluetoothの使用が許可されていないため続行できません")
-                                .setPositiveButton(getString(R.string.ALERT_BTN_OK),
-                                        (d, w) -> finish())
-                                .setOnDismissListener(d -> finish())
-                                .show();
-                    }
-                }
-            }
-        }
-        /*
-        if (requestCode == MY_PERMISSIONS_REQUEST_CAMERA) {
-            if (grantResults.length != 0) {
-                if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    // ユーザーが許可したとき
-                    // 許可が必要な機能を改めて実行する
-                    openCamera();
-                } else {
-                    // ユーザーが許可しなかったとき
-                    // 許可されなかったため機能が実行できないことを表示する
-                    AlertDialog.Builder alertDialog = new AlertDialog.Builder(this);
-
-                    // ダイアログの設定
-                    alertDialog.setCancelable(false);
-                    alertDialog.setTitle(getString(R.string.ALERT_TITLE_ERROR));
-                    alertDialog.setMessage("カメラの使用が許可されていないため続行できません");
-
-                    // OK(肯定的な)ボタンの設定
-                    alertDialog.setPositiveButton(getString(R.string.ALERT_BTN_OK), (dialog, which) -> {
-                        // OKボタン押下時の処理
-                        finish();
-                    });
-
-                    alertDialog.setOnDismissListener(dialogInterface -> {
-                        // OKボタン押下時の処理
-                        finish();
-                    });
-
-                    alertDialog.show();
-                }
-            }
-        } else if (requestCode == MY_PERMISSIONS_REQUEST_BLUETOOTH) {
-            if (grantResults.length != 0) {
-                if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    // ユーザーが許可したとき
-                    // 許可が必要な機能を改めて実行する
-                    finishBluetoothCheck();
-                } else {
-                    // ユーザーが許可しなかったとき
-                    // 許可されなかったため機能が実行できないことを表示する
-                    AlertDialog.Builder alertDialog = new AlertDialog.Builder(this);
-
-                    // ダイアログの設定
-                    alertDialog.setCancelable(false);
-                    alertDialog.setTitle(getString(R.string.ALERT_TITLE_ERROR));
-                    alertDialog.setMessage("Bluetoothの使用が許可されていないため続行できません");
-
-                    // OK(肯定的な)ボタンの設定
-                    alertDialog.setPositiveButton(getString(R.string.ALERT_BTN_OK), (dialog, which) -> {
-                        // OKボタン押下時の処理
-                        finish();
-                    });
-
-                    alertDialog.setOnDismissListener(dialogInterface -> {
-                        // OKボタン押下時の処理
-                        finish();
-                    });
-
-                    alertDialog.show();
-                }
-            }
-        }
-
-*/
-    }
-/*
-    private void openCamera() {
-
-
-
-        //CameraManagerの取得
-        Context context = getApplicationContext();
-        CameraManager mCameraManager = (CameraManager) context.getSystemService(Context.CAMERA_SERVICE);
-        // インカメラのIDを取得
-        String mCameraId = null;
-        try {
-            //利用可能なカメラIDのリストを取得
-            String[] cameraIdList;
-
-            cameraIdList = mCameraManager.getCameraIdList();
-
-            //用途に合ったカメラIDを設定
-            for (String cameraId : cameraIdList) {
-                //カメラの向き(インカメラ/アウトカメラ)は以下のロジックで判別可能です。(インカメラを使用します)
-                CameraCharacteristics characteristics;
-                characteristics = mCameraManager.getCameraCharacteristics(cameraId);
-                switch (characteristics.get(CameraCharacteristics.LENS_FACING)) {
-                    case CameraCharacteristics.LENS_FACING_FRONT:
-                        //インカメラ
-                        mCameraId = cameraId;
-                        break;
-                    case CameraCharacteristics.LENS_FACING_BACK:
-                        //アウトカメラ
-                        break;
-                    default:
-                }
-            }
-
-            if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-                // permissionが許可されていません
-                if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.CAMERA)) {
-                    // 権限チェックした結果、持っていない場合はダイアログを出す
-                    AlertDialog.Builder alertDialog = new AlertDialog.Builder(this);
-
-                    alertDialog.setCancelable(false);
-                    alertDialog.setTitle(getString(R.string.ALERT_TITLE_INFO));
-                    alertDialog.setMessage("アルコールマネージャー業務用アプリ 写真撮影版がカメラの使用を求めています。\n" +
-                            "アルコールチェック時に写真撮影を行い、撮影した画像は、サーバーに送信され、運行管理者が確認するために使用されます。");
-
-                    alertDialog.setPositiveButton(android.R.string.ok, (dialog, which) -> ActivityCompat.requestPermissions(InspectionActivity.this,
-                            new String[]{Manifest.permission.CAMERA},
-                            MY_PERMISSIONS_REQUEST_CAMERA));
-                    alertDialog.setOnDismissListener(dialog -> ActivityCompat.requestPermissions(InspectionActivity.this,
-                            new String[]{Manifest.permission.CAMERA},
-                            MY_PERMISSIONS_REQUEST_CAMERA));
-                    alertDialog.create();
-                    alertDialog.show();
-                } else {
-                    AlertDialog.Builder alertDialog = new AlertDialog.Builder(this);
-
-                    alertDialog.setCancelable(false);
-                    alertDialog.setTitle(getString(R.string.ALERT_TITLE_INFO));
-                    alertDialog.setMessage("アルコールマネージャー業務用アプリ 写真撮影版がカメラの使用を求めています。\n" +
-                            "アルコールチェック時に写真撮影を行い、撮影した画像は、サーバーに送信され、運行管理者が確認するために使用されます。");
-
-                    alertDialog.setPositiveButton(android.R.string.ok, (dialog, which) -> ActivityCompat.requestPermissions(InspectionActivity.this,
-                            new String[]{Manifest.permission.CAMERA},
-                            MY_PERMISSIONS_REQUEST_CAMERA));
-                    alertDialog.setOnDismissListener(dialog -> ActivityCompat.requestPermissions(InspectionActivity.this,
-                            new String[]{Manifest.permission.CAMERA},
-                            MY_PERMISSIONS_REQUEST_CAMERA));
-                    alertDialog.create();
-                    alertDialog.show();
-                }
-
-                return;
-            }
-            assert mCameraId != null;
-            mCameraManager.openCamera(mCameraId, mStateCallback, null);
-
-        } catch (CameraAccessException e) {
-            e.printStackTrace();
-        }
-
-
-    }
-
-    private final CameraDevice.StateCallback mStateCallback = new CameraDevice.StateCallback() {
-        @Override
-        public void onOpened(@NonNull CameraDevice cameraDevice) {
-            mCameraDevice = cameraDevice;
-            //createCameraPreviewSession();
-            checkBluetooth();
-        }
-
-        @Override
-        public void onDisconnected(CameraDevice cameraDevice) {
-            cameraDevice.close();
-            mCameraDevice = null;
-        }
-
-        @Override
-        public void onError(CameraDevice cameraDevice, int error) {
-            cameraDevice.close();
-            mCameraDevice = null;
-        }
-
-    };
-
-    void configureTransformKeepAspect(TextureView textureView, int previewWidth, int previewHeight) {
-        int rotation = InspectionActivity.this.getWindowManager().getDefaultDisplay().getRotation();
-        Matrix matrix = new Matrix();
-        RectF viewRect = new RectF(0, 0, textureView.getWidth(), textureView.getHeight());
-        RectF bufferRect = new RectF(0, 0, previewWidth, previewHeight);
-        PointF center = new PointF(viewRect.centerX(), viewRect.centerY());
-
-        if (Surface.ROTATION_90 == rotation || Surface.ROTATION_270 == rotation) {
-            bufferRect.offset(center.x - bufferRect.centerX(), center.y - bufferRect.centerY());
-            matrix.setRectToRect(viewRect, bufferRect, Matrix.ScaleToFit.FILL);
-
-            float scale = Math.min(
-                    (float) textureView.getWidth() / previewWidth,
-                    (float) textureView.getHeight() / previewHeight);
-            matrix.postScale(scale, scale, center.x, center.y);
-
-            matrix.postRotate(90 * (rotation - 2), center.x, center.y);
-        } else {
-            bufferRect.offset(center.x - bufferRect.centerX(), center.y - bufferRect.centerY());
-            matrix.setRectToRect(viewRect, bufferRect, Matrix.ScaleToFit.FILL);
-
-            float scale = Math.min(
-                    (float) textureView.getWidth() / previewWidth,
-                    (float) textureView.getHeight() / previewHeight);
-            matrix.postScale(scale, scale, center.x, center.y);
-
-            matrix.postRotate(90 * rotation, center.x, center.y);
-        }
-
-        textureView.setTransform(matrix);
-    }
-
-    private void createCameraPreviewSession() {
-        try {
-            // アスペクト比調整
-            int height = Math.min(mTextureView.getWidth(), mTextureView.getHeight());
-            int width = (int) (height * 0.75);
-            configureTransformKeepAspect(mTextureView, width, height);
-
-            SurfaceTexture texture = mTextureView.getSurfaceTexture();
-
-            //バッファのサイズをプレビューサイズに設定(画面サイズ等適当な値を入れる)
-            //ここではQVGA
-            assert texture != null;
-            texture.setDefaultBufferSize(320, 240);
-
-            Surface surface = new Surface(texture);
-
-            // CaptureRequestを生成
-            mPreviewRequestBuilder = mCameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
-            mPreviewRequestBuilder.addTarget(surface);
-
-            // CameraCaptureSessionを生成
-            mCameraDevice.createCaptureSession(Collections.singletonList(surface),
-                    new CameraCaptureSession.StateCallback() {
-
-                        @Override
-                        public void onConfigured(@NonNull CameraCaptureSession cameraCaptureSession) {
-                            //Session設定完了(準備完了)時、プレビュー表示を開始
-                            mCaptureSession = cameraCaptureSession;
-                            try {
-                                // カメラプレビューを開始(TextureViewにカメラの画像が表示され続ける)
-                                mPreviewRequest = mPreviewRequestBuilder.build();
-                                mCaptureSession.setRepeatingRequest(mPreviewRequest, null, null);
-                            } catch (Exception e) {
-                                e.printStackTrace();
-                            }
-                        }
-
-                        @Override
-                        public void onConfigureFailed(@NonNull CameraCaptureSession cameraCaptureSession) {
-                            //Session設定失敗時
-                            Log.e(TAG, "error");
-                        }
-                    }, null);
-        } catch (CameraAccessException e) {
-            e.printStackTrace();
-        }
-    }
-*/
     private void startMain() {
 
         Log.d(TAG, "startMain");
@@ -759,56 +402,7 @@ public class InspectionActivity extends Activity {
             setStatus(str);
             setProgressValue(progress);
         }
-/*
-        private void SavePhoto() {
-            try {
-                //カメラプレビューを中断させる
-                mCaptureSession.stopRepeating();
-                if (mTextureView.isAvailable()) {
-                    //TextureViewに表示されている画像をBitmapで取得
-                    Bitmap bmp = mTextureView.getBitmap();
-                    bmp = Bitmap.createBitmap(bmp, 0, 0, bmp.getWidth(), bmp.getHeight(), mTextureView.getTransform(null), true);
-                    bmp = resize(bmp, 320, 320);
-                    ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-                    bmp.compress(Bitmap.CompressFormat.JPEG, 100, outputStream);
-                    String bitmapStr = Base64.encodeToString(outputStream.toByteArray(), Base64.DEFAULT);
 
-                    SharedPreferences pref = getSharedPreferences(getString(R.string.PREF_GLOBAL), Activity.MODE_PRIVATE);
-                    SharedPreferences.Editor editor = pref.edit();
-                    editor.putString(getString(R.string.PREF_KEY_PHOTO), bitmapStr);
-                    editor.apply();
-                }
-
-                // カメラプレビューを再開
-                //mCaptureSession.setRepeatingRequest(mPreviewRequest, null, null);
-
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
-        private Bitmap resize(Bitmap image, int maxWidth, int maxHeight) {
-            if (maxHeight > 0 && maxWidth > 0) {
-                int width = image.getWidth();
-                int height = image.getHeight();
-                if (width >= maxWidth || height >= maxHeight) {
-                    float widthRate = (float) maxWidth / (float) width;
-                    float heightRate = (float) maxHeight / (float) height;
-
-                    int finalWidth;
-                    int finalHeight;
-                    if (widthRate > heightRate) {
-                        finalWidth = (int) ((float) width * heightRate);
-                        finalHeight = (int) ((float) height * heightRate);
-                    } else {
-                        finalWidth = (int) ((float) width * widthRate);
-                        finalHeight = (int) ((float) height * widthRate);
-                    }
-                    image = Bitmap.createScaledBitmap(image, finalWidth, finalHeight, true);
-                }
-            }
-            return image;
-        }
-*/
         @Override
         public void BACtrackAnalyzing()
         {

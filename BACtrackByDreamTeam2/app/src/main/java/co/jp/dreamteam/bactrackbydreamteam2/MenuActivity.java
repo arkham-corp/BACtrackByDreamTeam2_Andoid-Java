@@ -12,7 +12,8 @@ import android.widget.Space;
 
 import org.json.JSONException;
 import org.json.JSONObject;
-import java.net.URL;
+import androidx.annotation.NonNull;
+import java.util.List;
 
 public class MenuActivity extends Activity {
 
@@ -73,8 +74,37 @@ public class MenuActivity extends Activity {
             menu_spaceReminder.setVisibility(View.INVISIBLE);
             menu_btnReminder.setVisibility(View.INVISIBLE);
         }
-    }
 
+        // ★ 未許可の権限があればまとめてリクエスト
+        if (PermissionHelper.hasUnGrantedPermissions(this)) {
+            PermissionHelper.requestAllPermissions(this);
+        }
+    }
+/*
+    @Override
+    public void onRequestPermissionsResult(int requestCode,
+                                           @NonNull String[] permissions,
+                                           @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        PermissionHelper.handlePermissionsResult(
+                this,
+                requestCode,
+                grantResults,
+                new PermissionHelper.PermissionResultCallback() {
+                    @Override
+                    public void onAllGranted() {
+                        // 全許可 → 何もしない（通常フローへ）
+                    }
+
+                    @Override
+                    public void onDenied(List<String> deniedPermissions) {
+                        // 拒否 → handlePermissionsResult内でfinish()済み
+                        menu_btnInspection.setEnabled(false);
+                    }
+                });
+    }
+*/
     @Override
     protected void onStart() {
         super.onStart();

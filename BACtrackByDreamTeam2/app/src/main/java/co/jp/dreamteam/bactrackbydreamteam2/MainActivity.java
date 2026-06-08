@@ -25,6 +25,7 @@ import com.google.android.play.core.install.model.AppUpdateType;
 import com.google.android.play.core.install.model.UpdateAvailability;
 
 import io.realm.Realm;
+import androidx.annotation.NonNull;
 
 public class MainActivity extends Activity {
 
@@ -61,32 +62,87 @@ public class MainActivity extends Activity {
         main_btnDecision = this.findViewById(R.id.main_btnDecision);
         main_btnDecision.setOnClickListener(btnDecisionClicked);
 
-        // 利用規約確認
+        // ★ 起動時はボタンを無効化（権限確認完了後に有効化）
+        main_btnDecision.setEnabled(false);
+
+        // ★ 利用規約確認 → 同意後に権限チェックへ
         String agreement = pref.getString(getString(R.string.PREF_KEY_AGREEMENT), "");
-
-        if (agreement.equals("")) {
-
-            // 利用規約ダイアログ
-            LayoutInflater inflater = (LayoutInflater) this.getSystemService(
-                    LAYOUT_INFLATER_SERVICE);
-            final View layout = inflater.inflate(R.layout.dialog_areement,
-                    findViewById(R.id.layout_root));
-
-            // アラーとダイアログ を生成
-            AlertDialog.Builder builder = new AlertDialog.Builder(this);
-            builder.setTitle("利用規約");
-            builder.setView(layout);
-            builder.setPositiveButton(getString(R.string.TEXT_AGREE), (dialog, which) -> {
-                editor = pref.edit();
-                editor.putString(getString(R.string.PREF_KEY_AGREEMENT), "1");
-                editor.commit();
-            });
-            builder.setNegativeButton(getString(R.string.TEXT_NOT_AGREE), (dialog, which) -> MainActivity.this.finish());
-
-            // 表示
-            builder.create().show();
+        if (agreement.isEmpty()) {
+            showAgreementDialog();
+        } else {
+            // 同意済み → 権限チェックへ
+            checkPermissions();
         }
+    }
 
+    /**
+     * ★ 利用規約ダイアログ
+     */
+    private void showAgreementDialog() {
+        LayoutInflater inflater = (LayoutInflater) this.getSystemService(LAYOUT_INFLATER_SERVICE);
+        final View layout = inflater.inflate(R.layout.dialog_areement,
+                findViewById(R.id.layout_root));
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("利用規約");
+        builder.setView(layout);
+        builder.setCancelable(false);
+        builder.setPositiveButton(getString(R.string.TEXT_AGREE), (dialog, which) -> {
+            // 同意を保存
+            editor = pref.edit();
+            editor.putString(getString(R.string.PREF_KEY_AGREEMENT), "1");
+            editor.commit();
+            // ★ 同意後に権限チェックへ
+            checkPermissions();
+        });
+        builder.setNegativeButton(getString(R.string.TEXT_NOT_AGREE),
+                (dialog, which) -> MainActivity.this.finish());
+        builder.create().show();
+    }
+
+    /**
+     * ★ 権限チェック
+     * 全許可済み → ボタン有効化
+     * 未許可あり → 許可ダイアログ表示
+     */
+    private void checkPermissions() {
+        if (PermissionHelper.hasUnGrantedPermissions(this)) {
+            PermissionHelper.requestAllPermissions(this);
+        } else {
+            // 全て許可済み → ボタン有効化
+            main_btnDecision.setEnabled(true);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode,
+                                           @NonNull String[] permissions,
+                                           @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        PermissionHelper.handlePermissionsResult(
+                this,
+                requestCode,
+                grantResults,
+                new PermissionHelper.PermissionResultCallback() {
+                    @Override
+                    public void onAllGranted() {
+                        // ★ 全許可 → ボタン有効化
+                        main_btnDecision.setEnabled(true);
+                    }
+
+                    @Override
+                    public void onDenied() {
+                        // 拒否 → handlePermissionsResult内でfinish()済み
+                        // ボタンは無効のまま
+                    }
+                });
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        main_btnDecision.setEnabled(true);
     }
 
     public String getVersionName(Activity activity) {
@@ -136,7 +192,7 @@ public class MainActivity extends Activity {
                             // Include a request code to later monitor this update request.
                             REQUEST_CODE_START_UPDATE_FLOW);
                 } catch (IntentSender.SendIntentException e) {
-                    e.printStackTrace();
+                    //e.printStackTrace();
                 }
             }
         });
@@ -149,12 +205,6 @@ public class MainActivity extends Activity {
                 Log.d(TAG, getString(R.string.UPDATE_FILED));
             }
         }
-    }
-
-    @Override
-    protected void onStart() {
-        super.onStart();
-        main_btnDecision.setEnabled(true);
     }
 
     OnClickListener btnDecisionClicked = new OnClickListener() {

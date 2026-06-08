@@ -41,70 +41,83 @@ public class GPSActivity extends Activity implements LocationListener {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gps);
 
-        // 設定ファイル取得
         pref = getSharedPreferences(getString(R.string.PREF_GLOBAL), Activity.MODE_PRIVATE);
 
-        // 設定初期化
         editor = pref.edit();
         editor.putString(getString(R.string.PREF_KEY_ADDRESS), "");
         editor.putString(getString(R.string.PREF_KEY_LAT), "0");
         editor.putString(getString(R.string.PREF_KEY_LON), "0");
         editor.commit();
 
-        // テキスト割当
         textViewAddress = findViewById(R.id.gps_textViewAddress);
-
-        // テキスト初期化
         textViewAddress.setText(R.string.TEXT_GPS_WAIT);
 
         btnDecision = findViewById(R.id.gps_btnDecision);
-
         this.findViewById(R.id.gps_btnDecision).setOnClickListener(btnDecisionClicked);
 
-        // 位置情報許可判定
+        // ★ 権限チェックはonResumeに移動したのでここでは行わない
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        // ★ 画面表示・復帰のたびに権限チェック
         if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+            // 許可済み → 位置情報取得開始
             GetLocation();
+            startLocationUpdates();
         } else {
-            if (shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION)) {
-                // 権限チェックした結果、持っていない場合はダイアログを出す
-                AlertDialog.Builder alertDialog = new AlertDialog.Builder(this);
+            // 未許可 → 許可ダイアログ表示
+            requestLocationPermission();
+        }
+    }
 
-                alertDialog.setCancelable(false);
-                alertDialog.setTitle(getString(R.string.ALERT_TITLE_INFO));
-                alertDialog.setMessage("アルコールマネージャー業務用アプリ 写真撮影版が位置情報の使用を求めています。\n" +
-                        "アルコールマネージャーを利用し、アルコール測定をどこで行ったかを記録するために、位置情報を利用します。");
+     private void requestLocationPermission() {
+        if (shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION)) {
+            new AlertDialog.Builder(this)
+                    .setCancelable(false)
+                    .setTitle(getString(R.string.ALERT_TITLE_INFO))
+                    .setMessage("アルコールマネージャー業務用アプリ 写真撮影版が位置情報の使用を求めています。\n" +
+                            "アルコールマネージャーを利用し、アルコール測定をどこで行ったかを記録するために、位置情報を利用します。")
+                    .setPositiveButton(android.R.string.ok, (dialog, which) ->
+                            ActivityCompat.requestPermissions(GPSActivity.this,
+                                    new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                                    MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION))
+                    // ★ 拒否（キャンセル）した場合は前画面へ戻る
+                    .setNegativeButton(getString(R.string.ALERT_BTN_NO), (dialog, which) -> finish())
+                    .show();
+        } else {
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                    MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION);
+        }
+    }
 
-                alertDialog.setPositiveButton(android.R.string.ok, (dialog, which) -> ActivityCompat.requestPermissions(GPSActivity.this,
-                        new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
-                        MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION));
-
-                alertDialog.setOnDismissListener(dialog -> ActivityCompat.requestPermissions(GPSActivity.this,
-                        new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
-                        MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION));
-
-                alertDialog.create();
-                alertDialog.show();
-
-            } else {
-                // 直接許可を求めることができます。
-                AlertDialog.Builder alertDialog = new AlertDialog.Builder(this);
-
-                alertDialog.setCancelable(false);
-                alertDialog.setTitle(getString(R.string.ALERT_TITLE_INFO));
-                alertDialog.setMessage("アルコールマネージャー業務用アプリ 写真撮影版が位置情報の使用を求めています。\n" +
-                        "アルコールマネージャーを利用し、アルコール測定をどこで行ったかを記録するために、位置情報を利用します。");
-
-                alertDialog.setPositiveButton(android.R.string.ok, (dialog, which) -> requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
-                        MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION));
-
-                alertDialog.setOnDismissListener(dialog -> requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
-                        MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION));
-
-                alertDialog.create();
-                alertDialog.show();
-
+    private void startLocationUpdates() {
+        if (locationManagerGPS != null) {
+            if (locationManagerGPS.getAllProviders().contains(LocationManager.GPS_PROVIDER)) {
+                if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                    locationManagerGPS.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, this);
+                }
             }
         }
+        if (locationManagerNET != null) {
+            if (locationManagerNET.getAllProviders().contains(LocationManager.NETWORK_PROVIDER)) {
+                locationManagerNET.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0, 0, this);
+            }
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        if (locationManagerGPS != null) {
+            locationManagerGPS.removeUpdates(this);
+        }
+        if (locationManagerNET != null) {
+            locationManagerNET.removeUpdates(this);
+        }
+        super.onPause();
     }
 
     @Override
@@ -115,14 +128,13 @@ public class GPSActivity extends Activity implements LocationListener {
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        // 先ほどの独自定義したrequestCodeの結果確認
         if (requestCode == MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION) {
-            if (grantResults.length != 0) {
-                if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    // ユーザーが許可したとき
-                    // 許可が必要な機能を改めて実行する
-                    GetLocation();
-                }
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // 許可された → 位置情報取得開始
+                GetLocation();
+            } else {
+                // ★ 拒否された → 前画面に戻る
+                finish();
             }
         }
     }
@@ -153,38 +165,6 @@ public class GPSActivity extends Activity implements LocationListener {
             startActivity(intent);
         }
     };
-
-    @Override
-    protected void onResume() {
-        if (locationManagerGPS != null) {
-            if (locationManagerGPS.getAllProviders().contains(LocationManager.GPS_PROVIDER)) {
-                if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-
-                    return;
-                }
-                locationManagerGPS.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, this);
-            }
-        }
-        if (locationManagerNET != null) {
-            if (locationManagerNET.getAllProviders().contains(LocationManager.NETWORK_PROVIDER)) {
-                locationManagerNET.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0, 0, this);
-            }
-        }
-
-        super.onResume();
-    }
-
-    @Override
-    protected void onPause() {
-        if (locationManagerGPS != null) {
-            locationManagerGPS.removeUpdates(this);
-        }
-        if (locationManagerNET != null) {
-            locationManagerNET.removeUpdates(this);
-        }
-
-        super.onPause();
-    }
 
     @Override
     public void onLocationChanged(Location location) {

@@ -94,6 +94,7 @@ public class CompanyActivity extends Activity {
      * 会社エラー
      */
     private void errorCompanyNotFound() {
+        company_btnDecision.setEnabled(true);
         runOnUiThread(() -> {
             AlertDialog.Builder alertDialog = new AlertDialog.Builder(CompanyActivity.this);
 
@@ -104,7 +105,7 @@ public class CompanyActivity extends Activity {
             // OK(肯定的な)ボタンの設定
             alertDialog.setPositiveButton(getString(R.string.ALERT_BTN_OK), (dialog, which) -> {
                 // OKボタン押下時の処理
-                company_btnDecision.setEnabled(true);
+
             });
 
             alertDialog.show();
@@ -115,6 +116,7 @@ public class CompanyActivity extends Activity {
      * HTTPコネクションエラー
      */
     private void errorHttp() {
+        company_btnDecision.setEnabled(true);
         runOnUiThread(() -> {
             AlertDialog.Builder alertDialog = new AlertDialog.Builder(CompanyActivity.this);
             alertDialog.setTitle(getString(R.string.ALERT_TITLE_ERROR));
@@ -123,7 +125,7 @@ public class CompanyActivity extends Activity {
                 editor = pref.edit();
                 editor.putString(getString(R.string.PREF_KEY_STATUS), "2");
                 editor.commit();
-                company_btnDecision.setEnabled(true);
+
             });
             alertDialog.show();
         });
