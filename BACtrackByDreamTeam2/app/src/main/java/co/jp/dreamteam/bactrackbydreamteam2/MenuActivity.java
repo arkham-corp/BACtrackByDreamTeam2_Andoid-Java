@@ -12,16 +12,10 @@ import android.widget.Space;
 
 import org.json.JSONException;
 import org.json.JSONObject;
-import androidx.annotation.NonNull;
-import java.util.List;
 
 public class MenuActivity extends Activity {
 
     SharedPreferences pref;
-
-    private Space menu_spaceDrivingReport;
-    private Space menu_spaceSendList;
-    private Space menu_spaceReminder;
 
     private Button menu_btnInspection;
     private Button menu_btnDrivingReport;
@@ -41,6 +35,10 @@ public class MenuActivity extends Activity {
         String app_reminder_enabled = pref.getString(getString(R.string.PREF_KEY_MENU_REMINDER_ENABLED), "0");
 
         // スペース参照
+        Space menu_spaceDrivingReport;
+        Space menu_spaceSendList;
+        Space menu_spaceReminder;
+
         menu_spaceDrivingReport = this.findViewById(R.id.menu_spaceDrivingReport);
         menu_spaceSendList = this.findViewById(R.id.menu_spaceSendList);
         menu_spaceReminder = this.findViewById(R.id.menu_spaceReminder);
@@ -80,31 +78,7 @@ public class MenuActivity extends Activity {
             PermissionHelper.requestAllPermissions(this);
         }
     }
-/*
-    @Override
-    public void onRequestPermissionsResult(int requestCode,
-                                           @NonNull String[] permissions,
-                                           @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
-        PermissionHelper.handlePermissionsResult(
-                this,
-                requestCode,
-                grantResults,
-                new PermissionHelper.PermissionResultCallback() {
-                    @Override
-                    public void onAllGranted() {
-                        // 全許可 → 何もしない（通常フローへ）
-                    }
-
-                    @Override
-                    public void onDenied(List<String> deniedPermissions) {
-                        // 拒否 → handlePermissionsResult内でfinish()済み
-                        menu_btnInspection.setEnabled(false);
-                    }
-                });
-    }
-*/
     @Override
     protected void onStart() {
         super.onStart();
@@ -123,14 +97,7 @@ public class MenuActivity extends Activity {
         }
     };
 
-    View.OnClickListener btnDrivingReportClicked = new View.OnClickListener() {
-        @Override
-        public void onClick(View v) {
-
-            exec_post25();
-
-        }
-    };
+    View.OnClickListener btnDrivingReportClicked = v -> exec_post25();
 
     View.OnClickListener btnSendListClicked = new View.OnClickListener() {
         @Override
@@ -151,7 +118,7 @@ public class MenuActivity extends Activity {
     };
 
     /**
-     * HTTPコネクションエラー
+     * HTTPConnectionError
      */
     private void errorHttp(final String response) {
         runOnUiThread(() -> {
@@ -162,7 +129,7 @@ public class MenuActivity extends Activity {
             if (response.startsWith("Hostname al-check.com not verified")) {
                 alertDialog.setMessage("Https通信のHostnameが不正です");
             } else {
-                if(response.equals("")) {
+                if(response.isEmpty()) {
                     alertDialog.setMessage("[httpGetFreeTitleServlet]が応答しませんでした。");
                 } else {
                     alertDialog.setMessage(response);
@@ -310,7 +277,7 @@ public class MenuActivity extends Activity {
                                     editor.putString(getString(R.string.PREF_KEY_FREE_REQUIRE8), "0");
                                 }
 //202404 finish
-                                editor.commit();
+                                editor.apply();
 
                                 menu_btnDrivingReport.setEnabled(false);
                                 Intent intent = new Intent(getApplication(), DrivingReportActivity.class);
@@ -337,6 +304,7 @@ public class MenuActivity extends Activity {
         task.addPostParam(getString(R.string.HTTP_PARAM_COMPANY_CODE), company_code);
 
         // タスクを開始
+        //noinspection deprecation
         task.execute();
     }
 

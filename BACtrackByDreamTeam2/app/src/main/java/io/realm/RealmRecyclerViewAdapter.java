@@ -18,6 +18,8 @@
 
 package io.realm;
 
+import android.annotation.SuppressLint;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
@@ -48,34 +50,32 @@ public abstract class RealmRecyclerViewAdapter<T extends RealmModel, S extends R
     @Nullable
     private OrderedRealmCollection<T> adapterData;
 
+    @SuppressLint("NotifyDataSetChanged")
     private OrderedRealmCollectionChangeListener createListener() {
-        return new OrderedRealmCollectionChangeListener() {
-            @Override
-            public void onChange(Object collection, OrderedCollectionChangeSet changeSet) {
-                if (changeSet.getState() == OrderedCollectionChangeSet.State.INITIAL) {
-                    notifyDataSetChanged();
-                    return;
-                }
-                // For deletions, the adapter has to be notified in reverse order.
-                OrderedCollectionChangeSet.Range[] deletions = changeSet.getDeletionRanges();
-                for (int i = deletions.length - 1; i >= 0; i--) {
-                    OrderedCollectionChangeSet.Range range = deletions[i];
-                    notifyItemRangeRemoved(range.startIndex + dataOffset(), range.length);
-                }
+        return (collection, changeSet) -> {
+            if (changeSet.getState() == OrderedCollectionChangeSet.State.INITIAL) {
+                notifyDataSetChanged();
+                return;
+            }
+            // For deletions, the adapter has to be notified in reverse order.
+            OrderedCollectionChangeSet.Range[] deletions = changeSet.getDeletionRanges();
+            for (int i = deletions.length - 1; i >= 0; i--) {
+                OrderedCollectionChangeSet.Range range = deletions[i];
+                notifyItemRangeRemoved(range.startIndex + dataOffset(), range.length);
+            }
 
-                OrderedCollectionChangeSet.Range[] insertions = changeSet.getInsertionRanges();
-                for (OrderedCollectionChangeSet.Range range : insertions) {
-                    notifyItemRangeInserted(range.startIndex + dataOffset(), range.length);
-                }
+            OrderedCollectionChangeSet.Range[] insertions = changeSet.getInsertionRanges();
+            for (OrderedCollectionChangeSet.Range range : insertions) {
+                notifyItemRangeInserted(range.startIndex + dataOffset(), range.length);
+            }
 
-                if (!updateOnModification) {
-                    return;
-                }
+            if (!updateOnModification) {
+                return;
+            }
 
-                OrderedCollectionChangeSet.Range[] modifications = changeSet.getChangeRanges();
-                for (OrderedCollectionChangeSet.Range range : modifications) {
-                    notifyItemRangeChanged(range.startIndex + dataOffset(), range.length);
-                }
+            OrderedCollectionChangeSet.Range[] modifications = changeSet.getChangeRanges();
+            for (OrderedCollectionChangeSet.Range range : modifications) {
+                notifyItemRangeChanged(range.startIndex + dataOffset(), range.length);
             }
         };
     }
@@ -125,7 +125,7 @@ public abstract class RealmRecyclerViewAdapter<T extends RealmModel, S extends R
     }
 
     @Override
-    public void onAttachedToRecyclerView(final RecyclerView recyclerView) {
+    public void onAttachedToRecyclerView(@NonNull final RecyclerView recyclerView) {
         super.onAttachedToRecyclerView(recyclerView);
         if (hasAutoUpdates && isDataValid()) {
             //noinspection ConstantConditions
@@ -134,7 +134,7 @@ public abstract class RealmRecyclerViewAdapter<T extends RealmModel, S extends R
     }
 
     @Override
-    public void onDetachedFromRecyclerView(final RecyclerView recyclerView) {
+    public void onDetachedFromRecyclerView(@NonNull final RecyclerView recyclerView) {
         super.onDetachedFromRecyclerView(recyclerView);
         if (hasAutoUpdates && isDataValid()) {
             //noinspection ConstantConditions
@@ -150,11 +150,11 @@ public abstract class RealmRecyclerViewAdapter<T extends RealmModel, S extends R
 
     /**
      * Returns the item in the underlying data associated with the specified position.
-     *
+     * <p>
      * This method will return {@code null} if the Realm instance has been closed or the index
      * is outside the range of valid adapter data (which e.g. can happen if {@link #getItemCount()}
      * is modified to account for header or footer views.
-     *
+     * <p>
      * Also, this method does not take into account any header views. If these are present, modify
      * the {@code index} parameter accordingly first.
      *
@@ -192,6 +192,7 @@ public abstract class RealmRecyclerViewAdapter<T extends RealmModel, S extends R
      *
      * @param data the new {@link OrderedRealmCollection} to display.
      */
+    @SuppressLint("NotifyDataSetChanged")
     @SuppressWarnings("WeakerAccess")
     public void updateData(@Nullable OrderedRealmCollection<T> data) {
         if (hasAutoUpdates) {

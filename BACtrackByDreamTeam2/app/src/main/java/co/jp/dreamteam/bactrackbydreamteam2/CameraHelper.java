@@ -62,7 +62,7 @@ public class CameraHelper {
      * ★ 権限を確認してからアクションを実行する
      * - 権限あり  → action をそのまま実行
      * - 権限なし  → ダイアログ表示後、許可されたら action を実行
-     *
+     * <p>
      * 使用例：
      *   cameraHelper.checkPermissionThenRun(() -> startDriverAuthentication());
      *   cameraHelper.checkPermissionThenRun(() -> openCamera());
@@ -156,8 +156,8 @@ public class CameraHelper {
      * - 許可 → pendingAction があれば実行、なければ openCamera()
      * - 拒否 → 拒否ダイアログを表示
      */
-    public boolean handlePermissionResult(int requestCode, int[] grantResults) {
-        if (requestCode != permissionRequestCode) return false;
+    public void handlePermissionResult(int requestCode, int[] grantResults) {
+        if (requestCode != permissionRequestCode) return;
 
         if (grantResults.length > 0
                 && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
@@ -174,7 +174,6 @@ public class CameraHelper {
             pendingAction = null;
             showPermissionDeniedDialog();
         }
-        return true;
     }
 
     // ── 内部ロジック ──────────────────────────────────────────────────

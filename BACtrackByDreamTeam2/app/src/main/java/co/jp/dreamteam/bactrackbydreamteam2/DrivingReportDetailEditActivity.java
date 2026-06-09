@@ -149,13 +149,13 @@ public class DrivingReportDetailEditActivity extends FragmentActivity {
 //23231211
             // 値セット
             driving_report_detail_edit_txtDestination.setText(drivingReportDetail.getDestination());
-            if (!drivingReportDetail.getDriving_start_hm().equals("")) {
+            if (!drivingReportDetail.getDriving_start_hm().isEmpty()) {
                 String strTime = drivingReportDetail.getDriving_start_hm().substring(0, 2) +
                         ":" + drivingReportDetail.getDriving_start_hm().substring(2, 4);
                 driving_report_detail_edit_txtDrivingStartHm.setText(strTime);
             }
             driving_report_detail_edit_txtDrivingStartKm.setText(String.format(Locale.JAPAN, "%.0f", drivingReportDetail.getDriving_start_km()));
-            if (!drivingReportDetail.getDriving_end_hm().equals("")) {
+            if (!drivingReportDetail.getDriving_end_hm().isEmpty()) {
                 String strTime = drivingReportDetail.getDriving_end_hm().substring(0, 2) +
                         ":" + drivingReportDetail.getDriving_end_hm().substring(2, 4);
                 driving_report_detail_edit_txtDrivingEndHm.setText(strTime);
@@ -330,7 +330,7 @@ public class DrivingReportDetailEditActivity extends FragmentActivity {
     {
         String errorMessage = "";
 
-        if (String.valueOf(driving_report_detail_edit_txtDestination.getText()).equals(""))
+        if (String.valueOf(driving_report_detail_edit_txtDestination.getText()).isEmpty())
         {
             errorMessage = getString(R.string.TEXT_ERROR_DETAIL_DESTINATION);
         }
@@ -360,9 +360,9 @@ public class DrivingReportDetailEditActivity extends FragmentActivity {
             errorMessage = getString(R.string.TEXT_ERROR_END_KM_MAX_LENGTH);
         }
 //20231211
-        if (errorMessage.equals(""))
+        if (errorMessage.isEmpty())
         {
-            if (!String.valueOf(driving_report_detail_edit_txtDrivingStartHm.getText()).equals(""))
+            if (!String.valueOf(driving_report_detail_edit_txtDrivingStartHm.getText()).isEmpty())
             {
                 if (!isValidTime(String.valueOf(driving_report_detail_edit_txtDrivingStartHm.getText())))
                 {
@@ -371,9 +371,9 @@ public class DrivingReportDetailEditActivity extends FragmentActivity {
             }
         }
 
-        if (errorMessage.equals(""))
+        if (errorMessage.isEmpty())
         {
-            if (!String.valueOf(driving_report_detail_edit_txtDrivingEndHm.getText()).equals(""))
+            if (!String.valueOf(driving_report_detail_edit_txtDrivingEndHm.getText()).isEmpty())
             {
                 if (!isValidTime(String.valueOf(driving_report_detail_edit_txtDrivingEndHm.getText())))
                 {
@@ -382,9 +382,9 @@ public class DrivingReportDetailEditActivity extends FragmentActivity {
             }
         }
 
-        if (errorMessage.equals(""))
+        if (errorMessage.isEmpty())
         {
-            if (!String.valueOf(driving_report_detail_edit_txtDrivingStartKm.getText()).equals(""))
+            if (!String.valueOf(driving_report_detail_edit_txtDrivingStartKm.getText()).isEmpty())
             {
                 if (!isNumeric(String.valueOf(driving_report_detail_edit_txtDrivingStartKm.getText())))
                 {
@@ -393,9 +393,9 @@ public class DrivingReportDetailEditActivity extends FragmentActivity {
             }
         }
 
-        if (errorMessage.equals(""))
+        if (errorMessage.isEmpty())
         {
-            if (!String.valueOf(driving_report_detail_edit_txtDrivingEndKm.getText()).equals(""))
+            if (!String.valueOf(driving_report_detail_edit_txtDrivingEndKm.getText()).isEmpty())
             {
                 if (!isNumeric(String.valueOf(driving_report_detail_edit_txtDrivingEndKm.getText())))
                 {
@@ -405,11 +405,11 @@ public class DrivingReportDetailEditActivity extends FragmentActivity {
         }
 
 //20231211
-        if (errorMessage.equals(""))
+        if (errorMessage.isEmpty())
         {
             String st = String.valueOf(driving_report_detail_edit_txtDrivingStartKm.getText());
             String ed = String.valueOf(driving_report_detail_edit_txtDrivingEndKm.getText());
-            if(!st.equals("") && !ed.equals("")) {
+            if(!st.isEmpty() && !ed.isEmpty()) {
                 if (Integer.parseInt(ed) < Integer.parseInt(st)) {
                     errorMessage = getString(R.string.TEXT_ERROR_KM_INVALID);
                 }
@@ -417,7 +417,7 @@ public class DrivingReportDetailEditActivity extends FragmentActivity {
         }
 //20231211
 
-        if (!errorMessage.equals("")) {
+        if (!errorMessage.isEmpty()) {
             AlertDialog.Builder alertDialog = new AlertDialog.Builder(DrivingReportDetailEditActivity.this);
             alertDialog.setTitle(getString(R.string.ALERT_TITLE_ERROR));
 
@@ -464,21 +464,21 @@ public class DrivingReportDetailEditActivity extends FragmentActivity {
         // 値セット
         drivingReportDetail.setDriving_report_id(driving_report_id);
         drivingReportDetail.setDestination(String.valueOf(driving_report_detail_edit_txtDestination.getText()));
-        String strDrivingStartKm = String.valueOf(driving_report_detail_edit_txtDrivingStartKm.getText()).replaceAll(",", "");
+        String strDrivingStartKm = String.valueOf(driving_report_detail_edit_txtDrivingStartKm.getText()).replace(",", "");
         if (strDrivingStartKm.isEmpty()) {
             drivingReportDetail.setDriving_start_km(0D);
         } else {
             drivingReportDetail.setDriving_start_km(Double.valueOf(strDrivingStartKm));
         }
-        String strDrivingStartHm = String.valueOf(driving_report_detail_edit_txtDrivingStartHm.getText()).replaceAll(":", "");
+        String strDrivingStartHm = String.valueOf(driving_report_detail_edit_txtDrivingStartHm.getText()).replace(":", "");
         drivingReportDetail.setDriving_start_hm(strDrivingStartHm);
-        String strDrivingEndKm = String.valueOf(driving_report_detail_edit_txtDrivingEndKm.getText()).replaceAll(",", "");
+        String strDrivingEndKm = String.valueOf(driving_report_detail_edit_txtDrivingEndKm.getText()).replace(",", "");
         if (strDrivingEndKm.isEmpty()) {
             drivingReportDetail.setDriving_end_km(0D);
         } else {
             drivingReportDetail.setDriving_end_km(Double.valueOf(strDrivingEndKm));
         }
-        String strDrivingEndHm = String.valueOf(driving_report_detail_edit_txtDrivingEndHm.getText()).replaceAll(":", "");
+        String strDrivingEndHm = String.valueOf(driving_report_detail_edit_txtDrivingEndHm.getText()).replace(":", "");
         drivingReportDetail.setDriving_end_hm(strDrivingEndHm);
         drivingReportDetail.setCargo_weight(String.valueOf(driving_report_detail_edit_txtCargoWeight.getText()));
         drivingReportDetail.setCargo_status(String.valueOf(driving_report_detail_edit_txtCargoStatus.getText()));

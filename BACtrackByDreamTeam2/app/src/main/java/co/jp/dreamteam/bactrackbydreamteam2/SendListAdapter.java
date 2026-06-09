@@ -45,12 +45,12 @@ public class SendListAdapter extends RealmRecyclerViewAdapter<RealmLocalDataAlco
 
             String strDate = "";
             String strTime = "";
-            if (!alcoholResult.getInspection_ymd().equals("")) {
+            if (!alcoholResult.getInspection_ymd().isEmpty()) {
                 strDate = alcoholResult.getInspection_ymd().substring(0, 4) +
                         "/" + alcoholResult.getInspection_ymd().substring(4, 6) +
                         "/" + alcoholResult.getInspection_ymd().substring(6, 8);
             }
-            if (!alcoholResult.getInspection_hm().equals("")) {
+            if (!alcoholResult.getInspection_hm().isEmpty()) {
                 strTime = alcoholResult.getInspection_hm().substring(0, 2) +
                         ":" + alcoholResult.getInspection_hm().substring(2, 4);
             }

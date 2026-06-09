@@ -228,6 +228,7 @@ public class CompanyActivity extends Activity {
             task.addPostParam(getString(R.string.HTTP_PARAM_COMPANY_CODE), editTextCompany.getText().toString());
 
             // タスクを開始
+            //noinspection deprecation
             task.execute();
 
         } else {
@@ -335,6 +336,7 @@ public class CompanyActivity extends Activity {
         task.addPostParam(getString(R.string.HTTP_PARAM_COMPANY_CODE), editTextCompany.getText().toString());
 
         // タスクを開始
+        //noinspection deprecation
         task.execute();
     }
 

@@ -147,6 +147,7 @@ public class CarNoActivity extends Activity {
                 task.addPostParam(getString(R.string.HTTP_PARAM_CAR_NO), editTextCarNo.getText().toString());
 
                 // タスクを開始
+                //noinspection deprecation
                 task.execute();
 
             } else {

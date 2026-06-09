@@ -56,7 +56,7 @@ public class DrivingReportAdapter extends RealmRecyclerViewAdapter<RealmLocalDat
                 throw new RuntimeException(e);
             }
             try {
-                if (!drivingReport.getDriving_end_ymd().equals("")) {
+                if (!drivingReport.getDriving_end_ymd().isEmpty()) {
                     Date dateEndYmd = sdf.parse(drivingReport.getDriving_end_ymd());
                     if(dateEndYmd != null) strEndYmd = sdf2.format(dateEndYmd);
                 }

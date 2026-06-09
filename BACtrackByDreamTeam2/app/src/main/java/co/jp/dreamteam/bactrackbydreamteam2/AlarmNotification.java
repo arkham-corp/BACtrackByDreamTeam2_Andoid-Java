@@ -1,6 +1,7 @@
 package co.jp.dreamteam.bactrackbydreamteam2;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -20,6 +21,7 @@ import java.util.Locale;
 
 public class AlarmNotification extends BroadcastReceiver {
 
+    @SuppressLint("ObsoleteSdkInt")
     @Override   // データを受信した
     public void onReceive(Context context, Intent intent) {
 
@@ -33,8 +35,7 @@ public class AlarmNotification extends BroadcastReceiver {
 
         long currentTime = System.currentTimeMillis();
         SimpleDateFormat dataFormat = new SimpleDateFormat("HH:mm:ss", Locale.JAPAN);
-        String cTime = dataFormat.format(currentTime);
-        String message = "" + cTime;
+        String message = dataFormat.format(currentTime);
 
         // Notification　Channel 設定
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

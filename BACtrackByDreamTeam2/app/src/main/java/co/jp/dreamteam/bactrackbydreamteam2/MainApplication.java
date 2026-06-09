@@ -20,7 +20,7 @@ public class MainApplication extends Application {
         try {
             RealmConfiguration config = new RealmConfiguration.Builder()
                     .schemaVersion(realmSchemaVersion) // 新しいスキーマバージョン番号
-                    .migration(new RealmLocalMigration()) // Migrationクラスのインスタンス
+                    .migration(new RealmLocalMigration())
                     .build();
             Realm.setDefaultConfiguration(config);
             // チェック

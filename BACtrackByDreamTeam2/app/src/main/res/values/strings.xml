@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <string name="app_name">アルコールマネージャー2</string>
     <string name="app_name1">アルコール</string>
@@ -68,7 +68,7 @@
     <string name="PREF_KEY_INSPECTION_HM">PREF_KEY_INSPECTION_HM</string>
     <string name="PREF_KEY_BACTRACK_ID">PREF_KEY_BACTRACK_ID</string>
     <string name="PREF_KEY_BACTRACK_USE_COUNT">PREF_KEY_BACTRACK_USE_COUNT</string>
-    <string name="PREF_KEY_FREE_TITLE1">PREF_KEY_FREE_TITLE1</string>
+    <string name="PREF_KEY_FREE_TITLE1" tools:ignore="Typos">PREF_KEY_FREE_TITLE1</string>
     <string name="PREF_KEY_FREE_TITLE2">PREF_KEY_FREE_TITLE2</string>
     <string name="PREF_KEY_FREE_TITLE3">PREF_KEY_FREE_TITLE3</string>
     <string name="PREF_KEY_FREE_TITLE4">PREF_KEY_FREE_TITLE4</string>
@@ -76,7 +76,7 @@
     <string name="PREF_KEY_FREE_TITLE6">PREF_KEY_FREE_TITLE6</string>
     <string name="PREF_KEY_FREE_TITLE7">PREF_KEY_FREE_TITLE7</string>
     <string name="PREF_KEY_FREE_TITLE8">PREF_KEY_FREE_TITLE8</string>
-    <string name="PREF_KEY_FREE_DIVISION1">PREF_KEY_FREE_DIVISION1</string>
+    <string name="PREF_KEY_FREE_DIVISION1" tools:ignore="Typos">PREF_KEY_FREE_DIVISION1</string>
     <string name="PREF_KEY_FREE_DIVISION2">PREF_KEY_FREE_DIVISION2</string>
     <string name="PREF_KEY_FREE_DIVISION3">PREF_KEY_FREE_DIVISION3</string>
     <string name="PREF_KEY_FREE_DIVISION4">PREF_KEY_FREE_DIVISION4</string>
@@ -84,7 +84,7 @@
     <string name="PREF_KEY_FREE_DIVISION6">PREF_KEY_FREE_DIVISION6</string>
     <string name="PREF_KEY_FREE_DIVISION7">PREF_KEY_FREE_DIVISION7</string>
     <string name="PREF_KEY_FREE_DIVISION8">PREF_KEY_FREE_DIVISION8</string>
-    <string name="PREF_KEY_FREE_REQUIRE1">PREF_KEY_FREE_REQUIRE1</string>
+    <string name="PREF_KEY_FREE_REQUIRE1" tools:ignore="Typos">PREF_KEY_FREE_REQUIRE1</string>
     <string name="PREF_KEY_FREE_REQUIRE2">PREF_KEY_FREE_REQUIRE2</string>
     <string name="PREF_KEY_FREE_REQUIRE3">PREF_KEY_FREE_REQUIRE3</string>
     <string name="PREF_KEY_FREE_REQUIRE4">PREF_KEY_FREE_REQUIRE4</string>

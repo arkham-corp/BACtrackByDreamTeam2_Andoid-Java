@@ -171,7 +171,7 @@ public class InspectionActivity extends Activity {
         progress_max = -1;
         this.progressBar.setProgress(0);
 
-        // バックトラックAPI
+        // bactrackAPI
         String firstConnection = pref.getString(getString(R.string.PREF_KEY_FIRST_CONNECTION), "");
 
         try {
@@ -294,7 +294,11 @@ public class InspectionActivity extends Activity {
             editor.commit();
 
             // 移動
-            Intent intent = new Intent(getApplication(), ResultActivity.class);
+            Intent intent = new Intent(this, ResultActivity.class);
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK  |
+                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+            );
             startActivity(intent);
         });
     }

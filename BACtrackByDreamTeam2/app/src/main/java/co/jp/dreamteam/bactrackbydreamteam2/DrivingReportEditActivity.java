@@ -289,24 +289,24 @@ public class DrivingReportEditActivity extends FragmentActivity {
             // 値セット
             driving_report_edit_txtDriverCode.setText(drivingReport.getDriver_code());
             driving_report_edit_txtCarNumber.setText(drivingReport.getCar_number());
-            if (!drivingReport.getDriving_start_ymd().equals("")) {
+            if (!drivingReport.getDriving_start_ymd().isEmpty()) {
                 String strDate = drivingReport.getDriving_start_ymd().substring(0, 4) +
                         "/" + drivingReport.getDriving_start_ymd().substring(4, 6) +
                         "/" + drivingReport.getDriving_start_ymd().substring(6, 8);
                 driving_report_edit_txtDrivingStartYmd.setText(strDate);
             }
-            if (!drivingReport.getDriving_start_hm().equals("")) {
+            if (!drivingReport.getDriving_start_hm().isEmpty()) {
                 String strTime = drivingReport.getDriving_start_hm().substring(0, 2) +
                         ":" + drivingReport.getDriving_start_hm().substring(2, 4);
                 driving_report_edit_txtDrivingStartHm.setText(strTime);
             }
-            if (!drivingReport.getDriving_end_ymd().equals("")) {
+            if (!drivingReport.getDriving_end_ymd().isEmpty()) {
                 String strDate = drivingReport.getDriving_end_ymd().substring(0, 4) +
                         "/" + drivingReport.getDriving_end_ymd().substring(4, 6) +
                         "/" + drivingReport.getDriving_end_ymd().substring(6, 8);
                 driving_report_edit_txtDrivingEndYmd.setText(strDate);
             }
-            if (!drivingReport.getDriving_end_hm().equals("")) {
+            if (!drivingReport.getDriving_end_hm().isEmpty()) {
                 String strTime = drivingReport.getDriving_end_hm().substring(0, 2) +
                         ":" + drivingReport.getDriving_end_hm().substring(2, 4);
                 driving_report_edit_txtDrivingEndHm.setText(strTime);
@@ -332,11 +332,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 driving_report_edit_txtFreeFld1.setText(drivingReport.getFree_fld1());
                 driving_report_edit_chkFreeFld1.setVisibility(View.INVISIBLE);
             } else {
-                if(drivingReport.getFree_fld1().equals("1")) {
-                    driving_report_edit_chkFreeFld1.setChecked(true);
-                } else {
-                    driving_report_edit_chkFreeFld1.setChecked(false);
-                }
+                driving_report_edit_chkFreeFld1.setChecked(drivingReport.getFree_fld1().equals("1"));
                 driving_report_edit_txtFreeFld1.setVisibility(View.INVISIBLE);
             }
             division = drivingReport.getFree_div2();
@@ -344,11 +340,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 driving_report_edit_txtFreeFld2.setText(drivingReport.getFree_fld2());
                 driving_report_edit_chkFreeFld2.setVisibility(View.INVISIBLE);
             } else {
-                if(drivingReport.getFree_fld2().equals("1")) {
-                    driving_report_edit_chkFreeFld2.setChecked(true);
-                } else {
-                    driving_report_edit_chkFreeFld2.setChecked(false);
-                }
+                driving_report_edit_chkFreeFld2.setChecked(drivingReport.getFree_fld2().equals("1"));
                 driving_report_edit_txtFreeFld2.setVisibility(View.INVISIBLE);
             }
             division = drivingReport.getFree_div3();
@@ -356,11 +348,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 driving_report_edit_txtFreeFld3.setText(drivingReport.getFree_fld3());
                 driving_report_edit_chkFreeFld3.setVisibility(View.INVISIBLE);
             } else {
-                if(drivingReport.getFree_fld3().equals("1")) {
-                    driving_report_edit_chkFreeFld3.setChecked(true);
-                } else {
-                    driving_report_edit_chkFreeFld3.setChecked(false);
-                }
+                driving_report_edit_chkFreeFld3.setChecked(drivingReport.getFree_fld3().equals("1"));
                 driving_report_edit_txtFreeFld3.setVisibility(View.INVISIBLE);
             }
             division = drivingReport.getFree_div4();
@@ -368,11 +356,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 driving_report_edit_txtFreeFld4.setText(drivingReport.getFree_fld4());
                 driving_report_edit_chkFreeFld4.setVisibility(View.INVISIBLE);
             } else {
-                if(drivingReport.getFree_fld4().equals("1")) {
-                    driving_report_edit_chkFreeFld4.setChecked(true);
-                } else {
-                    driving_report_edit_chkFreeFld4.setChecked(false);
-                }
+                driving_report_edit_chkFreeFld4.setChecked(drivingReport.getFree_fld4().equals("1"));
                 driving_report_edit_txtFreeFld4.setVisibility(View.INVISIBLE);
             }
             division = drivingReport.getFree_div5();
@@ -380,11 +364,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 driving_report_edit_txtFreeFld5.setText(drivingReport.getFree_fld5());
                 driving_report_edit_chkFreeFld5.setVisibility(View.INVISIBLE);
             } else {
-                if(drivingReport.getFree_fld5().equals("1")) {
-                    driving_report_edit_chkFreeFld5.setChecked(true);
-                } else {
-                    driving_report_edit_chkFreeFld5.setChecked(false);
-                }
+                driving_report_edit_chkFreeFld5.setChecked(drivingReport.getFree_fld5().equals("1"));
                 driving_report_edit_txtFreeFld5.setVisibility(View.INVISIBLE);
             }
             division = drivingReport.getFree_div6();
@@ -392,11 +372,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 driving_report_edit_txtFreeFld6.setText(drivingReport.getFree_fld6());
                 driving_report_edit_chkFreeFld6.setVisibility(View.INVISIBLE);
             } else {
-                if(drivingReport.getFree_fld6().equals("1")) {
-                    driving_report_edit_chkFreeFld6.setChecked(true);
-                } else {
-                    driving_report_edit_chkFreeFld6.setChecked(false);
-                }
+                driving_report_edit_chkFreeFld6.setChecked(drivingReport.getFree_fld6().equals("1"));
                 driving_report_edit_txtFreeFld6.setVisibility(View.INVISIBLE);
             }
             division = drivingReport.getFree_div7();
@@ -404,11 +380,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 driving_report_edit_txtFreeFld7.setText(drivingReport.getFree_fld7());
                 driving_report_edit_chkFreeFld7.setVisibility(View.INVISIBLE);
             } else {
-                if(drivingReport.getFree_fld7().equals("1")) {
-                    driving_report_edit_chkFreeFld7.setChecked(true);
-                } else {
-                    driving_report_edit_chkFreeFld7.setChecked(false);
-                }
+                driving_report_edit_chkFreeFld7.setChecked(drivingReport.getFree_fld7().equals("1"));
                 driving_report_edit_txtFreeFld7.setVisibility(View.INVISIBLE);
             }
             division = drivingReport.getFree_div8();
@@ -416,11 +388,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 driving_report_edit_txtFreeFld8.setText(drivingReport.getFree_fld8());
                 driving_report_edit_chkFreeFld8.setVisibility(View.INVISIBLE);
             } else {
-                if(drivingReport.getFree_fld8().equals("1")) {
-                    driving_report_edit_chkFreeFld8.setChecked(true);
-                } else {
-                    driving_report_edit_chkFreeFld8.setChecked(false);
-                }
+                driving_report_edit_chkFreeFld8.setChecked(drivingReport.getFree_fld8().equals("1"));
                 driving_report_edit_txtFreeFld8.setVisibility(View.INVISIBLE);
             }
 //202404 finish
@@ -677,7 +645,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
     };
 
     /**
-     * HTTPコネクションエラー
+     * HTTPConnectionError
      */
     private void errorHttp() {
         runOnUiThread(() -> {
@@ -893,6 +861,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
             task.addPostParam(getString(R.string.HTTP_PARAM_JSON_DATA), jsonData.toString());
 
             // タスクを開始
+            //noinspection deprecation
             task.execute();
         }
     }
@@ -963,19 +932,19 @@ public class DrivingReportEditActivity extends FragmentActivity {
     {
         String errorMessage = "";
 
-        if (String.valueOf(driving_report_edit_txtDriverCode.getText()).equals(""))
+        if (String.valueOf(driving_report_edit_txtDriverCode.getText()).isEmpty())
         {
             errorMessage = getString(R.string.TEXT_ERROR_DRIVER_CODE);
         }
-        else if (String.valueOf(driving_report_edit_txtCarNumber.getText()).equals(""))
+        else if (String.valueOf(driving_report_edit_txtCarNumber.getText()).isEmpty())
         {
             errorMessage = getString(R.string.TEXT_ERROR_CAR_NUMBER);
         }
-        else if (String.valueOf(driving_report_edit_txtDrivingStartYmd.getText()).equals(""))
+        else if (String.valueOf(driving_report_edit_txtDrivingStartYmd.getText()).isEmpty())
         {
             errorMessage = getString(R.string.TEXT_ERROR_START_YMD);
         }
-        else if (String.valueOf(driving_report_edit_txtDrivingStartHm.getText()).equals(""))
+        else if (String.valueOf(driving_report_edit_txtDrivingStartHm.getText()).isEmpty())
         {
             errorMessage = getString(R.string.TEXT_ERROR_START_HM);
         }
@@ -1017,48 +986,48 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 errorMessage = getString(R.string.TEXT_ERROR_END_KM_MAX_LENGTH);
             }
 
-            if (errorMessage.equals("")) {
-                if (!String.valueOf(driving_report_edit_txtDrivingStartYmd.getText()).equals("")) {
+            if (errorMessage.isEmpty()) {
+                if (!String.valueOf(driving_report_edit_txtDrivingStartYmd.getText()).isEmpty()) {
                     if (!isValidDate(String.valueOf(driving_report_edit_txtDrivingStartYmd.getText()))) {
                         errorMessage = getString(R.string.TEXT_ERROR_START_YMD_INVALID);
                     }
                 }
             }
 
-            if (errorMessage.equals("")) {
-                if (!String.valueOf(driving_report_edit_txtDrivingStartHm.getText()).equals("")) {
+            if (errorMessage.isEmpty()) {
+                if (!String.valueOf(driving_report_edit_txtDrivingStartHm.getText()).isEmpty()) {
                     if (!isValidTime(String.valueOf(driving_report_edit_txtDrivingStartHm.getText()))) {
                         errorMessage = getString(R.string.TEXT_ERROR_START_HM_INVALID);
                     }
                 }
             }
 
-            if (errorMessage.equals("")) {
-                if (!String.valueOf(driving_report_edit_txtDrivingEndYmd.getText()).equals("")) {
+            if (errorMessage.isEmpty()) {
+                if (!String.valueOf(driving_report_edit_txtDrivingEndYmd.getText()).isEmpty()) {
                     if (!isValidDate(String.valueOf(driving_report_edit_txtDrivingEndYmd.getText()))) {
                         errorMessage = getString(R.string.TEXT_ERROR_END_YMD_INVALID);
                     }
                 }
             }
 
-            if (errorMessage.equals("")) {
-                if (!String.valueOf(driving_report_edit_txtDrivingEndHm.getText()).equals("")) {
+            if (errorMessage.isEmpty()) {
+                if (!String.valueOf(driving_report_edit_txtDrivingEndHm.getText()).isEmpty()) {
                     if (!isValidTime(String.valueOf(driving_report_edit_txtDrivingEndHm.getText()))) {
                         errorMessage = getString(R.string.TEXT_ERROR_END_HM_INVALID);
                     }
                 }
             }
 
-            if (errorMessage.equals("")) {
-                if (!String.valueOf(driving_report_edit_txtDrivingStartKm.getText()).equals("")) {
+            if (errorMessage.isEmpty()) {
+                if (!String.valueOf(driving_report_edit_txtDrivingStartKm.getText()).isEmpty()) {
                     if (!isNumeric(String.valueOf(driving_report_edit_txtDrivingStartKm.getText()))) {
                         errorMessage = getString(R.string.TEXT_ERROR_START_KM_INVALID);
                     }
                 }
             }
 
-            if (errorMessage.equals("")) {
-                if (!String.valueOf(driving_report_edit_txtDrivingEndKm.getText()).equals("")) {
+            if (errorMessage.isEmpty()) {
+                if (!String.valueOf(driving_report_edit_txtDrivingEndKm.getText()).isEmpty()) {
                     if (!isNumeric(String.valueOf(driving_report_edit_txtDrivingEndKm.getText()))) {
                         errorMessage = getString(R.string.TEXT_ERROR_END_KM_INVALID);
                     }
@@ -1067,24 +1036,24 @@ public class DrivingReportEditActivity extends FragmentActivity {
 
             String st = String.valueOf(driving_report_edit_txtDrivingStartYmd.getText());
             String ed = String.valueOf(driving_report_edit_txtDrivingEndYmd.getText());
-            if (!st.equals("") && !ed.equals("")) {
+            if (!st.isEmpty() && !ed.isEmpty()) {
                 st = st.replace(" ", "0");
                 st = st.replace("/", "");
                 ed = ed.replace(" ", "0");
                 ed = ed.replace("/", "");
-                if (errorMessage.equals("")) {
+                if (errorMessage.isEmpty()) {
                     if (Integer.parseInt(ed) < Integer.parseInt(st)) {
                         errorMessage = getString(R.string.TEXT_ERROR_YMD_INVALID);
                     }
                 }
             }
 
-            if (errorMessage.equals("")) {
-                if (!st.equals("") && !ed.equals("")) {
+            if (errorMessage.isEmpty()) {
+                if (!st.isEmpty() && !ed.isEmpty()) {
                     if (Integer.parseInt(ed) == Integer.parseInt(st)) {
                         st = String.valueOf(driving_report_edit_txtDrivingStartHm.getText());
                         ed = String.valueOf(driving_report_edit_txtDrivingEndHm.getText());
-                        if (!st.equals("") && !ed.equals("")) {
+                        if (!st.isEmpty() && !ed.isEmpty()) {
                             st = st.replace(" ", "0");
                             st = st.replace(":", "");
                             ed = ed.replace(" ", "0");
@@ -1097,19 +1066,19 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 }
             }
 
-            if (errorMessage.equals("")) {
+            if (errorMessage.isEmpty()) {
                 st = String.valueOf(driving_report_edit_txtDrivingStartKm.getText());
                 ed = String.valueOf(driving_report_edit_txtDrivingEndKm.getText());
-                if (!st.equals("") && !ed.equals("")) {
+                if (!st.isEmpty() && !ed.isEmpty()) {
                     if (Integer.parseInt(ed) < Integer.parseInt(st)) {
                         errorMessage = getString(R.string.TEXT_ERROR_KM_INVALID);
                     }
                 }
             }
 //2020404 start
-            String title = "";
-            String req = "";
-            String div = "";
+            String title;
+            String req;
+            String div;
             if (drivingReport == null) {
                 title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE1), "");
                 req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE1), "0");
@@ -1119,8 +1088,8 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 req = drivingReport.getFree_req1();
                 div = drivingReport.getFree_div1();
             }
-            if (errorMessage.equals("")) {
-                if (!title.equals("") && req.equals("1") ) {
+            if (errorMessage.isEmpty()) {
+                if (!title.isEmpty() && req.equals("1") ) {
                     if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld1.getText())) == 0) ||
                         (div.equals("1") && !driving_report_edit_chkFreeFld1.isChecked()))
                     {
@@ -1128,7 +1097,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     }
                 }
             }
-            if (errorMessage.equals("")) {
+            if (errorMessage.isEmpty()) {
                 if (drivingReport == null) {
                     title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE2), "");
                     req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE2), "0");
@@ -1138,7 +1107,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     req = drivingReport.getFree_req2();
                     div = drivingReport.getFree_div2();
                 }
-                if (!title.equals("") && req.equals("1")) {
+                if (!title.isEmpty() && req.equals("1")) {
                     if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld2.getText())) == 0) ||
                             (div.equals("1") && !driving_report_edit_chkFreeFld2.isChecked()))
                     {
@@ -1146,7 +1115,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     }
                 }
             }
-            if (errorMessage.equals("")) {
+            if (errorMessage.isEmpty()) {
                 if (drivingReport == null) {
                     title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE3), "");
                     req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE3), "0");
@@ -1156,7 +1125,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     req = drivingReport.getFree_req3();
                     div = drivingReport.getFree_div3();
                 }
-                if (!title.equals("") && req.equals("1")) {
+                if (!title.isEmpty() && req.equals("1")) {
                     if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld3.getText())) == 0) ||
                             (div.equals("1") && !driving_report_edit_chkFreeFld3.isChecked()))
                     {
@@ -1164,7 +1133,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     }
                 }
             }
-            if (errorMessage.equals("")) {
+            if (errorMessage.isEmpty()) {
                 if (drivingReport == null) {
                     title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE4), "");
                     req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE4), "0");
@@ -1174,7 +1143,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     req = drivingReport.getFree_req4();
                     div = drivingReport.getFree_div4();
                 }
-                if (!title.equals("") && req.equals("1")) {
+                if (!title.isEmpty() && req.equals("1")) {
                     if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld4.getText())) == 0) ||
                             (div.equals("1") && !driving_report_edit_chkFreeFld4.isChecked()))
                     {
@@ -1182,7 +1151,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     }
                 }
             }
-            if (errorMessage.equals("")) {
+            if (errorMessage.isEmpty()) {
                 if (drivingReport == null) {
                     title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE5), "");
                     req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE5), "0");
@@ -1192,7 +1161,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     req = drivingReport.getFree_req5();
                     div = drivingReport.getFree_div5();
                 }
-                if (!title.equals("") && req.equals("1")) {
+                if (!title.isEmpty() && req.equals("1")) {
                     if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld5.getText())) == 0) ||
                             (div.equals("1") && !driving_report_edit_chkFreeFld5.isChecked()))
                     {
@@ -1200,7 +1169,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     }
                 }
             }
-            if (errorMessage.equals("")) {
+            if (errorMessage.isEmpty()) {
                 if (drivingReport == null) {
                     title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE6), "");
                     req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE6), "0");
@@ -1210,7 +1179,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     req = drivingReport.getFree_req6();
                     div = drivingReport.getFree_div6();
                 }
-                if (!title.equals("") && req.equals("1")) {
+                if (!title.isEmpty() && req.equals("1")) {
                     if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld6.getText())) == 0) ||
                             (div.equals("1") && !driving_report_edit_chkFreeFld6.isChecked()))
                     {
@@ -1218,7 +1187,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     }
                 }
             }
-            if (errorMessage.equals("")) {
+            if (errorMessage.isEmpty()) {
                 if (drivingReport == null) {
                     title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE7), "");
                     req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE7), "0");
@@ -1228,7 +1197,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     req = drivingReport.getFree_req7();
                     div = drivingReport.getFree_div7();
                 }
-                if (!title.equals("") && req.equals("1")) {
+                if (!title.isEmpty() && req.equals("1")) {
                     if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld7.getText())) == 0) ||
                             (div.equals("1") && !driving_report_edit_chkFreeFld7.isChecked()))
                     {
@@ -1236,7 +1205,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     }
                 }
             }
-            if (errorMessage.equals("")) {
+            if (errorMessage.isEmpty()) {
                 if (drivingReport == null) {
                     title = pref.getString(getString(R.string.PREF_KEY_FREE_TITLE8), "");
                     req = pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE8), "0");
@@ -1246,7 +1215,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
                     req = drivingReport.getFree_req8();
                     div = drivingReport.getFree_div8();
                 }
-                if (!title.equals("") && req.equals("1")) {
+                if (!title.isEmpty() && req.equals("1")) {
                     if ((div.equals("0") && getByteCount(String.valueOf(driving_report_edit_txtFreeFld8.getText())) == 0) ||
                             (div.equals("1") && !driving_report_edit_chkFreeFld8.isChecked()))
                     {
@@ -1257,7 +1226,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
         }
 //2020404 finish
 
-        if (!errorMessage.equals("")) {
+        if (!errorMessage.isEmpty()) {
             AlertDialog.Builder alertDialog = new AlertDialog.Builder(DrivingReportEditActivity.this);
             alertDialog.setTitle(getString(R.string.ALERT_TITLE_ERROR));
 
@@ -1310,21 +1279,21 @@ public class DrivingReportEditActivity extends FragmentActivity {
             drivingReport.setCompany_code(pref.getString(getString(R.string.PREF_KEY_COMPANY), ""));
             drivingReport.setDriver_code(String.valueOf(driving_report_edit_txtDriverCode.getText()));
             drivingReport.setCar_number(String.valueOf(driving_report_edit_txtCarNumber.getText()));
-            String strDrivingStartYmd = String.valueOf(driving_report_edit_txtDrivingStartYmd.getText()).replaceAll("/", "");
+            String strDrivingStartYmd = String.valueOf(driving_report_edit_txtDrivingStartYmd.getText()).replace("/", "");
             drivingReport.setDriving_start_ymd(strDrivingStartYmd);
-            String strDrivingStartHm = String.valueOf(driving_report_edit_txtDrivingStartHm.getText()).replaceAll(":", "");
+            String strDrivingStartHm = String.valueOf(driving_report_edit_txtDrivingStartHm.getText()).replace(":", "");
             drivingReport.setDriving_start_hm(strDrivingStartHm);
-            String strDrivingEndYmd = String.valueOf(driving_report_edit_txtDrivingEndYmd.getText()).replaceAll("/", "");
+            String strDrivingEndYmd = String.valueOf(driving_report_edit_txtDrivingEndYmd.getText()).replace("/", "");
             drivingReport.setDriving_end_ymd(strDrivingEndYmd);
-            String strDrivingEndHm = String.valueOf(driving_report_edit_txtDrivingEndHm.getText()).replaceAll(":", "");
+            String strDrivingEndHm = String.valueOf(driving_report_edit_txtDrivingEndHm.getText()).replace(":", "");
             drivingReport.setDriving_end_hm(strDrivingEndHm);
-            String strDrivingStartKm = String.valueOf(driving_report_edit_txtDrivingStartKm.getText()).replaceAll(",", "");
+            String strDrivingStartKm = String.valueOf(driving_report_edit_txtDrivingStartKm.getText()).replace(",", "");
             if (strDrivingStartKm.isEmpty()) {
                 drivingReport.setDriving_start_km(0D);
             } else {
                 drivingReport.setDriving_start_km(Double.valueOf(strDrivingStartKm));
             }
-            String strDrivingEndKm = String.valueOf(driving_report_edit_txtDrivingEndKm.getText()).replaceAll(",", "");
+            String strDrivingEndKm = String.valueOf(driving_report_edit_txtDrivingEndKm.getText()).replace(",", "");
             if (strDrivingEndKm.isEmpty()) {
                 drivingReport.setDriving_end_km(0D);
             } else {
@@ -1345,7 +1314,7 @@ public class DrivingReportEditActivity extends FragmentActivity {
             drivingReport.setFree_title7(String.valueOf(driving_report_edit_lblFreeTitle7.getText()));
             drivingReport.setFree_title8(String.valueOf(driving_report_edit_lblFreeTitle8.getText()));
 
-            String div = "";
+            String div;
             if (newrecord) {
                 div = pref.getString(getString(R.string.PREF_KEY_FREE_DIVISION1), "0");
             } else {
@@ -1478,8 +1447,6 @@ public class DrivingReportEditActivity extends FragmentActivity {
                 drivingReport.setFree_req6(pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE6), "0"));
                 drivingReport.setFree_req7(pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE7), "0"));
                 drivingReport.setFree_req8(pref.getString(getString(R.string.PREF_KEY_FREE_REQUIRE8), "0"));
-            } else {
-
             }
 //202404 finish
             realm.insertOrUpdate(drivingReport);

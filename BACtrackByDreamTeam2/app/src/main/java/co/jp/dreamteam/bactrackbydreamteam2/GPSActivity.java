@@ -174,7 +174,7 @@ public class GPSActivity extends Activity implements LocationListener {
         // 緯度経度を住所に変換
         String strAddress = getAddressFromPoint(dblLatitude, dblLongitude);
 
-        if (strAddress == null || strAddress.equals("")) {
+        if (strAddress == null || strAddress.isEmpty()) {
             return;
         }
 
@@ -214,7 +214,8 @@ public class GPSActivity extends Activity implements LocationListener {
             List<Address> addressList = geocoder.getFromLocation(latitude, longitude, 5);
 
             if (addressList != null && !addressList.isEmpty()) {
-                Address address = addressList.get(0);
+                Address address;
+                address = addressList.get(0);
 
                 StringBuilder sb = new StringBuilder();
 
@@ -241,7 +242,7 @@ public class GPSActivity extends Activity implements LocationListener {
                 addressValue = sb.toString();
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            //e.printStackTrace();
         }
         return addressValue;
     }

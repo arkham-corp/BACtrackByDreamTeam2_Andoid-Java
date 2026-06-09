@@ -23,6 +23,7 @@ public class ResultActivity extends Activity {
     private long transmission_id = 0;
     public static final double ALCOHOL_REMOVAL_RATE = 0.015;
     SharedPreferences pref;
+    SharedPreferences.Editor editor;
     Button btnFinish;
     TextView textViewSendingMessage;
     TextView textViewMessage;
@@ -120,13 +121,32 @@ public class ResultActivity extends Activity {
         String b = pref.getString(getString(R.string.PREF_KEY_MENU_SEND_LIST_ENABLED), "0");
         String c = pref.getString(getString(R.string.PREF_KEY_MENU_REMINDER_ENABLED), "0");
 
-        Intent intent = new Intent(this, MainActivity.class);
         if (a.equals("1") ||  b.equals("1") || c.equals("1") )
         {
-            intent = new Intent(getApplication(), MenuActivity.class);
+            // 保存値クリア
+            editor = pref.edit();
+            editor.remove(getString(R.string.PREF_KEY_ADDRESS));
+            editor.remove(getString(R.string.PREF_KEY_LAT));
+            editor.remove(getString(R.string.PREF_KEY_LON));
+            editor.remove(getString(R.string.PREF_KEY_MEASUREMENT));
+            editor.remove(getString(R.string.PREF_KEY_ALCOHOL_VALUE_DIV));
+            editor.remove(getString(R.string.PREF_KEY_PHOTO));
+            editor.remove(getString(R.string.PREF_KEY_INSPECTION_TIME));
+            editor.remove(getString(R.string.PREF_KEY_BACTRACK_ID));
+            editor.commit();
+
+            Intent intent = new Intent(this, MenuActivity.class);
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
+            startActivity(intent);
         }
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        startActivity(intent);
+        else
+        {
+            Intent intent = new Intent(this, MainActivity.class);
+            startActivity(intent);
+        }
     };
 
     /**
@@ -194,7 +214,7 @@ public class ResultActivity extends Activity {
     }
 
     /**
-     * HTTPコネクションエラー
+     * HTTPConnectionError
      */
     private void errorHttp() {
         runOnUiThread(() -> {
@@ -311,6 +331,7 @@ public class ResultActivity extends Activity {
         task.addPostParam(getString(R.string.HTTP_PARAM_APP_ID), "Android");
 
         // タスクを開始
+        //noinspection deprecation
         task.execute();
     }
 

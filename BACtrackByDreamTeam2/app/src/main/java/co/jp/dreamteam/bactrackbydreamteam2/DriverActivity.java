@@ -141,6 +141,7 @@ public class DriverActivity extends Activity {
             task.addPostParam(getString(R.string.HTTP_PARAM_DRIVER_CODE), editTextDriver.getText().toString());
 
             // タスクを開始
+            //noinspection deprecation
             task.execute();
 
         } else {

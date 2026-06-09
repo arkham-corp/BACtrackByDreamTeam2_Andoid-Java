@@ -123,13 +123,13 @@ public class TransmissionContentActivity extends FragmentActivity {
         if (alcoholResult != null) {
             // 値セット
             transmission_content_lblInspectionTime.setText(alcoholResult.getInspection_time());
-            if (!alcoholResult.getInspection_ymd().equals("")) {
+            if (!alcoholResult.getInspection_ymd().isEmpty()) {
                 String strDate = alcoholResult.getInspection_ymd().substring(0, 4) +
                         "/" + alcoholResult.getInspection_ymd().substring(4, 6) +
                         "/" + alcoholResult.getInspection_ymd().substring(6, 8);
                 transmission_content_lblInspectionYmd.setText(strDate);
             }
-            if (!alcoholResult.getInspection_hm().equals("")) {
+            if (!alcoholResult.getInspection_hm().isEmpty()) {
                 String strTime = alcoholResult.getInspection_hm().substring(0, 2) +
                         ":" + alcoholResult.getInspection_hm().substring(2, 4);
                 transmission_content_lblInspectionHm.setText(strTime);
@@ -140,7 +140,7 @@ public class TransmissionContentActivity extends FragmentActivity {
             transmission_content_lblInspectionLat.setText(alcoholResult.getLocation_lat());
             transmission_content_lblInspectionLong.setText(alcoholResult.getLocation_long());
 
-            if (alcoholResult.getDriving_div().equals("")) {
+            if (alcoholResult.getDriving_div().isEmpty()) {
                 transmission_content_lblDrivingDiv.setText("");
             } else if (alcoholResult.getDriving_div().equals("0")) {
                 transmission_content_lblDrivingDiv.setText(getString(R.string.TEXT_DRIVING_DIV_0));
@@ -309,7 +309,7 @@ public class TransmissionContentActivity extends FragmentActivity {
     }
 
     /**
-     * HTTPコネクションエラー
+     * HTTPConnectionError
      */
     private void errorHttp(final String response) {
         runOnUiThread(() -> {
@@ -396,7 +396,7 @@ public class TransmissionContentActivity extends FragmentActivity {
         // 画像取得
         byte[] photoByte = null;
         String strBitmap = pref.getString(getString(R.string.PREF_KEY_PHOTO), "");
-        if (!strBitmap.equals("")) {
+        if (!strBitmap.isEmpty()) {
             photoByte = Base64.decode(strBitmap, Base64.DEFAULT);
         }
 
@@ -419,6 +419,7 @@ public class TransmissionContentActivity extends FragmentActivity {
         task.addPostParam(getString(R.string.HTTP_PARAM_APP_ID), "Android");
 
         // タスクを開始
+        //noinspection deprecation
         task.execute();
     }
     private void SaveData(String flg) {

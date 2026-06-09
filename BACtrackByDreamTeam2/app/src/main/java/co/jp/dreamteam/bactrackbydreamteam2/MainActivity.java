@@ -168,6 +168,7 @@ public class MainActivity extends Activity {
         }
     }
 
+    @SuppressWarnings("deprecation")
     public void UpdateCheck() {
         AppUpdateManager appUpdateManager = AppUpdateManagerFactory.create(this);
 
@@ -210,6 +211,19 @@ public class MainActivity extends Activity {
     OnClickListener btnDecisionClicked = new OnClickListener() {
         @Override
         public void onClick(View v) {
+
+            // 保存値クリア
+            editor = pref.edit();
+            editor.remove(getString(R.string.PREF_KEY_ADDRESS));
+            editor.remove(getString(R.string.PREF_KEY_LAT));
+            editor.remove(getString(R.string.PREF_KEY_LON));
+            editor.remove(getString(R.string.PREF_KEY_MEASUREMENT));
+            editor.remove(getString(R.string.PREF_KEY_ALCOHOL_VALUE_DIV));
+            editor.remove(getString(R.string.PREF_KEY_PHOTO));
+            editor.remove(getString(R.string.PREF_KEY_INSPECTION_TIME));
+            editor.remove(getString(R.string.PREF_KEY_BACTRACK_ID));
+            editor.commit();
+
             main_btnDecision.setEnabled(false);
             Intent intent = new Intent(getApplication(), CompanyActivity.class);
             startActivity(intent);
