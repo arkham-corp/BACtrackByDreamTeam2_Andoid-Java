@@ -129,6 +129,7 @@
     <string name="BTN_DETAIL">明細</string>
     <string name="BTN_DELETE">削除</string>
     <string name="BTN_SELECT">選択</string>
+    <string name="BTN_MENU">メニュー</string>
     <string name="TEXT_COLON">：</string>
     <string name="TEXT_DUMMY"> </string>
     <string name="TEXT_COMPANY">会社コード</string>

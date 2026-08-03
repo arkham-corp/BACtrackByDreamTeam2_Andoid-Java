@@ -25,6 +25,7 @@ public class ResultActivity extends Activity {
     SharedPreferences pref;
     SharedPreferences.Editor editor;
     Button btnFinish;
+    Button btnMoveMenu;
     TextView textViewSendingMessage;
     TextView textViewMessage;
     TextView textViewTitle;
@@ -95,6 +96,23 @@ public class ResultActivity extends Activity {
         this.btnFinish = this.findViewById(R.id.result_btnFinish);
         btnFinish.setOnClickListener(btnFinishClicked);
 
+        // メニューボタン
+        this.btnMoveMenu = this.findViewById(R.id.result_btnMoveMenu);
+        btnMoveMenu.setOnClickListener(btnMoveMenuClicked);
+
+        String a = pref.getString(getString(R.string.PREF_KEY_MENU_DRIVING_REPORT_ENABLED), "0");
+        String b = pref.getString(getString(R.string.PREF_KEY_MENU_SEND_LIST_ENABLED), "0");
+        String c = pref.getString(getString(R.string.PREF_KEY_MENU_REMINDER_ENABLED), "0");
+
+        if (a.equals("1") ||  b.equals("1") || c.equals("1") )
+        {
+            btnMoveMenu.setVisibility(View.VISIBLE);
+        }
+        else
+        {
+            btnMoveMenu.setVisibility(View.GONE);
+        }
+
         pref = getSharedPreferences(getString(R.string.PREF_GLOBAL), Activity.MODE_PRIVATE);
         String status = pref.getString(getString(R.string.PREF_KEY_STATUS), "0");
         if (status.equals("1")) {
@@ -116,35 +134,51 @@ public class ResultActivity extends Activity {
     }
 
     View.OnClickListener btnFinishClicked = v -> {
+
+        // 保存値クリア
+        editor = pref.edit();
+        editor.remove(getString(R.string.PREF_KEY_ADDRESS));
+        editor.remove(getString(R.string.PREF_KEY_LAT));
+        editor.remove(getString(R.string.PREF_KEY_LON));
+        editor.remove(getString(R.string.PREF_KEY_MEASUREMENT));
+        editor.remove(getString(R.string.PREF_KEY_ALCOHOL_VALUE_DIV));
+        editor.remove(getString(R.string.PREF_KEY_PHOTO));
+        editor.remove(getString(R.string.PREF_KEY_INSPECTION_TIME));
+        editor.remove(getString(R.string.PREF_KEY_BACTRACK_ID));
+        editor.commit();
+
+        // 全アクティビティを閉じる
         finishAffinity();
+    };
+
+    View.OnClickListener btnMoveMenuClicked = v -> {
+
+        // 保存値クリア
+        editor = pref.edit();
+        editor.remove(getString(R.string.PREF_KEY_ADDRESS));
+        editor.remove(getString(R.string.PREF_KEY_LAT));
+        editor.remove(getString(R.string.PREF_KEY_LON));
+        editor.remove(getString(R.string.PREF_KEY_MEASUREMENT));
+        editor.remove(getString(R.string.PREF_KEY_ALCOHOL_VALUE_DIV));
+        editor.remove(getString(R.string.PREF_KEY_PHOTO));
+        editor.remove(getString(R.string.PREF_KEY_INSPECTION_TIME));
+        editor.remove(getString(R.string.PREF_KEY_BACTRACK_ID));
+        editor.commit();
+
         String a = pref.getString(getString(R.string.PREF_KEY_MENU_DRIVING_REPORT_ENABLED), "0");
         String b = pref.getString(getString(R.string.PREF_KEY_MENU_SEND_LIST_ENABLED), "0");
         String c = pref.getString(getString(R.string.PREF_KEY_MENU_REMINDER_ENABLED), "0");
 
+        // 全アクティビティを閉じる
+        finishAffinity();
+
         if (a.equals("1") ||  b.equals("1") || c.equals("1") )
         {
-            // 保存値クリア
-            editor = pref.edit();
-            editor.remove(getString(R.string.PREF_KEY_ADDRESS));
-            editor.remove(getString(R.string.PREF_KEY_LAT));
-            editor.remove(getString(R.string.PREF_KEY_LON));
-            editor.remove(getString(R.string.PREF_KEY_MEASUREMENT));
-            editor.remove(getString(R.string.PREF_KEY_ALCOHOL_VALUE_DIV));
-            editor.remove(getString(R.string.PREF_KEY_PHOTO));
-            editor.remove(getString(R.string.PREF_KEY_INSPECTION_TIME));
-            editor.remove(getString(R.string.PREF_KEY_BACTRACK_ID));
-            editor.commit();
-
             Intent intent = new Intent(this, MenuActivity.class);
             intent.addFlags(
                     Intent.FLAG_ACTIVITY_CLEAR_TOP |
-                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+                            Intent.FLAG_ACTIVITY_SINGLE_TOP
             );
-            startActivity(intent);
-        }
-        else
-        {
-            Intent intent = new Intent(this, MainActivity.class);
             startActivity(intent);
         }
     };
