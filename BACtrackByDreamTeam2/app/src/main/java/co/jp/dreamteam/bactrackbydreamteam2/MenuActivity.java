@@ -21,6 +21,7 @@ public class MenuActivity extends Activity {
     private Button menu_btnDrivingReport;
     private Button menu_btnSendList;
     private Button menu_btnReminder;
+    private Button menu_btnExit;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,16 +39,19 @@ public class MenuActivity extends Activity {
         Space menu_spaceDrivingReport;
         Space menu_spaceSendList;
         Space menu_spaceReminder;
+        Space menu_spaceExit;
 
         menu_spaceDrivingReport = this.findViewById(R.id.menu_spaceDrivingReport);
         menu_spaceSendList = this.findViewById(R.id.menu_spaceSendList);
         menu_spaceReminder = this.findViewById(R.id.menu_spaceReminder);
+        menu_spaceExit = this.findViewById(R.id.menu_spaceExit);
 
         // ボタン参照
         menu_btnInspection = this.findViewById(R.id.menu_btnInspection);
         menu_btnDrivingReport = this.findViewById(R.id.menu_btnDrivingReport);
         menu_btnSendList = this.findViewById(R.id.menu_btnSendList);
         menu_btnReminder = this.findViewById(R.id.menu_btnReminder);
+        menu_btnExit = this.findViewById(R.id.menu_btnExit);
 
         // ボタン設定
         menu_btnInspection.setOnClickListener(btnInspectionClicked);
@@ -71,6 +75,13 @@ public class MenuActivity extends Activity {
         } else {
             menu_spaceReminder.setVisibility(View.INVISIBLE);
             menu_btnReminder.setVisibility(View.INVISIBLE);
+        }
+
+        if (app_roll_call_enabled.equals("1") || app_send_list_enabled.equals("1") || app_reminder_enabled.equals("1")) {
+            menu_btnExit.setOnClickListener(btnExitClicked);
+        } else {
+            menu_spaceExit.setVisibility(View.INVISIBLE);
+            menu_btnExit.setVisibility(View.INVISIBLE);
         }
 
         // ★ 未許可の権限があればまとめてリクエスト
@@ -114,6 +125,15 @@ public class MenuActivity extends Activity {
             menu_btnReminder.setEnabled(false);
             Intent intent = new Intent(getApplication(), ReminderActivity.class);
             startActivity(intent);
+        }
+    };
+
+    View.OnClickListener btnExitClicked = new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            menu_btnExit.setEnabled(false);
+            // 全アクティビティを閉じる
+            finishAffinity();
         }
     };
 

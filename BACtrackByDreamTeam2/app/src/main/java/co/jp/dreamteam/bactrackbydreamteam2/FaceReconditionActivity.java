@@ -63,12 +63,15 @@ public class FaceReconditionActivity extends Activity {
         company_code = pref.getString(getString(R.string.PREF_KEY_COMPANY), "");
         editTextDriver.setText(pref.getString(getString(R.string.PREF_KEY_DRIVER), ""));
 
+        //フラッシュ用
+        View mFlashView = findViewById(R.id.face_flashView);
         // ★ TextureView の取得
-        TextureView mTextureView = findViewById(R.id.textureView);
+        TextureView mTextureView = findViewById(R.id.face_textureView);
 
         // ★ cameraHelper は1回だけ生成（重複生成を削除）
         cameraHelper = new CameraHelper(
                 this,
+                mFlashView,
                 mTextureView,
                 new CameraHelper.CameraCallback() {
                     @Override

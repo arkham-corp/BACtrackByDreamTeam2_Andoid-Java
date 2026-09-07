@@ -123,6 +123,7 @@
     <string name="BTN_MENU_DRIVING_REPORT">運転日報</string>
     <string name="BTN_MENU_SEND_LIST">送信一覧</string>
     <string name="BTN_MENU_REMINDER">リマインダー</string>
+    <string name="BTN_MENU_EXIT">終了</string>
     <string name="BTN_GPS_CUT">位置情報省略</string>
     <string name="BTN_SEND">送信</string>
     <string name="BTN_FINISH">終了</string>

@@ -43,6 +43,8 @@ public class InspectionActivity extends Activity {
     final String apiKey = "e10582efcaf64f7d90d947c2899b43";
     BluetoothAdapter mBtAdapter;
     private CameraHelper cameraHelper;
+    private int mBlowProgress = 0;
+    private boolean mSavePhoto = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,11 +56,14 @@ public class InspectionActivity extends Activity {
         editor.putString(getString(R.string.PREF_KEY_FIRST_CONNECTION), "");
         editor.commit();
 
+        //フラッシュ用
+        View mFlashView = findViewById(R.id.flashView);
         //表示するテクスチャー
         TextureView mTextureView = findViewById(R.id.textureView);
 
         cameraHelper = new CameraHelper(
                 this,
+                mFlashView,
                 mTextureView,
                 new CameraHelper.CameraCallback() {
                     @Override
@@ -387,6 +392,9 @@ public class InspectionActivity extends Activity {
         @Override
         public void BACtrackStart() {
             Log.d(TAG, "BACtrackStart");
+            runOnUiThread(() -> progressBar.setVisibility(View.VISIBLE));
+            mSavePhoto = false;
+            mBlowProgress = 0;
             setProgressValue(0);
             runOnUiThread(() -> progressBar.setMax(100));
             setStatus(R.string.TEXT_BLOW_NOW);
@@ -395,16 +403,31 @@ public class InspectionActivity extends Activity {
         @Override
         public void BACtrackBlow(float breathVolumeRemaining) {
 
-            cameraHelper.savePhoto(
-                    getString(R.string.PREF_GLOBAL),
-                    getString(R.string.PREF_KEY_PHOTO)
-            );
-            //SavePhoto();
+            if (!mSavePhoto)
+            {
+                mSavePhoto = true;
+
+                cameraHelper.savePhoto(
+                        getString(R.string.PREF_GLOBAL),
+                        getString(R.string.PREF_KEY_PHOTO)
+                );
+            }
 
             int progress = 100 - (int)(100.0 * breathVolumeRemaining);
-            String str = String.format(Locale.JAPAN,"%s　%d ％" ,getString(R.string.TEXT_KEEP_BLOWING), progress);
+
+            if (mBlowProgress < 100) {
+                mBlowProgress = Math.min(progress, 100);
+            }
+
+            String str = String.format(
+                    Locale.JAPAN,
+                    "%s　%d ％",
+                    getString(R.string.TEXT_KEEP_BLOWING),
+                    mBlowProgress
+            );
+
             setStatus(str);
-            setProgressValue(progress);
+            setProgressValue(mBlowProgress);
         }
 
         @Override

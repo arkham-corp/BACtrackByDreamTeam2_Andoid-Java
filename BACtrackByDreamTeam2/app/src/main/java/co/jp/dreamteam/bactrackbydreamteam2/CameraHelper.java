@@ -6,6 +6,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.PointF;
 import android.graphics.RectF;
@@ -15,6 +16,8 @@ import android.util.Base64;
 import android.util.Log;
 import android.view.Surface;
 import android.view.TextureView;
+import android.view.View;
+import android.view.WindowManager;
 
 import androidx.core.app.ActivityCompat;
 import androidx.annotation.NonNull;
@@ -34,9 +37,11 @@ public class CameraHelper {
     }
 
     private final Activity activity;
+    private final View flashView;
     private final TextureView textureView;
     private final CameraCallback callback;
     private final int permissionRequestCode;
+    private float originalScreenBrightness = -1f;
 
     private CameraDevice mCameraDevice;
     private CameraCaptureSession mCaptureSession;
@@ -47,13 +52,16 @@ public class CameraHelper {
     private Runnable pendingAction = null;
 
     public CameraHelper(Activity activity,
+                        View flashView,
                         TextureView textureView,
                         CameraCallback callback,
                         int permissionRequestCode) {
         this.activity = activity;
+        this.flashView = flashView;
         this.textureView = textureView;
         this.callback = callback;
         this.permissionRequestCode = permissionRequestCode;
+        originalScreenBrightness = -1f;
     }
 
     // ── 公開メソッド ──────────────────────────────────────────────────
@@ -97,35 +105,167 @@ public class CameraHelper {
         }
     }
 
+    /**
+     * 画面輝度を一時的に最大にする
+     */
+    private void setMaxScreenBrightness() {
+        WindowManager.LayoutParams lp = activity.getWindow().getAttributes();
+
+        // 現在の輝度を保存
+        originalScreenBrightness = lp.screenBrightness;
+
+        // 最大輝度
+        lp.screenBrightness = 1.0f;
+
+        activity.getWindow().setAttributes(lp);
+    }
+
+    /**
+     * 元の画面輝度に戻す
+     */
+    private void restoreScreenBrightness() {
+        WindowManager.LayoutParams lp = activity.getWindow().getAttributes();
+
+        lp.screenBrightness = originalScreenBrightness;
+
+        activity.getWindow().setAttributes(lp);
+    }
+
     /** 写真を撮影して SharedPreferences に保存する */
     public void savePhoto(String prefGlobalKey, String prefPhotoKey) {
+
         try {
-            if (mCaptureSession != null) {
-                mCaptureSession.stopRepeating();
+            if (!textureView.isAvailable()) {
+                return;
             }
-            if (!textureView.isAvailable()) return;
 
-            Bitmap bmp = textureView.getBitmap();
-            if (bmp == null) return;
+            Bitmap preview = textureView.getBitmap();
 
-            bmp = Bitmap.createBitmap(bmp, 0, 0,
-                    bmp.getWidth(), bmp.getHeight(),
-                    textureView.getTransform(null), true);
-            bmp = resize(bmp, 320, 320);
+            if (preview == null) {
+                return;
+            }
 
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            bmp.compress(Bitmap.CompressFormat.JPEG, 100, out);
-            String base64 = Base64.encodeToString(out.toByteArray(), Base64.DEFAULT);
+            // 暗いか判定
+            boolean dark = isDark(preview);
 
-            SharedPreferences pref =
-                    activity.getSharedPreferences(prefGlobalKey, Activity.MODE_PRIVATE);
-            pref.edit().putString(prefPhotoKey, base64).apply();
+            if (dark) {
+                // 暗い場合だけ画面フラッシュ
+                activity.runOnUiThread(() -> {
 
-            callback.onPhotoSaved(base64);
+                    // 画面輝度を最大にする
+                    setMaxScreenBrightness();
+                    // 画面を白くする
+                    flashView.setVisibility(View.VISIBLE);
+
+                    // 画面フラッシュが点灯してから撮影
+                    flashView.postDelayed(() -> {
+                        capturePhoto(prefGlobalKey, prefPhotoKey);
+                    }, 1000);
+                });
+
+            } else {
+                // 明るい場合はそのまま撮影
+                activity.runOnUiThread(() -> {
+                    capturePhoto(prefGlobalKey, prefPhotoKey);
+                });
+            }
 
         } catch (Exception e) {
             Log.e(TAG, "savePhoto失敗: " + e.getMessage(), e);
             callback.onError(e.getMessage());
+        }
+    }
+
+    private boolean isDark(Bitmap bitmap) {
+        // 軽量化のため小さいBitmapにする
+        Bitmap small = Bitmap.createScaledBitmap(bitmap, 32, 32, true);
+
+        long total = 0;
+        int count = small.getWidth() * small.getHeight();
+
+        for (int y = 0; y < small.getHeight(); y++) {
+            for (int x = 0; x < small.getWidth(); x++) {
+                int pixel = small.getPixel(x, y);
+
+                int r = Color.red(pixel);
+                int g = Color.green(pixel);
+                int b = Color.blue(pixel);
+
+                // 人間の視覚に近い輝度
+                int brightness =
+                        (int)(0.299 * r +
+                                0.587 * g +
+                                0.114 * b);
+
+                total += brightness;
+            }
+        }
+
+        small.recycle();
+
+        int average = (int)(total / count);
+
+        // 50未満なら暗いと判定
+        return average < 50;
+    }
+
+    private void capturePhoto(String prefGlobalKey, String prefPhotoKey) {
+
+        try {
+            Bitmap bmp = textureView.getBitmap();
+
+            if (bmp == null) {
+                return;
+            }
+
+            bmp = Bitmap.createBitmap(
+                    bmp,
+                    0,
+                    0,
+                    bmp.getWidth(),
+                    bmp.getHeight(),
+                    textureView.getTransform(null),
+                    true
+            );
+
+            bmp = resize(bmp, 320, 320);
+
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+            bmp.compress(
+                    Bitmap.CompressFormat.JPEG,
+                    100,
+                    out
+            );
+
+            String base64 = Base64.encodeToString(
+                    out.toByteArray(),
+                    Base64.DEFAULT
+            );
+
+            SharedPreferences pref =
+                    activity.getSharedPreferences(
+                            prefGlobalKey,
+                            Activity.MODE_PRIVATE
+                    );
+
+            pref.edit()
+                    .putString(prefPhotoKey, base64)
+                    .apply();
+
+            callback.onPhotoSaved(base64);
+
+        } catch (Exception e) {
+
+            Log.e(TAG, "capturePhoto失敗: " + e.getMessage(), e);
+            callback.onError(e.getMessage());
+
+        } finally {
+
+            // フラッシュを消す
+            flashView.setVisibility(View.GONE);
+            // 画面輝度を元に戻す
+            restoreScreenBrightness();
         }
     }
 
